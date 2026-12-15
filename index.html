@@ -197,7 +197,7 @@ section{position:relative}
 .torc .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .warn{border-left:4px solid var(--tM);background:var(--card);padding:12px 14px;border-radius:8px;font-size:14px}
 .sheet-cta{position:sticky;bottom:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--paper) 70%,rgba(248,241,236,0));display:flex;gap:10px}
-.sheet-cta .btn{flex:1;justify-content:center}
+.sheet-cta .btn{flex:1;justify-content:center}.sheet-cta .btn-line{flex:0 0 auto;padding-inline:16px}
 .btn-red{background:var(--red);color:var(--paper)}
 .btn-red.on{background:var(--ink)}
 .btn-line{border:2px solid var(--line);color:var(--ink)}
@@ -310,7 +310,7 @@ footer a{color:var(--rose)}
 <body>
 <nav class="nav" id="nav">
   <a class="brand" href="#top"><img src="escudo.png" alt="Escudo do Vila Nova F.C."><span>LONGE DE CASA</span></a>
-  <div class="nav-links"><a href="#mapa">Mapa</a><a href="#jogos">Jogos</a><a href="#torcidas">Torcidas</a><a href="#veredito">Ônibus × avião</a></div>
+  <div class="nav-links"><a href="#mapa">Mapa</a><a href="#jogos">Jogos</a><a href="#torcidas">Torcidas</a><a href="#veredito">Ônibus × avião</a><a href="fotos.html">Fotos</a></div>
   <a class="list-btn" href="#lista">Minha lista <b id="count">0</b></a>
 </nav>
 
@@ -326,7 +326,7 @@ footer a{color:var(--rose)}
         <div><strong data-count="12">0</strong><small>cidades</small></div>
         <div><strong data-count="46">0</strong><small>mil km ida e volta</small></div>
       </div>
-      <div class="cta"><a class="btn btn-light" href="#mapa">Ver o mapa →</a><a class="btn btn-ghost" href="#jogos">Escolher jogos</a></div>
+      <div class="cta"><a class="btn btn-light" href="#mapa">Ver o mapa →</a><a class="btn btn-ghost" href="#jogos">Escolher jogos</a><a class="btn btn-ghost" href="fotos.html">📸 Fotos da galera</a></div>
     </div>
     <img class="hero-shield" src="escudo.png" alt="Escudo do Vila Nova F.C.">
   </div>
@@ -729,7 +729,7 @@ async function openGame(id){
     ${transportBlock(c)}
     <div class="blk" id="shAbout"><h4>Sobre o estádio</h4><p class="note">Carregando…</p></div>
   </div>
-  <div class="sheet-cta"><button class="btn btn-red" data-id="${g.id}"></button><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(g.stadium+' '+c.name)}">Rota ↗</a></div>`);
+  <div class="sheet-cta"><button class="btn btn-red" data-id="${g.id}"></button><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(g.stadium+' '+c.name)}">Rota ↗</a><a class="btn btn-line" href="fotos.html?jogo=${g.id}">📸 Fotos</a></div>`);
   const b=sheet.querySelector('.btn-red'); syncSheetBtn(b); b.onclick=()=>toggle(g.id);
   const info=await wikiInfo(g); const img=$('#shImg');
   if(img&&info&&info.thumb){img.onload=()=>img.style.opacity=1; setImg(img,info,true);

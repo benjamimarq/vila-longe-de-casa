@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos da galera · Longe de Casa</title>
+<meta name="description" content="Fotos da torcida do Vila Nova nos jogos fora de casa da Série A 2027.">
+<meta name="theme-color" content="#C33D41">
+<meta property="og:title" content="Fotos da galera · Longe de Casa">
+<meta property="og:image" content="escudo.png">
+<link rel="icon" href="escudo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Ubuntu:wght@400;500;700&display=swap">
+<style>
+:root{--red:#C33D41;--deep:#8E2328;--ink:#1E0D0E;--paper:#F8F1EC;--card:#FFF8F4;--line:#E8D6CF;--soft:#6A4A4B;--rose:#FBE3DF;--hot:#EE6B6F;--mist:#D8C3BF;--disp:'Krona One',system-ui,sans-serif;--body:'Ubuntu',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.02em;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{background:var(--red);color:var(--paper);position:relative;overflow:hidden;padding:20px 0 56px}
+.top .stripes{position:absolute;inset:0;width:100%;height:100%}
+.top .stripes path{fill:var(--deep);opacity:.55}
+.bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:30px;height:35px}.brand span{font-family:var(--disp);font-size:13px}
+.back{font-size:14px;font-weight:500;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4)}
+.back:hover{background:rgba(255,255,255,.12)}
+.hero{position:relative;margin-top:44px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.hero h1{font-size:clamp(36px,6vw,64px)}
+.hero p{margin-top:12px;max-width:52ch;opacity:.92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;padding:14px 22px;border-radius:999px;min-height:48px;transition:transform .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn-light{background:var(--paper);color:var(--red)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--deep)}
+.btn-line{border:1.5px solid var(--line);background:var(--card)}
+.count{font-family:var(--disp);font-size:13px;opacity:.85;margin-top:14px}
+@media (max-width:700px){.hero{grid-template-columns:1fr}.hero .btn{width:100%}}
+
+.filters{position:sticky;top:0;z-index:50;background:rgba(248,241,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.frow{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.fchip{flex:none;font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);white-space:nowrap;min-height:40px}
+.fchip small{opacity:.6;margin-left:4px}
+.fchip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+main{padding:28px 0 90px}
+.grid{columns:4 260px;column-gap:16px}
+.ph{break-inside:avoid;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:zoom-in;animation:pop .5s cubic-bezier(.2,1,.3,1) both;transition:transform .2s,box-shadow .2s}
+.ph:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,13,14,.12)}
+.ph img{width:100%;height:auto;background:var(--rose)}
+.ph .meta{padding:12px 14px 14px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;background:var(--red);color:#fff;padding:4px 10px;border-radius:999px}
+.tag .vs{font-family:var(--disp);font-size:10px;opacity:.8}
+.where{font-size:13px;color:var(--soft);margin-top:6px}
+.cap{margin-top:8px;font-size:15px}
+.by{margin-top:8px;font-size:12px;color:var(--soft)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.empty{text-align:center;padding:60px 20px;color:var(--soft)}
+.empty b{display:block;font-family:var(--disp);font-size:20px;color:var(--ink);margin-bottom:8px}
+.empty .btn{margin-top:18px}
+.more{display:flex;justify-content:center;margin-top:20px}
+.notice{background:var(--rose);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--deep);font-size:14px;margin-bottom:20px}
+
+/* modal envio */
+.bg{position:fixed;inset:0;background:rgba(30,13,14,.55);z-index:900;opacity:0;pointer-events:none;transition:opacity .25s}
+.bg.open{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:901;left:50%;top:50%;width:min(520px,94vw);max-height:92vh;overflow:auto;background:var(--paper);border-radius:22px;padding:24px;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.2,1,.3,1)}
+.modal.open{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+.modal h2{font-size:24px;margin-bottom:4px}
+.modal .sub{color:var(--soft);font-size:14px;margin-bottom:18px}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:22px;line-height:1}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
+label small{font-weight:400;color:var(--soft)}
+input[type=text],select,textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);outline:none}
+input[type=text]:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{resize:vertical;min-height:70px}
+.drop{position:relative;border:2px dashed var(--mist);border-radius:16px;background:var(--card);min-height:150px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--soft);transition:border-color .2s,background .2s;overflow:hidden}
+.drop.over{border-color:var(--red);background:var(--rose)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop b{color:var(--red)}
+.prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:10px}
+.prev div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--rose)}
+.prev img{width:100%;height:100%;object-fit:cover}
+.prev button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(30,13,14,.7);color:#fff;font-size:14px;line-height:1}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:16px;display:none}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.modal .actions{display:flex;gap:10px;margin-top:20px}
+.modal .actions .btn{flex:1}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:1em}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:950;background:rgba(20,8,9,.94);display:grid;grid-template-rows:1fr auto;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb .stage{display:grid;place-items:center;padding:60px 64px 10px;min-height:0}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb .info{color:var(--paper);padding:14px 20px 24px;text-align:center}
+.lb .info .where{color:var(--mist)}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:24px}
+.lb .nav:hover{background:rgba(255,255,255,.22)}
+.lb .prevb{left:12px}.lb .nextb{right:12px}
+.lb .x{background:rgba(255,255,255,.12);border:0;color:#fff}
+@media (max-width:700px){.lb .stage{padding:56px 8px 8px}.lb .nav{top:auto;bottom:16px;transform:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14px;z-index:3000;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.toast.show{transform:translate(-50%,0)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:800;box-shadow:0 10px 24px rgba(195,61,65,.4)}
+@media (min-width:701px){.fab{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="stripes" viewBox="0 0 1920 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M1935 -37Q1858 2 1819 21Q1779 40 1740 56Q1700 72 1659 84Q1619 96 1578 105Q1538 114 1497 120Q1456 126 1415 129Q1374 133 1332 134Q1291 134 1248 132Q1205 130 1163 125Q1120 120 1077 114Q1034 108 990 102Q947 96 947 96Q947 96 990 104Q1033 111 1076 120Q1118 128 1161 135Q1204 142 1247 149Q1289 155 1332 158Q1375 162 1417 160Q1460 159 1502 152Q1544 146 1585 135Q1627 124 1668 110Q1709 97 1750 83Q1791 70 1832 57Q1874 45 1916 34Q1958 24 1947 -7Z M1628 98Q1588 78 1567 72Q1545 66 1523 64Q1501 61 1478 61Q1456 62 1433 64Q1410 66 1387 70Q1364 74 1340 79Q1317 84 1294 88Q1271 92 1271 92Q1271 92 1294 89Q1317 86 1341 82Q1364 78 1388 75Q1411 71 1434 69Q1456 67 1478 69Q1500 71 1520 77Q1541 83 1560 91Q1580 99 1599 108Q1619 116 1624 107Z M1953 135Q1876 145 1838 148Q1800 150 1761 152Q1723 154 1684 158Q1645 161 1606 167Q1567 172 1528 179Q1490 186 1451 193Q1412 199 1374 206Q1335 213 1297 219Q1258 225 1221 234Q1183 243 1146 254Q1108 265 1071 276Q1034 287 1034 287Q1034 287 1072 278Q1109 269 1147 261Q1185 253 1223 247Q1261 240 1299 233Q1337 227 1376 224Q1414 220 1453 220Q1492 220 1531 221Q1571 222 1610 223Q1649 224 1688 222Q1728 221 1767 216Q1806 212 1845 204Q1884 197 1922 190Q1960 182 1957 159Z M1954 290Q1882 322 1845 331Q1808 341 1770 347Q1732 353 1694 357Q1655 362 1616 366Q1578 371 1538 377Q1499 382 1459 388Q1419 395 1380 401Q1340 408 1301 415Q1262 421 1224 432Q1186 443 1149 457Q1112 471 1077 489Q1041 507 1041 507Q1041 507 1077 491Q1114 476 1152 464Q1189 452 1227 444Q1265 437 1304 431Q1342 425 1382 424Q1422 423 1461 424Q1501 424 1542 425Q1582 425 1622 423Q1662 421 1702 414Q1742 407 1781 397Q1819 387 1858 375Q1896 363 1934 351Q1972 338 1963 314Z M1503 409Q1470 446 1451 461Q1432 476 1412 489Q1392 503 1372 518Q1353 532 1333 548Q1313 563 1294 579Q1275 594 1257 612Q1240 629 1225 649Q1209 670 1209 670Q1209 670 1226 650Q1242 631 1260 615Q1279 599 1299 585Q1319 570 1340 559Q1362 547 1384 534Q1405 522 1425 507Q1445 492 1464 475Q1482 458 1500 441Q1518 424 1511 417Z M1177 472Q1148 467 1134 468Q1119 469 1105 473Q1091 477 1078 484Q1064 491 1052 499Q1040 508 1029 517Q1018 527 1008 538Q998 548 989 561Q981 573 981 573Q981 573 996 570Q1011 566 1024 561Q1038 555 1050 548Q1063 541 1075 534Q1086 527 1098 521Q1109 514 1120 507Q1131 501 1142 494Q1153 488 1165 480Q1177 472 1177 472Z M1926 269Q1850 302 1813 322Q1776 342 1739 363Q1702 384 1666 404Q1629 423 1591 442Q1554 460 1516 477Q1478 494 1441 510Q1403 527 1366 542Q1328 558 1291 573Q1253 588 1214 599Q1176 610 1136 619Q1097 628 1057 636Q1017 643 1017 643Q1017 643 1058 638Q1098 633 1138 626Q1178 620 1218 611Q1257 603 1297 594Q1337 585 1376 571Q1416 558 1454 541Q1492 524 1529 506Q1567 487 1604 468Q1642 450 1680 434Q1718 417 1757 405Q1796 392 1835 383Q1875 374 1914 367Q1954 360 1940 314Z M1905 328Q1831 364 1796 389Q1761 413 1728 440Q1695 467 1663 493Q1630 519 1596 544Q1563 569 1529 591Q1494 614 1460 635Q1425 657 1391 676Q1357 696 1322 715Q1288 734 1251 746Q1214 759 1175 768Q1136 776 1095 781Q1055 786 1055 786Q1055 786 1096 784Q1137 782 1177 777Q1217 772 1256 762Q1295 753 1334 741Q1373 729 1409 711Q1446 692 1481 670Q1516 647 1550 622Q1583 598 1618 575Q1652 552 1688 532Q1724 513 1761 498Q1798 484 1836 474Q1873 464 1910 455Q1948 447 1927 387Z M1945 557Q1856 562 1811 567Q1767 572 1723 581Q1679 589 1636 601Q1593 613 1551 626Q1509 639 1468 653Q1426 668 1385 682Q1344 697 1303 713Q1262 728 1222 744Q1182 761 1141 776Q1101 792 1059 805Q1018 819 976 829Q933 840 933 840Q933 840 976 831Q1019 822 1061 811Q1103 799 1144 785Q1186 772 1227 757Q1268 742 1309 727Q1349 711 1390 697Q1431 683 1473 672Q1515 661 1558 654Q1600 646 1644 642Q1687 638 1730 635Q1774 632 1818 628Q1862 624 1906 619Q1950 614 1948 586Z M1923 602Q1860 640 1828 660Q1797 680 1765 697Q1734 713 1701 725Q1668 737 1635 744Q1601 750 1568 754Q1535 758 1502 759Q1469 761 1435 760Q1401 759 1364 756Q1328 753 1292 743Q1255 733 1218 720Q1180 706 1143 690Q1105 674 1105 674Q1105 674 1141 693Q1177 713 1214 730Q1250 748 1286 762Q1322 776 1358 789Q1393 803 1430 809Q1467 816 1503 816Q1540 816 1576 809Q1611 803 1646 793Q1681 783 1716 773Q1750 763 1786 756Q1822 749 1858 746Q1894 742 1930 739Q1966 737 1944 669Z M1674 751Q1633 756 1612 760Q1592 764 1571 771Q1551 777 1531 784Q1511 791 1491 796Q1471 802 1451 808Q1431 814 1412 821Q1392 827 1373 833Q1353 839 1353 839Q1353 839 1373 835Q1393 831 1413 826Q1433 821 1453 815Q1473 810 1493 805Q1513 801 1534 799Q1555 797 1576 797Q1597 796 1618 793Q1639 790 1659 784Q1679 779 1677 765Z M1304 806Q1281 788 1269 783Q1258 778 1246 774Q1233 770 1220 769Q1207 768 1193 771Q1180 773 1167 779Q1154 785 1143 794Q1132 803 1125 816Q1117 830 1117 830Q1117 830 1132 831Q1146 833 1158 833Q1170 833 1180 833Q1190 833 1200 833Q1210 833 1220 832Q1230 831 1242 830Q1254 828 1266 825Q1279 821 1291 813Q1304 806 1304 806Z"/></svg>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="escudo-mono.png" alt="Escudo do Vila Nova"><span>LONGE DE CASA</span></a>
+    <a class="back" href="./">← Voltar ao guia</a>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1 class="disp">Fotos da galera</h1>
+      <p>A torcida do Tigre pelo Brasil. Mande as suas fotos dos jogos fora e veja quem já esteve em cada estádio.</p>
+      <p class="count" id="count">&nbsp;</p>
+    </div>
+    <button class="btn btn-light" id="openUp">+ Enviar fotos</button>
+  </div>
+</header>
+
+<nav class="filters" aria-label="Filtrar por jogo"><div class="wrap frow" id="frow"></div></nav>
+
+<main class="wrap">
+  <div id="notice"></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn btn-line" id="more" hidden>Carregar mais fotos</button></div>
+</main>
+
+<button class="btn btn-red fab" id="fab">+ Enviar fotos</button>
+
+<div class="bg" id="bg"></div>
+<form class="modal" id="modal" novalidate>
+  <button type="button" class="x" id="closeUp" aria-label="Fechar">×</button>
+  <h2 class="disp">Enviar fotos</h2>
+  <p class="sub">Escolha o jogo e mande até 10 fotos de uma vez.</p>
+  <label for="fGame">De qual jogo?</label>
+  <select id="fGame" required></select>
+  <label>Fotos <small>(JPG ou PNG)</small></label>
+  <div class="drop" id="drop"><input type="file" id="fFile" accept="image/*" multiple><span><b>Toque para escolher</b><br>ou arraste as fotos aqui</span></div>
+  <div class="prev" id="prev"></div>
+  <label for="fName">Seu nome <small>(aparece na foto)</small></label>
+  <input type="text" id="fName" maxlength="40" placeholder="Ex.: Guilherme" autocomplete="nickname">
+  <label for="fCap">Legenda <small>(opcional)</small></label>
+  <textarea id="fCap" maxlength="200" placeholder="Ex.: Caravana chegando no Maracanã"></textarea>
+  <div class="prog" id="prog"><i></i></div>
+  <p class="err" id="err" role="alert"></p>
+  <div class="actions"><button type="button" class="btn btn-line" id="cancelUp">Cancelar</button><button type="submit" class="btn btn-red" id="send">Enviar</button></div>
+</form>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="x" id="lbX" aria-label="Fechar" style="position:absolute;right:14px;top:14px">×</button>
+  <button class="nav prevb" id="lbP" aria-label="Foto anterior">‹</button>
+  <div class="stage"><img id="lbImg" alt=""></div>
+  <button class="nav nextb" id="lbN" aria-label="Próxima foto">›</button>
+  <div class="info" id="lbInfo"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+{
+// ===== CONFIGURAÇÃO (Supabase) =====
+const SUPABASE_URL='https://yrpztqxrvzewvmzzclal.supabase.co';
+const SUPABASE_KEY='sb_publishable_7DRkQsaRcd5UgNaURMEUiA_oo3hNztU';
+const BUCKET='fotos', TABLE='fotos', PAGE=24;
+
+const GAMES=[
+ ['mirassol','Mirassol','Maião','Mirassol, SP'],['novorizontino','Novorizontino','Jorjão','Novo Horizonte, SP'],
+ ['atletico-mg','Atlético-MG','Arena MRV','Belo Horizonte, MG'],['cruzeiro','Cruzeiro','Mineirão','Belo Horizonte, MG'],
+ ['corinthians','Corinthians','Neo Química Arena','São Paulo, SP'],['palmeiras','Palmeiras','Allianz Parque','São Paulo, SP'],
+ ['sao-paulo','São Paulo','MorumBIS','São Paulo, SP'],['bragantino','Red Bull Bragantino','Nabi Abi Chedid','Bragança Paulista, SP'],
+ ['santos','Santos','Vila Belmiro','Santos, SP'],['athletico','Athletico-PR','Arena da Baixada','Curitiba, PR'],
+ ['coritiba','Coritiba','Couto Pereira','Curitiba, PR'],['flamengo','Flamengo','Maracanã','Rio de Janeiro, RJ'],
+ ['fluminense','Fluminense','Maracanã','Rio de Janeiro, RJ'],['vasco','Vasco','São Januário','Rio de Janeiro, RJ'],
+ ['bahia','Bahia','Arena Fonte Nova','Salvador, BA'],['vitoria','Vitória','Barradão','Salvador, BA'],
+ ['juventude','Juventude','Alfredo Jaconi','Caxias do Sul, RS'],['gremio','Grêmio','Arena do Grêmio','Porto Alegre, RS'],
+ ['fortaleza','Fortaleza','Arena Castelão','Fortaleza, CE']
+].map(([id,club,stadium,city])=>({id,club,stadium,city}));
+const G=Object.fromEntries(GAMES.map(g=>[g.id,g]));
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
+const configured=!SUPABASE_URL.includes('{{')&&!!window.supabase;
+const sb=configured?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+const pub=p=>sb.storage.from(BUCKET).getPublicUrl(p).data.publicUrl;
+const fmtDate=d=>new Date(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+
+// ===== estado =====
+const qs=new URLSearchParams(location.search);
+let cur=G[qs.get('jogo')]?qs.get('jogo'):'', items=[], counts={}, offset=0, done=false;
+
+// ===== filtros =====
+function renderFilters(){
+  const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  $('#frow').innerHTML=`<button class="fchip ${cur?'':'on'}" data-g="">Todos<small>${total||''}</small></button>`+
+    GAMES.map(g=>`<button class="fchip ${cur===g.id?'on':''}" data-g="${g.id}">${esc(g.club)}<small>${counts[g.id]||''}</small></button>`).join('');
+  $('#count').textContent=total?`${total} ${total===1?'foto':'fotos'} da torcida até agora`:'Nenhuma foto ainda — seja o primeiro!';
+  const on=$('#frow .on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'});
+}
+$('#frow').onclick=e=>{const b=e.target.closest('.fchip'); if(!b) return; cur=b.dataset.g;
+  const u=new URL(location); cur?u.searchParams.set('jogo',cur):u.searchParams.delete('jogo'); history.replaceState(null,'',u);
+  renderFilters(); load(true);};
+
+// ===== galeria =====
+function card(p,i){const g=G[p.game_id]||{club:'?',stadium:'',city:''};
+  return `<figure class="ph" data-i="${i}" style="animation-delay:${(i%PAGE)*35}ms"><img src="${esc(pub(p.path))}" alt="Foto de ${esc(p.nome||'torcedor')} em ${esc(g.club)} x Vila Nova" loading="lazy" ${p.w&&p.h?`width="${p.w}" height="${p.h}"`:''}>
+  <figcaption class="meta"><span class="tag">${esc(g.club)} <span class="vs">×</span> Vila</span><div class="where">${esc(g.stadium)} · ${esc(g.city)}</div>${p.legenda?`<div class="cap">${esc(p.legenda)}</div>`:''}<div class="by">${p.nome?'📸 '+esc(p.nome)+' · ':''}${fmtDate(p.created_at)}</div></figcaption></figure>`;}
+function renderGrid(){
+  if(!items.length){ const g=G[cur]; $('#grid').innerHTML=''; $('#notice').innerHTML=`<div class="empty"><b>${g?'Ninguém mandou foto de '+esc(g.club)+' ainda':'Ainda sem fotos'}</b>Esteve lá? Manda a sua!<br><button class="btn btn-red" onclick="document.getElementById('openUp').click()">+ Enviar fotos</button></div>`; return; }
+  $('#notice').innerHTML=''; $('#grid').innerHTML=items.map(card).join('');
+}
+async function load(reset){
+  if(!sb){ $('#notice').innerHTML='<div class="notice">A galeria ainda está sendo ligada ao armazenamento. Volte daqui a pouco!</div>'; return; }
+  if(reset){items=[];offset=0;done=false;}
+  let q=sb.from(TABLE).select('*').order('created_at',{ascending:false}).range(offset,offset+PAGE-1);
+  if(cur) q=q.eq('game_id',cur);
+  const {data,error}=await q;
+  if(error){ $('#notice').innerHTML='<div class="notice">Não deu para carregar as fotos agora. Tente recarregar a página.</div>'; return; }
+  items=items.concat(data); offset+=data.length; done=data.length<PAGE;
+  renderGrid(); $('#more').hidden=done;
+}
+async function loadCounts(){
+  if(!sb) return renderFilters();
+  const {data}=await sb.from(TABLE).select('game_id');
+  counts={}; (data||[]).forEach(r=>counts[r.game_id]=(counts[r.game_id]||0)+1); renderFilters();
+}
+$('#more').onclick=()=>load(false);
+
+// ===== lightbox =====
+let li=0;
+function showLb(i){ li=(i+items.length)%items.length; const p=items[li], g=G[p.game_id]||{};
+  $('#lbImg').src=pub(p.path); $('#lbImg').alt=`Foto em ${g.club||''} x Vila Nova`;
+  $('#lbInfo').innerHTML=`<span class="tag">${esc(g.club)} <span class="vs">×</span> Vila</span><div class="where">${esc(g.stadium)} · ${esc(g.city)}</div>${p.legenda?`<div class="cap">${esc(p.legenda)}</div>`:''}<div class="where">${p.nome?'📸 '+esc(p.nome)+' · ':''}${fmtDate(p.created_at)}</div>`;
+  $('#lb').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeLb(){ $('#lb').classList.remove('open'); document.body.style.overflow=''; }
+$('#grid').onclick=e=>{const f=e.target.closest('.ph'); if(f) showLb(+f.dataset.i)};
+$('#lbX').onclick=closeLb; $('#lbP').onclick=()=>showLb(li-1); $('#lbN').onclick=()=>showLb(li+1);
+$('#lb').onclick=e=>{ if(e.target.id==='lb'||e.target.classList.contains('stage')) closeLb(); };
+let tx=null; $('#lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+$('#lb').addEventListener('touchend',e=>{ if(tx===null) return; const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50) showLb(li+(d<0?1:-1)); tx=null; },{passive:true});
+addEventListener('keydown',e=>{ if($('#lb').classList.contains('open')){ if(e.key==='Escape') closeLb(); if(e.key==='ArrowLeft') showLb(li-1); if(e.key==='ArrowRight') showLb(li+1);} else if(e.key==='Escape') closeUp(); });
+
+// ===== envio =====
+let files=[];
+$('#fGame').innerHTML='<option value="">Escolha o jogo…</option>'+GAMES.map(g=>`<option value="${g.id}">${esc(g.club)} × Vila — ${esc(g.stadium)}</option>`).join('');
+try{ $('#fName').value=localStorage.getItem('vn-nome')||''; }catch(e){}
+function openUp(){ $('#fGame').value=cur||''; $('#err').textContent=''; $('#bg').classList.add('open'); $('#modal').classList.add('open'); }
+function closeUp(){ $('#bg').classList.remove('open'); $('#modal').classList.remove('open'); }
+$('#openUp').onclick=openUp; $('#fab').onclick=openUp; $('#closeUp').onclick=closeUp; $('#cancelUp').onclick=closeUp; $('#bg').onclick=closeUp;
+function addFiles(list){ for(const f of list){ if(!f.type.startsWith('image/')) continue; if(files.length>=10) break; files.push(f); } renderPrev(); }
+function renderPrev(){ $('#prev').innerHTML=files.map((f,i)=>`<div><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-i="${i}" aria-label="Remover">×</button></div>`).join(''); }
+$('#prev').onclick=e=>{const b=e.target.closest('button'); if(b){ files.splice(+b.dataset.i,1); renderPrev(); }};
+$('#fFile').onchange=e=>{ addFiles(e.target.files); e.target.value=''; };
+const drop=$('#drop'); ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+
+// reduz a foto para no máx. 1600px em JPEG (rápido de enviar e de carregar)
+function shrink(file){ return new Promise((res,rej)=>{ const img=new Image(), url=URL.createObjectURL(file);
+  img.onload=()=>{ const s=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight)), w=Math.round(img.naturalWidth*s), h=Math.round(img.naturalHeight*s);
+    const c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); URL.revokeObjectURL(url);
+    c.toBlob(b=>b?res({blob:b,w,h}):rej(new Error('conv')),'image/jpeg',.82); };
+  img.onerror=()=>rej(new Error('formato')); img.src=url; }); }
+
+$('#modal').onsubmit=async e=>{
+  e.preventDefault(); const game=$('#fGame').value, nome=$('#fName').value.trim(), legenda=$('#fCap').value.trim();
+  if(!game) return $('#err').textContent='Escolha de qual jogo são as fotos.';
+  if(!files.length) return $('#err').textContent='Escolha pelo menos uma foto.';
+  if(!sb) return $('#err').textContent='A galeria ainda não está ligada. Tente mais tarde.';
+  try{ localStorage.setItem('vn-nome',nome); }catch(e){}
+  const btn=$('#send'), prog=$('#prog'), bar=prog.firstElementChild; btn.disabled=true; btn.textContent='Enviando…'; prog.style.display='block'; $('#err').textContent='';
+  let ok=0, fail=0;
+  for(let i=0;i<files.length;i++){
+    try{
+      const {blob,w,h}=await shrink(files[i]);
+      const path=`${game}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.jpg`;
+      const up=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});
+      if(up.error) throw up.error;
+      const ins=await sb.from(TABLE).insert({game_id:game,nome:nome||null,legenda:legenda||null,path,w,h});
+      if(ins.error) throw ins.error;
+      ok++;
+    }catch(err){ console.error(err); fail++; }
+    bar.style.width=((i+1)/files.length*100)+'%';
+  }
+  btn.disabled=false; btn.textContent='Enviar'; prog.style.display='none'; bar.style.width='0';
+  if(ok){ files=[]; renderPrev(); $('#fCap').value=''; closeUp(); toast(`${ok} ${ok===1?'foto enviada':'fotos enviadas'}! Vamos, Tigre!`); cur=game;
+    const u=new URL(location); u.searchParams.set('jogo',game); history.replaceState(null,'',u); await loadCounts(); load(true); }
+  if(fail) $('#err').textContent=`${fail} ${fail===1?'foto não foi enviada':'fotos não foram enviadas'}. Tente de novo (formato aceito: JPG ou PNG).`;
+};
+
+loadCounts(); load(true);
+}
+</script>
+</body>
+</html>
