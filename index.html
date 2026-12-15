@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--red:#C33D41;--red2:#A8343A;--deep:#8E2328;--ink:#1E0D0E;--ink2:#2B1517;--paper:#F8F1EC;--card:#FFF8F4;--line:#E8D6CF;--soft:#6A4A4B;--rose:#FBE3DF;--hot:#EE6B6F;--mist:#D8C3BF;
---tA:#2F6B4F;--tN:#3F6491;--tP:#8A5E12;--tI:#B33A0C;--tM:#1E0D0E;--r:18px;--disp:'Krona One',system-ui,sans-serif;--body:'Ubuntu',system-ui,-apple-system,'Segoe UI',sans-serif}
+--tA:#C33D41;--tN:#3F6491;--tP:#8A5E12;--tI:#E07A1F;--tM:#1E0D0E;--r:18px;--disp:'Krona One',system-ui,sans-serif;--body:'Ubuntu',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -453,10 +453,10 @@ const STRIPE_CARD = "<svg class=\"\" viewBox=\"0 0 640 400\" preserveAspectRatio
 // ---------- DADOS ----------
 const HOME = {name:'Goiânia', lat:-16.686, lng:-49.264};
 const TIERS = {
-  A:{name:'Aliada', desc:'Torcidas parceiras do Vila', color:'#2F6B4F', rank:0},
+  A:{name:'Aliada', desc:'Torcidas parceiras do Vila', color:'#C33D41', rank:0},
   N:{name:'Neutra', desc:'Sem histórico de conflito', color:'#3F6491', rank:1},
   P:{name:'Neutra · atenção', desc:'Pequena chance de conflito', color:'#8A5E12', rank:2},
-  I:{name:'Inimiga', desc:'Chance de confronto', color:'#B33A0C', rank:3},
+  I:{name:'Inimiga', desc:'Chance de confronto', color:'#E07A1F', rank:3},
   M:{name:'Inimiga mortal', desc:'Risco alto de confronto', color:'#1E0D0E', rank:4}
 };
 // bus: preço só ida (texto), mid numérico, tempo; air: preço i/v (texto), num, tempo
