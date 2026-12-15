@@ -536,7 +536,7 @@ function arc(a,b,bend=.18){ // pontos de uma curva entre a e b
 let tierFilter=null;
 function initMap(){
   if(!window.L){ $('#map').innerHTML='<p style="padding:30px;color:#6A4A4B">O mapa não carregou. Verifique a conexão.</p>'; return; }
-  map=L.map('map',{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([-18,-46],4);
+  map=L.map('map',{zoomControl:true,zoomSnap:.25,zoomDelta:.5,scrollWheelZoom:false,attributionControl:true}).setView([-18,-46],4);
   const esri='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
   const base=L.tileLayer(esri+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Mapa © Esri, HERE, Garmin, © OpenStreetMap',maxZoom:12}).addTo(map);
   L.tileLayer(esri+'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,pane:'shadowPane',opacity:.9}).addTo(map);
