@@ -290,6 +290,7 @@ section{position:relative}
 @keyframes tgTail{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
 body:has(.sheet.open) .tigrao,body:has(.sheet.open) .tg-bubble{opacity:0;pointer-events:none}
 @media (max-width:700px){.tigrao{width:72px;height:84px;right:10px;bottom:12px}.tg-bubble{right:12px;bottom:104px;max-width:210px;font-size:13px}}
+.yt-hide{position:fixed;left:-400px;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;overflow:hidden}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14px;z-index:3000;transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .toast.show{transform:translate(-50%,0)}
 .friend{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:none;align-items:center;gap:12px;font-size:14px}
@@ -442,6 +443,7 @@ footer a{color:var(--rose)}
  <g class="mouth-open"><path d="M46 79 Q60 76 74 79 Q72 100 60 100 Q48 100 46 79Z" fill="#5a1418" stroke="#1E0D0E" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 94 q8 -6 16 0 q-2 6 -8 6 q-6 0 -8 -6z" fill="#EE6B6F"/><path d="M49 80 l3 6 3-6z M71 80 l-3 6 -3-6z" fill="#fff"/></g>
  <path d="M32 74 l-16 -3 M32 79 l-15 3 M88 74 l16 -3 M88 79 l15 3" stroke="#1E0D0E" stroke-width="1.6" stroke-linecap="round"/>
 </svg></button>
+<div class="yt-hide" aria-hidden="true"><div id="ytVila"></div></div>
 <div class="tg-bubble" id="tgBubble" role="status" aria-live="polite"></div>
 
 
@@ -817,12 +819,21 @@ function roar(){
   }catch(e){}
   try{ if('speechSynthesis' in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance('Vilaaaaaaaaaaaaaaa!'); u.lang='pt-BR'; u.rate=.75; u.pitch=1.6; u.volume=1; const v=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); } }catch(e){}
 }
-tg.addEventListener('click',()=>{
-  if(tg.classList.contains('screaming')) return;
-  tg.classList.add('screaming'); roar(); say('VILAAAAAAAAAAA!',2600,'big');
+// grito: áudio do vídeo do YouTube (player oficial escondido); sem ele, cai no grito sintetizado
+const YT_ID='-3WxQUC7IHo'; let ytP=null, ytReady=false, ytEndT=null, ytWatch=null;
+window.onYouTubeIframeAPIReady=()=>{ try{ ytP=new YT.Player('ytVila',{width:200,height:200,videoId:YT_ID,playerVars:{controls:0,disablekb:1,playsinline:1,rel:0,modestbranding:1},
+  events:{onReady:()=>{ytReady=true}, onStateChange:ev=>{ if(ev.data===YT.PlayerState.PLAYING){ clearTimeout(ytWatch); const d=Math.max(1.5,(ytP.getDuration()||3)-ytP.getCurrentTime()); clearTimeout(ytEndT); ytEndT=setTimeout(stopScream,d*1000+200);} if(ev.data===YT.PlayerState.ENDED) stopScream(); }}}); }catch(e){} };
+setTimeout(()=>{ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; s.async=true; document.body.appendChild(s); },1500);
+function stopScream(){ clearTimeout(ytEndT); tg.classList.remove('screaming'); }
+function scream(){
+  tg.classList.add('screaming'); say('VILAAAAAAAAAAA!',3200,'big');
   if(navigator.vibrate) try{navigator.vibrate([80,40,80,40,200])}catch(e){}
-  setTimeout(()=>tg.classList.remove('screaming'),2500);
-});
+  if(ytReady&&ytP&&ytP.playVideo){
+    try{ ytP.unMute(); ytP.setVolume(100); ytP.seekTo(0,true); ytP.playVideo(); }catch(e){}
+    clearTimeout(ytWatch); ytWatch=setTimeout(()=>{ let st=-1; try{st=ytP.getPlayerState()}catch(e){} if(st!==1){ roar(); clearTimeout(ytEndT); ytEndT=setTimeout(stopScream,2500);} },1800);
+  } else { roar(); clearTimeout(ytEndT); ytEndT=setTimeout(stopScream,2500); }
+}
+tg.addEventListener('click',scream);
 tg.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg.click(); } });
 tgBub.addEventListener('click',()=>tgBub.className='tg-bubble');
 
