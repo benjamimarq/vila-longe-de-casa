@@ -281,7 +281,6 @@ section{position:relative}
 .tg-bubble{position:fixed;right:22px;bottom:138px;z-index:1501;max-width:240px;background:#FFF8F4;color:#1E0D0E;border:2px solid #1E0D0E;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:4px 4px 0 #1E0D0E;opacity:0;transform:translateY(10px) scale(.9);transform-origin:85% 100%;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1)}
 .tg-bubble::after{content:"";position:absolute;right:38px;bottom:-11px;width:16px;height:16px;background:#FFF8F4;border-right:2px solid #1E0D0E;border-bottom:2px solid #1E0D0E;transform:rotate(45deg)}
 .tg-bubble.show{opacity:1;transform:none;pointer-events:auto}
-.tg-bubble.dance{font-family:var(--disp);font-size:15px;line-height:1.35;color:#C33D41;animation:tgShake .5s ease-in-out 4}
 .tg-bubble.big{font-family:var(--disp);font-size:clamp(22px,5vw,34px);color:#C33D41;max-width:min(560px,86vw);letter-spacing:.02em;animation:tgShake .12s linear 8}
 @keyframes tgIn{from{transform:translateY(160px)}to{transform:none}}
 @keyframes tgBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
@@ -289,21 +288,6 @@ section{position:relative}
 @keyframes tgShake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-3deg)}50%{transform:translate(2px,-1px) rotate(3deg)}75%{transform:translate(-1px,-2px) rotate(-1deg)}100%{transform:translate(0,0)}}
 @keyframes tgBlink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
 @keyframes tgTail{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
-.tigrao .arms-danca,.tigrao .arms-punho,.tigrao .shades{display:none}
-.tigrao.punho .arms-punho,.tigrao.punho .shades,.tigrao.danca .arms-danca{display:inline}
-.tigrao.punho svg{animation:tgPunho 3.6s cubic-bezier(.3,1.4,.5,1) both}
-.tigrao.punho .shades{animation:tgShades .5s cubic-bezier(.3,1.5,.5,1) both}
-.tigrao.punho .arms-punho{animation:tgArms .45s cubic-bezier(.3,1.6,.5,1) .15s both;transform-box:view-box;transform-origin:60px 140px}
-.tigrao.danca svg{animation:tgDanca .55s ease-in-out infinite alternate}
-.tigrao.danca .arm-l{transform-box:view-box;transform-origin:38px 114px;animation:tgArmL .55s ease-in-out infinite alternate}
-.tigrao.danca .arm-r{transform-box:view-box;transform-origin:82px 114px;animation:tgArmR .55s ease-in-out infinite alternate}
-.tigrao.danca .tail{animation-duration:.55s}
-@keyframes tgPunho{0%{transform:scale(1)}10%{transform:scale(1.12) translateY(-6px)}20%{transform:scale(1) translateY(0)}85%{transform:scale(1)}100%{transform:scale(1)}}
-@keyframes tgShades{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
-@keyframes tgArms{from{transform:translateY(30px) scale(.8);opacity:0}to{transform:none;opacity:1}}
-@keyframes tgDanca{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(-8px)}}
-@keyframes tgArmL{from{transform:rotate(-25deg)}to{transform:rotate(35deg)}}
-@keyframes tgArmR{from{transform:rotate(-35deg)}to{transform:rotate(25deg)}}
 body:has(.sheet.open) .tigrao,body:has(.sheet.open) .tg-bubble{opacity:0;pointer-events:none}
 @media (max-width:700px){.tigrao{width:72px;height:84px;right:10px;bottom:12px}.tg-bubble{right:12px;bottom:104px;max-width:210px;font-size:13px}}
 .yt-hide{position:fixed;left:-400px;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;overflow:hidden}
@@ -459,28 +443,6 @@ footer a{color:var(--rose)}
  <g class="mouth-open"><path d="M46 79 Q60 76 74 79 Q72 100 60 100 Q48 100 46 79Z" fill="#5a1418" stroke="#1E0D0E" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 94 q8 -6 16 0 q-2 6 -8 6 q-6 0 -8 -6z" fill="#EE6B6F"/><path d="M49 80 l3 6 3-6z M71 80 l-3 6 -3-6z" fill="#fff"/></g>
  <path d="M32 74 l-16 -3 M32 79 l-15 3 M88 74 l16 -3 M88 79 l15 3" stroke="#1E0D0E" stroke-width="1.6" stroke-linecap="round"/>
 
- <defs><linearGradient id="juliet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1a6b"/><stop offset=".3" stop-color="#3f6cff"/><stop offset=".55" stop-color="#00d8ff"/><stop offset=".8" stop-color="#ff5fd2"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs>
- <g class="arms-danca">
-  <g class="arm-l"><path d="M38 114 L16 84" stroke="#1E0D0E" stroke-width="16" stroke-linecap="round"/><path d="M38 114 L16 84" stroke="#F0892B" stroke-width="11" stroke-linecap="round"/><path d="M27 102 l6 -2 M22 94 l6 -2" stroke="#1E0D0E" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="80" r="8" fill="#F0892B" stroke="#1E0D0E" stroke-width="3"/></g>
-  <g class="arm-r"><path d="M82 114 L104 84" stroke="#1E0D0E" stroke-width="16" stroke-linecap="round"/><path d="M82 114 L104 84" stroke="#F0892B" stroke-width="11" stroke-linecap="round"/><path d="M93 102 l-6 -2 M98 94 l-6 -2" stroke="#1E0D0E" stroke-width="2.5" stroke-linecap="round"/><circle cx="106" cy="80" r="8" fill="#F0892B" stroke="#1E0D0E" stroke-width="3"/></g>
- </g>
- <g class="arms-punho">
-  <path d="M94 138 L50 106" stroke="#1E0D0E" stroke-width="17" stroke-linecap="round"/><path d="M94 138 L50 106" stroke="#F0892B" stroke-width="12" stroke-linecap="round"/>
-  <path d="M76 126 l-3 6 M66 119 l-3 6" stroke="#1E0D0E" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M44 100 L35 76" stroke="#1E0D0E" stroke-width="9.5" stroke-linecap="round"/><path d="M44 100 L35 76" stroke="#F0892B" stroke-width="5.5" stroke-linecap="round"/>
-  <path d="M54 101 L62 97" stroke="#1E0D0E" stroke-width="8.5" stroke-linecap="round"/><path d="M54 101 L62 97" stroke="#F0892B" stroke-width="4.5" stroke-linecap="round"/>
-  <circle cx="48" cy="104" r="9.5" fill="#F0892B" stroke="#1E0D0E" stroke-width="3"/>
-  <path d="M26 138 L70 106" stroke="#1E0D0E" stroke-width="17" stroke-linecap="round"/><path d="M26 138 L70 106" stroke="#F0892B" stroke-width="12" stroke-linecap="round"/>
-  <path d="M44 126 l3 6 M54 119 l3 6" stroke="#1E0D0E" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="72" cy="104" r="10" fill="#F0892B" stroke="#1E0D0E" stroke-width="3"/>
-  <path d="M66 98 q6 -3 12 0 M65 103 q7 -2 14 1" fill="none" stroke="#1E0D0E" stroke-width="2" stroke-linecap="round"/>
- </g>
- <g class="shades">
-  <path d="M25 48 L14 45 M95 48 L106 45" stroke="#1E0D0E" stroke-width="3" stroke-linecap="round"/>
-  <path d="M24 46 Q40 35 60 43 Q80 35 96 46 L93 58 Q79 67 64 57 Q60 54 56 57 Q41 67 27 58 Z" fill="url(#juliet)" stroke="#1E0D0E" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M60 43 L60 55" stroke="#1E0D0E" stroke-width="2"/>
-  <path d="M31 49 Q38 44 46 45 M68 45 Q76 43 84 47" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
- </g>
 </svg></button>
 <div class="yt-hide" aria-hidden="true"><div id="ytVila"></div></div>
 <div class="tg-bubble" id="tgBubble" role="status" aria-live="polite"></div>
@@ -865,7 +827,6 @@ window.onYouTubeIframeAPIReady=()=>{ try{ ytP=new YT.Player('ytVila',{width:200,
 setTimeout(()=>{ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; s.async=true; document.body.appendChild(s); },1500);
 function stopScream(){ clearTimeout(ytEndT); try{ytP&&ytP.pauseVideo&&ytP.pauseVideo()}catch(e){} tg.classList.remove('screaming'); tgBub.className='tg-bubble'; }
 function scream(){
-  tg.classList.remove('punho','danca');
   if(tg.classList.contains('screaming')){ stopScream(); return; }
   tg.classList.add('screaming'); say('VILAAAAAAAAAAA!',3200,'big');
   if(navigator.vibrate) try{navigator.vibrate([80,40,80,40,200])}catch(e){}
@@ -877,14 +838,7 @@ function scream(){
 tg.addEventListener('click',scream);
 tg.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg.click(); } });
 tgBub.addEventListener('click',()=>tgBub.className='tg-bubble');
-// momentos aleatórios: punho loko do Esquadrão (com óculos juliet) e a dancinha
-function tgBusy(){ return document.hidden||sheet.classList.contains('open')||tg.classList.contains('screaming')||tg.classList.contains('punho')||tg.classList.contains('danca'); }
-function punhoLoko(){ if(tgBusy()) return; tg.classList.add('punho'); setTimeout(()=>tg.classList.remove('punho'),3600); }
-function danca(){ if(tgBusy()) return; tg.classList.add('danca'); say('Quer dançar? Quer dançar? O Tigrão vai te ensinar! 🕺',5200,'dance'); setTimeout(()=>tg.classList.remove('danca'),5200); }
-let tgNext=0;
-function agendaTigrao(first){ setTimeout(()=>{ (tgNext++%2===0?punhoLoko:danca)(); agendaTigrao(false); }, first?14000:(22000+Math.random()*28000)); }
-if(!reduce) agendaTigrao(true);
-window.tigrao={punhoLoko,danca};
+
 
 // ---------- INIT ----------
 renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount();
