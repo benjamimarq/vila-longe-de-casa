@@ -482,24 +482,27 @@ const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 
 const photoCache={};
 async function wikiInfo(g){
   if(photoCache[g.id]) return photoCache[g.id];
-  const key='wk:'+g.wiki[0]; let cached=null; try{cached=JSON.parse(sessionStorage.getItem(key))}catch(e){}
+  const key='wk2:'+g.id; let cached=null; try{cached=JSON.parse(sessionStorage.getItem(key))}catch(e){}
   if(cached) return photoCache[g.id]=cached;
   const p=(async()=>{
+    let fallback=null;
     for(const lang of ['pt','en']){
       for(const title of g.wiki){
         try{
           const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
           if(!r.ok) continue; const j=await r.json();
           if(j.type==='disambiguation') continue;
-          const thumb=j.thumbnail&&j.thumbnail.source; if(!thumb && !j.extract) continue;
-          const big=thumb?thumb.replace(/\/\d+px-/,'/960px-'):null;
-          const info={thumb, big, orig:j.originalimage&&j.originalimage.source, extract:j.extract, url:j.content_urls&&j.content_urls.desktop.page, lang};
+          const thumb=j.thumbnail&&j.thumbnail.source;
+          const bad=!thumb||/logo|\.png|\.svg/i.test(thumb.split('?')[0]);
+          const info={thumb:bad?null:thumb, big:bad?null:thumb.replace(/\/\d+px-/,'/960px-'), orig:bad?null:(j.originalimage&&j.originalimage.source), extract:j.extract, url:j.content_urls&&j.content_urls.desktop.page, lang};
+          if(bad){ if(!fallback&&j.extract) fallback=info; continue; }
+          if(fallback&&fallback.extract&&lang!=='pt'){ info.extract=fallback.extract; info.url=fallback.url; }
           try{sessionStorage.setItem(key,JSON.stringify(info))}catch(e){}
           return info;
-        }catch(e){ return null }
+        }catch(e){ continue }
       }
     }
-    return null;
+    return fallback;
   })();
   photoCache[g.id]=p; return p;
 }
