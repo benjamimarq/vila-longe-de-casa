@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Longe de Casa · Vila Nova na Série A 2027</title>
+<meta name="claude:search" content="Site interativo de torcedor com os 19 jogos fora de casa do Vila Nova na Série A 2027. Mapa com rotas a partir de Goiânia, cards dos estádios com capacidade, distância e preços de ônibus e avião, mapa das torcidas aliadas e rivais e uma lista para marcar e compartilhar os jogos com amigos. Visual vermelho colorado com listras de tigre.">
+<meta name="description" content="Guia do torcedor colorado: os 19 jogos fora de casa do Vila Nova na Série A 2027 — distâncias, ônibus, avião, estádios e torcidas.">
+<meta name="theme-color" content="#C33D41">
+<meta property="og:title" content="Longe de Casa · Vila Nova na Série A 2027">
+<meta property="og:description" content="Mapa interativo das viagens do Tigre: escolha os jogos que você vai acompanhar e compartilhe com a galera.">
+<meta property="og:image" content="escudo.png">
+<link rel="icon" href="escudo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Krona+One&family=Ubuntu:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--red:#C33D41;--red2:#A8343A;--deep:#8E2328;--ink:#1E0D0E;--ink2:#2B1517;--paper:#F8F1EC;--card:#FFF8F4;--line:#E8D6CF;--soft:#6A4A4B;--rose:#FBE3DF;--hot:#EE6B6F;--mist:#D8C3BF;
+--tA:#2F6B4F;--tN:#3F6491;--tP:#8A5E12;--tI:#B33A0C;--tM:#1E0D0E;--r:18px;--disp:'Krona One',system-ui,sans-serif;--body:'Ubuntu',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.02em;line-height:1.05}
+.eyebrow{font-family:var(--disp);font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--red)}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+section{position:relative}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:12px 4vw;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(248,241,236,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:30px;height:35px}
+.brand span{font-family:var(--disp);font-size:13px;color:var(--paper);transition:color .3s}
+.nav.solid .brand span{color:var(--ink)}
+.nav-links{display:flex;gap:6px}
+.nav-links a{font-size:14px;font-weight:500;text-decoration:none;padding:8px 12px;border-radius:999px;color:var(--paper);transition:background .2s,color .3s}
+.nav.solid .nav-links a{color:var(--ink)}
+.nav-links a:hover{background:rgba(255,255,255,.18)}
+.nav.solid .nav-links a:hover{background:var(--rose)}
+.list-btn{display:flex;align-items:center;gap:8px;background:var(--paper);color:var(--red);font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.nav.solid .list-btn{background:var(--red);color:var(--paper)}
+.list-btn b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:var(--paper);font-size:12px;transition:transform .3s}
+.nav.solid .list-btn b{background:var(--paper);color:var(--red)}
+.list-btn b.bump{transform:scale(1.35)}
+@media (max-width:860px){.nav-links{display:none}}
+
+/* HERO */
+.hero{min-height:100svh;background:var(--red);color:var(--paper);overflow:hidden;display:flex;align-items:center;padding:110px 0 70px}
+.hero .stripes{position:absolute;inset:0;width:100%;height:100%}
+.hero .stripes path{fill:var(--deep)}
+.claw{animation:claw 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes claw{from{transform:translateX(18%);opacity:0}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(52px,9vw,128px);margin:18px 0 20px}
+.hero h1 span{display:block}
+.hero .eyebrow{color:var(--rose)}
+.hero p.lead{font-size:clamp(17px,1.6vw,21px);max-width:540px;opacity:.95}
+.hero-shield{justify-self:center;width:min(360px,70vw);filter:drop-shadow(0 30px 40px rgba(60,0,0,.35));animation:pop 1s cubic-bezier(.2,.9,.3,1.2) .2s both, float 6s ease-in-out 1.4s infinite}
+@keyframes pop{from{transform:scale(.6) rotate(-8deg);opacity:0}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero-stats{display:flex;gap:28px;margin:34px 0 30px;flex-wrap:wrap}
+.hero-stats div{border-left:3px solid var(--rose);padding-left:14px}
+.hero-stats strong{display:block;font-family:var(--disp);font-size:clamp(34px,4.5vw,52px);line-height:1}
+.hero-stats small{font-size:14px;opacity:.9}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-light{background:var(--paper);color:var(--red);box-shadow:0 10px 24px rgba(60,0,0,.25)}
+.btn-ghost{border:2px solid rgba(255,255,255,.6);color:var(--paper)}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint i{width:2px;height:28px;background:var(--paper);animation:drip 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:left}.hero-shield{order:-1;width:150px;justify-self:start}.hero{padding-top:90px}}
+
+/* SECTION HEAD */
+.sec{padding:90px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(30px,4.6vw,56px);margin-top:10px}
+.sec-head p{max-width:440px;color:var(--soft)}
+
+/* MAP */
+.map-sec{background:var(--ink);color:var(--paper)}
+.map-sec .sec-head p{color:var(--mist)}
+.map-sec .eyebrow{color:var(--hot)}
+.map-shell{display:grid;grid-template-columns:1fr 380px;gap:0;border-radius:var(--r);overflow:hidden;background:var(--ink2);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+#map{background:#efe6e1;height:640px;background:#EDE3DE}
+.map-side{padding:24px;display:flex;flex-direction:column;gap:14px;max-height:640px;overflow:auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);transition:all .2s}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.city-list{display:flex;flex-direction:column;gap:6px}
+.city-row{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;text-align:left;transition:background .2s}
+.city-row:hover,.city-row.active{background:rgba(255,255,255,.08)}
+.city-row .n{font-family:var(--disp);font-size:11px;color:var(--hot)}
+.city-row b{font-weight:500}
+.city-row small{display:block;color:var(--mist);font-size:12px}
+.city-row .km{font-family:var(--disp);font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+@media (max-width:960px){.map-shell{grid-template-columns:1fr}#map{height:62svh}.map-side{max-height:none}}
+/* leaflet custom */
+.leaflet-container{font-family:var(--body)}
+.pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.35);position:relative}
+.pin::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid currentColor;opacity:.6;animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.5);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.pin-home{width:46px;height:54px;border:0;box-shadow:none;background:url(escudo.png) center/contain no-repeat;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.pin-home::after{display:none}
+.pin-label{font-family:var(--disp);font-size:11px;color:var(--ink);background:rgba(255,248,244,.92);padding:3px 7px;border-radius:6px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.15);border:0}
+.leaflet-tooltip.pin-label::before{display:none}
+.route{stroke-dasharray:6 9;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-30}}
+.route-hi{stroke-dasharray:none;animation:none}
+
+/* FILTER BAR */
+.filters{position:sticky;top:60px;z-index:50;background:rgba(248,241,236,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 0;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.filters .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fchip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:500;background:var(--card);transition:all .2s}
+.fchip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fsep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.sort select{font:inherit;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+@media (max-width:700px){.filters .wrap{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.filters .wrap::-webkit-scrollbar{display:none}.fchip{white-space:nowrap}.sort{margin-left:0}}
+
+/* GAME CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.game{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line),0 12px 30px rgba(30,13,14,.06);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:pointer;position:relative}
+.game:hover{transform:translateY(-6px);box-shadow:0 1px 0 var(--line),0 24px 50px rgba(30,13,14,.14)}
+.game.hide{display:none}
+.ph{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--red),var(--deep));overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s,transform .8s}
+.ph img.ok{opacity:1}
+.game:hover .ph img{transform:scale(1.06)}
+.ph .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;color:var(--rose);font-family:var(--disp);font-size:12px}
+.ph .fallback svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .fallback svg path{fill:rgba(0,0,0,.18)}
+.ph .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,8,9,.82),rgba(20,8,9,0) 60%)}
+.ph .km{position:absolute;left:14px;bottom:12px;color:#fff;font-family:var(--disp);font-size:24px}
+.ph .km small{font-family:var(--body);font-size:12px;display:block;opacity:.85;letter-spacing:.02em}
+.ph .tier{position:absolute;top:12px;left:12px}
+.tpill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:5px 9px;border-radius:6px}
+.go{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,248,244,.92);display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.2);transition:transform .25s,background .25s}
+.go svg{width:22px;height:22px;fill:none;stroke:var(--red);stroke-width:2.2}
+.go:hover{transform:scale(1.1)}
+.go.on{background:var(--red)}
+.go.on svg{fill:var(--paper);stroke:var(--paper)}
+.go.burst{animation:burst .45s ease}
+@keyframes burst{40%{transform:scale(1.35)}}
+.gbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.gbody h3{font-family:var(--disp);font-size:19px;font-weight:400;line-height:1.15}
+.gbody .where{font-size:14px;color:var(--soft)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.mini div{background:var(--paper);border-radius:10px;padding:8px 10px}
+.mini small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.mini b{font-family:var(--disp);font-size:14px;font-weight:400}
+.mini .best{outline:2px solid var(--red);outline-offset:-2px}
+.mini .best small{color:var(--red)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* SHEET / MODAL */
+.sheet-bg{position:fixed;inset:0;background:rgba(20,8,9,.55);z-index:2000;opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:2001;background:var(--paper);overflow:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:861px){.sheet{top:0;right:0;bottom:0;width:min(560px,100vw);transform:translateX(105%)}.sheet.open{transform:none}}
+@media (max-width:860px){.sheet{left:0;right:0;bottom:0;max-height:92svh;border-radius:22px 22px 0 0;transform:translateY(105%)}.sheet.open{transform:none}}
+.sheet .grab{display:none}
+@media (max-width:860px){.sheet .grab{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.7);position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3}}
+.sh-ph{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,var(--red),var(--deep));overflow:hidden}
+.sh-ph img{width:100%;height:100%;object-fit:cover}
+.sh-ph .grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,8,9,.85),rgba(20,8,9,.1) 55%)}
+.sh-ph .t{position:absolute;left:22px;right:22px;bottom:18px;color:#fff}
+.sh-ph .t h3{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.05}
+.sh-ph .t p{opacity:.9;font-size:14px;margin-top:6px}
+.sh-ph .credit{position:absolute;right:10px;top:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.4);padding:3px 7px;border-radius:4px;text-decoration:none}
+.x{position:absolute;top:12px;left:12px;z-index:4;width:40px;height:40px;border-radius:50%;background:rgba(255,248,244,.9);display:grid;place-items:center;font-size:22px;line-height:1}
+.sh-body{padding:22px;display:flex;flex-direction:column;gap:22px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.facts small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.facts b{font-family:var(--disp);font-weight:400;font-size:18px}
+.blk h4{font-family:var(--disp);font-weight:400;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.blk p{color:var(--soft);font-size:15px}
+.cmp{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font-size:14px}
+.bar .track{height:34px;border-radius:9px;background:var(--card);border:1px solid var(--line);overflow:hidden;position:relative}
+.bar .fill{height:100%;border-radius:8px;display:flex;align-items:center;padding:0 10px;color:#fff;font-weight:700;font-size:13px;white-space:nowrap;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar .fill.bus{background:var(--red)}
+.bar .fill.air{background:var(--ink)}
+.note{font-size:13px;color:var(--soft)}
+.verdict{display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);border-radius:14px;padding:14px 16px}
+.verdict b{font-family:var(--disp);font-weight:400;font-size:18px;color:var(--hot)}
+.torc{display:flex;flex-direction:column;gap:8px}
+.torc .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.warn{border-left:4px solid var(--tM);background:var(--card);padding:12px 14px;border-radius:8px;font-size:14px}
+.sheet-cta{position:sticky;bottom:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--paper) 70%,rgba(248,241,236,0));display:flex;gap:10px}
+.sheet-cta .btn{flex:1;justify-content:center}
+.btn-red{background:var(--red);color:var(--paper)}
+.btn-red.on{background:var(--ink)}
+.btn-line{border:2px solid var(--line);color:var(--ink)}
+
+/* TORCIDAS */
+.tor-sec{background:var(--card)}
+.tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.tier-col{border-radius:var(--r);overflow:hidden;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.tier-col header{padding:16px;color:#fff}
+.tier-col header b{font-family:var(--disp);font-weight:400;font-size:15px;display:block}
+.tier-col header small{font-size:13px;opacity:.9}
+.tier-col ul{list-style:none;padding:10px;display:flex;flex-direction:column;gap:8px}
+.tier-col li{background:var(--card);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;transition:transform .2s}
+.tier-col li:hover{transform:translateX(4px)}
+.tier-col li b{display:block;font-weight:700}
+.tier-col li span{color:var(--soft);font-size:13px}
+@media (max-width:1000px){.tiers{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiers{grid-template-columns:1fr}}
+.safety{margin-top:22px;background:var(--ink);color:var(--paper);border-radius:var(--r);padding:20px 24px;display:flex;gap:18px;align-items:flex-start}
+@media (max-width:700px){.safety{flex-direction:column;gap:8px}.scroll-hint{display:none}}
+.sh-ph .fallback svg{position:absolute;inset:0;width:100%;height:100%}.sh-ph .fallback svg path{fill:rgba(0,0,0,.18)}
+.safety b{font-family:var(--disp);font-weight:400;color:var(--hot);font-size:14px;white-space:nowrap}
+
+/* VEREDITO */
+.ver-sec{background:var(--ink);color:var(--paper);overflow:hidden}
+.ver-sec .eyebrow{color:var(--hot)}
+.ver-sec .sec-head p{color:var(--mist)}
+.ver-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.vrow{display:grid;grid-template-columns:170px 1fr 90px;gap:16px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.vrow .c b{display:block;font-weight:500}
+.vrow .c small{color:var(--mist);font-size:12px}
+.vbars{display:flex;flex-direction:column;gap:5px}
+.vb{height:14px;border-radius:7px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1);position:relative}
+.vb.bus{background:var(--red)}
+.vb.air{background:var(--paper)}
+.vb span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:12px;white-space:nowrap;color:var(--mist)}
+.vrow .w{font-family:var(--disp);font-size:12px;text-align:right}
+.vlegend{display:flex;gap:18px;font-size:13px;color:var(--mist);margin-bottom:14px;flex-wrap:wrap}
+.vlegend i{display:inline-block;width:14px;height:10px;border-radius:5px;margin-right:6px;vertical-align:middle}
+@media (max-width:640px){.vrow{grid-template-columns:1fr;gap:6px}.vrow .w{text-align:left}}
+
+/* PLANNER */
+.plan-sec{background:var(--red);color:var(--paper);overflow:hidden}
+.plan-sec .stripes{position:absolute;right:0;top:0;height:100%;width:50%}
+.plan-sec .stripes path{fill:var(--deep)}
+.plan-sec .eyebrow{color:var(--rose)}
+.plan-sec .sec-head p{color:var(--rose)}
+.plan{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+.plan-list{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:10px;min-height:220px}
+.plan-empty{padding:40px 20px;text-align:center;color:var(--soft)}
+.plan-item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:12px;animation:slide .4s ease both}
+.plan-item+.plan-item{border-top:1px solid var(--line)}
+@keyframes slide{from{opacity:0;transform:translateX(-14px)}}
+.plan-item .thumb{width:56px;height:56px;border-radius:10px;background:var(--red) center/cover}
+.plan-item b{display:block}
+.plan-item small{color:var(--soft)}
+.plan-item .rm{width:36px;height:36px;border-radius:50%;background:var(--card);font-size:18px}
+.plan-sum{background:var(--ink);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:16px}
+.plan-sum .big{font-family:var(--disp);font-size:44px;line-height:1}
+.plan-sum small{color:var(--mist)}
+.plan-sum .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan-sum .row div{background:var(--ink2);border-radius:12px;padding:12px}
+.plan-sum .row b{font-family:var(--disp);font-weight:400;font-size:20px;display:block}
+.risk-line{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--ink2)}
+.risk-line i{display:block;height:100%;transition:width .6s}
+.plan-actions{display:flex;flex-direction:column;gap:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14px;z-index:3000;transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{transform:translate(-50%,0)}
+.friend{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:none;align-items:center;gap:12px;font-size:14px}
+.friend.show{display:flex}
+@media (max-width:900px){.plan{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--mist);padding:60px 0 calc(40px + env(safe-area-inset-bottom));font-size:14px}
+footer .cols{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start}
+footer img{width:70px}
+footer h4{font-family:var(--disp);font-weight:400;color:var(--paper);font-size:14px;margin-bottom:10px}
+footer li{margin-bottom:6px;list-style:none}
+footer a{color:var(--rose)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><img src="escudo.png" alt="Escudo do Vila Nova F.C."><span>LONGE DE CASA</span></a>
+  <div class="nav-links"><a href="#mapa">Mapa</a><a href="#jogos">Jogos</a><a href="#torcidas">Torcidas</a><a href="#veredito">Ônibus × avião</a></div>
+  <a class="list-btn" href="#lista">Minha lista <b id="count">0</b></a>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="stripes claw" viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M1941 -10Q1876 28 1842 42Q1808 55 1773 64Q1737 73 1702 79Q1666 86 1631 92Q1595 98 1559 105Q1523 112 1487 120Q1450 128 1413 135Q1377 143 1340 149Q1303 155 1267 164Q1230 173 1195 184Q1159 196 1125 210Q1090 225 1090 225Q1090 225 1126 213Q1161 201 1197 193Q1233 185 1270 180Q1306 175 1343 171Q1380 168 1417 168Q1454 168 1492 168Q1529 168 1567 166Q1605 164 1642 157Q1679 151 1716 140Q1753 130 1788 117Q1824 104 1860 92Q1896 79 1933 69Q1970 59 1956 25Z M1956 152Q1910 173 1886 179Q1862 185 1837 189Q1813 193 1788 197Q1763 201 1737 207Q1712 212 1687 219Q1661 226 1636 234Q1611 242 1587 251Q1562 260 1538 270Q1514 279 1491 293Q1468 306 1447 323Q1426 339 1406 359Q1386 379 1386 379Q1386 379 1407 361Q1429 343 1451 328Q1473 314 1496 303Q1520 292 1543 283Q1567 274 1592 269Q1617 265 1642 263Q1668 262 1694 261Q1719 260 1746 258Q1772 255 1798 250Q1823 245 1849 237Q1874 229 1899 220Q1924 210 1948 201Q1972 192 1964 172Z M1948 207Q1900 204 1876 207Q1851 210 1828 218Q1804 225 1782 235Q1760 245 1738 256Q1717 267 1696 279Q1675 290 1653 302Q1632 314 1611 327Q1590 340 1570 355Q1550 370 1530 384Q1510 398 1490 412Q1470 426 1449 438Q1429 450 1429 450Q1429 450 1450 440Q1472 429 1493 417Q1515 406 1536 393Q1557 381 1579 368Q1600 356 1621 343Q1642 330 1662 318Q1683 307 1705 298Q1726 289 1748 284Q1770 279 1793 277Q1815 276 1837 276Q1858 276 1880 276Q1902 277 1925 276Q1947 275 1948 241Z M1813 217Q1783 220 1768 223Q1753 227 1738 230Q1723 232 1709 234Q1694 235 1679 236Q1665 237 1651 239Q1636 241 1622 242Q1607 242 1593 242Q1579 241 1579 241Q1579 241 1593 244Q1607 246 1622 247Q1636 249 1651 250Q1666 252 1680 250Q1695 249 1710 248Q1725 246 1739 247Q1754 248 1767 252Q1781 256 1795 260Q1808 264 1811 241Z M1532 344Q1514 335 1505 332Q1495 330 1485 330Q1475 329 1465 332Q1454 334 1445 339Q1436 344 1428 350Q1420 357 1413 365Q1406 374 1401 384Q1396 393 1396 393Q1396 393 1407 391Q1417 388 1426 384Q1436 380 1444 377Q1452 373 1459 370Q1467 367 1474 365Q1481 362 1489 360Q1497 358 1505 355Q1514 353 1523 349Q1532 344 1532 344Z M1946 288Q1884 288 1853 294Q1822 299 1793 310Q1763 320 1735 334Q1707 347 1680 362Q1652 376 1625 392Q1597 407 1570 424Q1542 440 1515 457Q1488 474 1462 493Q1436 512 1410 530Q1383 547 1356 563Q1330 579 1302 594Q1275 608 1275 608Q1275 608 1303 595Q1331 583 1359 569Q1387 555 1415 539Q1443 523 1471 508Q1499 492 1526 475Q1553 457 1580 441Q1607 424 1635 411Q1662 397 1690 387Q1719 377 1747 372Q1776 367 1804 365Q1832 364 1860 364Q1888 364 1917 364Q1946 363 1946 326Z M1766 336Q1741 344 1729 351Q1717 357 1706 366Q1695 375 1685 384Q1675 394 1665 403Q1655 412 1645 421Q1635 430 1626 440Q1618 451 1609 461Q1600 471 1600 471Q1600 471 1610 462Q1620 453 1630 444Q1640 435 1650 426Q1660 417 1671 410Q1682 403 1694 398Q1706 393 1719 390Q1732 386 1744 380Q1756 375 1767 367Q1778 359 1772 348Z M1932 380Q1867 391 1835 403Q1803 415 1774 432Q1744 449 1717 469Q1689 488 1662 507Q1634 526 1607 544Q1579 561 1551 579Q1524 596 1496 613Q1469 631 1443 652Q1417 672 1391 691Q1365 711 1338 729Q1312 747 1284 763Q1257 780 1257 780Q1257 780 1286 766Q1315 753 1344 738Q1373 724 1402 708Q1431 693 1460 677Q1489 662 1516 644Q1543 626 1570 609Q1597 591 1626 577Q1654 563 1684 554Q1714 545 1745 540Q1776 536 1806 533Q1837 531 1867 528Q1896 524 1926 518Q1957 511 1944 446Z M1932 480Q1887 492 1866 502Q1845 513 1825 526Q1805 539 1786 553Q1768 566 1749 579Q1730 592 1711 605Q1691 617 1672 628Q1652 640 1633 651Q1614 663 1596 675Q1577 686 1557 695Q1538 704 1517 710Q1496 717 1474 721Q1453 725 1453 725Q1453 725 1475 723Q1497 721 1519 717Q1540 712 1561 706Q1583 699 1604 691Q1625 684 1645 673Q1665 662 1684 649Q1704 636 1723 624Q1742 612 1762 602Q1782 592 1802 585Q1823 578 1844 574Q1865 570 1886 569Q1906 567 1927 564Q1948 562 1940 521Z M1771 571Q1747 581 1737 588Q1726 596 1717 605Q1708 615 1700 625Q1692 635 1685 646Q1678 657 1671 669Q1664 681 1659 694Q1653 706 1647 719Q1642 732 1642 732Q1642 732 1648 719Q1655 707 1662 695Q1668 683 1675 671Q1682 660 1689 649Q1697 639 1706 631Q1715 623 1726 617Q1736 611 1747 605Q1758 600 1768 594Q1779 588 1775 580Z M1949 669Q1871 668 1832 669Q1793 671 1754 677Q1715 682 1677 690Q1638 698 1601 708Q1563 717 1525 728Q1488 738 1451 748Q1414 758 1377 769Q1340 780 1303 793Q1266 805 1230 818Q1194 830 1157 842Q1120 854 1083 865Q1047 875 1047 875Q1047 875 1084 867Q1121 858 1159 848Q1196 839 1233 828Q1270 818 1307 807Q1344 796 1381 785Q1418 774 1455 765Q1492 756 1530 750Q1568 744 1606 742Q1644 739 1682 739Q1720 739 1758 739Q1797 738 1835 737Q1874 736 1912 733Q1951 729 1950 699Z M1235 850Q1212 841 1200 839Q1189 836 1176 834Q1164 832 1152 832Q1139 832 1127 834Q1114 837 1102 842Q1091 847 1080 854Q1070 862 1061 872Q1053 882 1053 882Q1053 882 1065 880Q1078 878 1089 876Q1101 873 1111 871Q1122 870 1132 869Q1142 867 1153 867Q1164 866 1176 865Q1188 864 1200 862Q1212 860 1224 855Q1235 850 1235 850Z M1948 794Q1893 825 1863 837Q1834 849 1804 857Q1774 866 1744 874Q1714 882 1683 890Q1653 898 1623 907Q1592 917 1562 927Q1531 936 1501 947Q1471 957 1440 967Q1410 977 1381 989Q1351 1002 1323 1017Q1294 1031 1266 1049Q1239 1067 1239 1067Q1239 1067 1267 1051Q1296 1035 1325 1022Q1354 1009 1384 999Q1414 989 1445 980Q1475 972 1506 966Q1537 961 1569 957Q1600 952 1632 947Q1664 942 1695 935Q1726 927 1757 917Q1787 906 1817 894Q1847 882 1877 870Q1907 858 1937 847Q1967 836 1958 815Z M1944 874Q1888 903 1859 912Q1829 921 1799 926Q1769 930 1738 933Q1707 936 1676 939Q1645 942 1614 945Q1582 949 1550 952Q1518 956 1485 958Q1452 961 1419 961Q1387 961 1354 963Q1321 964 1289 967Q1257 969 1225 973Q1193 977 1193 977Q1193 977 1225 976Q1257 974 1289 975Q1321 975 1354 977Q1386 979 1419 980Q1452 982 1484 986Q1517 990 1550 994Q1583 998 1616 1000Q1649 1001 1681 999Q1714 997 1746 990Q1779 984 1810 975Q1841 966 1872 957Q1903 948 1935 940Q1966 933 1955 903Z M1722 932Q1682 919 1660 919Q1638 919 1617 921Q1596 924 1575 927Q1554 930 1532 933Q1511 937 1490 942Q1468 947 1447 952Q1426 957 1406 961Q1385 965 1385 965Q1385 965 1406 963Q1427 961 1449 959Q1470 956 1492 953Q1513 951 1534 947Q1555 943 1576 943Q1596 942 1615 947Q1634 951 1652 959Q1669 966 1687 973Q1705 980 1713 956Z M1921 872Q1875 902 1853 920Q1831 939 1810 957Q1789 975 1767 990Q1745 1005 1722 1018Q1699 1030 1676 1041Q1653 1052 1630 1063Q1607 1074 1585 1085Q1564 1097 1542 1110Q1521 1123 1498 1131Q1475 1140 1451 1147Q1427 1154 1403 1160Q1379 1165 1379 1165Q1379 1165 1404 1163Q1429 1161 1454 1158Q1478 1155 1503 1151Q1528 1147 1554 1144Q1580 1140 1605 1132Q1630 1124 1654 1113Q1678 1101 1700 1087Q1723 1074 1746 1061Q1768 1048 1792 1038Q1816 1028 1842 1024Q1867 1019 1892 1019Q1917 1019 1941 1019Q1966 1020 1944 946Z M1469 1055Q1440 1045 1427 1045Q1413 1045 1401 1046Q1389 1047 1378 1050Q1368 1052 1358 1054Q1349 1057 1339 1060Q1329 1063 1317 1065Q1305 1068 1290 1073Q1276 1078 1276 1078Q1276 1078 1287 1090Q1298 1102 1311 1109Q1325 1116 1340 1118Q1354 1121 1369 1120Q1383 1118 1396 1113Q1409 1109 1420 1102Q1431 1095 1441 1087Q1451 1078 1460 1067Q1469 1055 1469 1055Z M1927 1007Q1879 1027 1856 1041Q1833 1056 1812 1072Q1791 1088 1770 1104Q1749 1120 1728 1133Q1706 1147 1684 1160Q1662 1172 1639 1184Q1617 1196 1595 1209Q1573 1222 1553 1237Q1532 1251 1511 1264Q1489 1277 1467 1289Q1445 1300 1422 1311Q1400 1322 1400 1322Q1400 1322 1424 1314Q1447 1306 1471 1297Q1495 1288 1518 1279Q1541 1269 1565 1260Q1590 1251 1612 1239Q1634 1227 1656 1214Q1678 1201 1700 1188Q1722 1176 1745 1166Q1768 1156 1792 1150Q1816 1143 1841 1140Q1866 1136 1890 1133Q1914 1130 1938 1125Q1962 1120 1944 1064Z M1469 1279Q1441 1275 1428 1274Q1416 1273 1403 1272Q1391 1271 1378 1271Q1364 1271 1350 1272Q1336 1274 1322 1278Q1308 1281 1295 1288Q1283 1295 1272 1306Q1262 1317 1262 1317Q1262 1317 1276 1319Q1290 1321 1303 1321Q1315 1322 1328 1323Q1340 1324 1353 1324Q1367 1324 1380 1322Q1394 1321 1408 1318Q1422 1314 1435 1307Q1449 1301 1459 1290Q1469 1279 1469 1279Z M1949 1127Q1905 1121 1883 1122Q1860 1124 1838 1131Q1816 1139 1795 1152Q1775 1165 1757 1180Q1739 1196 1722 1211Q1705 1226 1688 1240Q1671 1255 1654 1270Q1637 1285 1622 1302Q1606 1320 1592 1339Q1578 1358 1565 1377Q1551 1397 1537 1416Q1523 1435 1523 1435Q1523 1435 1540 1418Q1557 1402 1574 1385Q1591 1369 1608 1353Q1626 1338 1642 1322Q1658 1307 1674 1293Q1690 1279 1708 1269Q1725 1258 1745 1253Q1764 1248 1783 1248Q1803 1249 1822 1251Q1841 1253 1859 1254Q1878 1255 1897 1253Q1916 1250 1936 1244Q1956 1238 1953 1183Z M1503 1323Q1477 1316 1466 1315Q1455 1314 1445 1313Q1436 1313 1426 1314Q1417 1315 1407 1317Q1397 1319 1387 1323Q1377 1327 1366 1332Q1355 1338 1345 1348Q1335 1358 1335 1358Q1335 1358 1347 1366Q1358 1374 1370 1378Q1381 1382 1393 1384Q1404 1386 1416 1386Q1428 1385 1440 1382Q1451 1379 1462 1373Q1473 1367 1482 1358Q1491 1349 1497 1336Q1503 1323 1503 1323Z M1913 1193Q1856 1237 1828 1260Q1800 1283 1772 1303Q1743 1323 1713 1339Q1683 1355 1652 1366Q1621 1378 1591 1386Q1560 1394 1530 1401Q1499 1408 1468 1413Q1437 1418 1404 1421Q1371 1424 1336 1421Q1302 1417 1267 1411Q1232 1405 1197 1397Q1161 1389 1161 1389Q1161 1389 1196 1400Q1230 1412 1265 1423Q1299 1433 1333 1441Q1368 1449 1402 1456Q1437 1463 1472 1464Q1506 1465 1541 1459Q1575 1453 1608 1441Q1641 1430 1672 1415Q1704 1401 1736 1386Q1767 1372 1801 1361Q1834 1350 1868 1343Q1902 1336 1936 1332Q1970 1327 1941 1260Z"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Vila Nova F.C. · Brasileirão Série A 2027</p>
+      <h1 class="disp"><span>LONGE</span><span>DE CASA</span></h1>
+      <p class="lead">O guia do torcedor colorado para os 19 jogos fora de casa: quanto custa, quanto tempo leva e onde o Tigre é bem-vindo. Escolha os seus e mande para a galera.</p>
+      <div class="hero-stats">
+        <div><strong data-count="19">0</strong><small>jogos fora</small></div>
+        <div><strong data-count="12">0</strong><small>cidades</small></div>
+        <div><strong data-count="46">0</strong><small>mil km ida e volta</small></div>
+      </div>
+      <div class="cta"><a class="btn btn-light" href="#mapa">Ver o mapa →</a><a class="btn btn-ghost" href="#jogos">Escolher jogos</a></div>
+    </div>
+    <img class="hero-shield" src="escudo.png" alt="Escudo do Vila Nova F.C.">
+  </div>
+  <div class="scroll-hint">role<i></i></div>
+</header>
+
+<section class="sec map-sec" id="mapa">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">O mapa da estrada</p><h2 class="disp">De Goiânia<br>para o Brasil</h2></div>
+      <p>Toque numa cidade para ver adversários, estádio, preços e o clima entre as torcidas. A cor de cada ponto mostra a torcida mais rival da cidade.</p>
+    </div>
+    <div class="map-shell reveal">
+      <div id="map" role="application" aria-label="Mapa das viagens"></div>
+      <aside class="map-side">
+        <div class="legend" id="legend"></div>
+        <div class="city-list" id="cityList"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="jogos">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Destino a destino</p><h2 class="disp">Os 19 jogos<br>fora de casa</h2></div>
+      <p>Marque com ♥ os jogos que você quer acompanhar. Toque no card para ver o estádio, o transporte e as torcidas.</p>
+    </div>
+  </div>
+  <div class="filters"><div class="wrap" id="filters"></div></div>
+  <div class="wrap"><div class="grid" id="grid"></div></div>
+</section>
+
+<section class="sec tor-sec" id="torcidas">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Mapa das torcidas</p><h2 class="disp">Amigos, neutros<br>e rivais</h2></div>
+      <p>Classificação da torcida do Vila. Jogos contra inimigas pedem planejamento extra de segurança.</p>
+    </div>
+    <div class="tiers" id="tiers"></div>
+    <div class="safety reveal"><b>Em jogo de risco</b><span>Viaje em grupo e com a caravana organizada · fique no setor visitante e siga a escolta da PM · evite a camisa do Vila no trajeto · confira as orientações do clube antes de sair.</span></div>
+  </div>
+</section>
+
+<section class="sec ver-sec" id="veredito">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Ônibus ou avião?</p><h2 class="disp">O veredito<br>da estrada</h2></div>
+      <p>Duas passagens de ônibus (ida e volta) contra o avião ida e volta, pelas médias pesquisadas. Até o Rio, o ônibus compensa; no Sul e no Nordeste, o avião sai mais barato.</p>
+    </div>
+    <div class="vlegend reveal"><span><i style="background:var(--red)"></i>Ônibus ida e volta</span><span><i style="background:var(--paper)"></i>Avião ida e volta</span></div>
+    <div class="ver-grid" id="ver"></div>
+  </div>
+</section>
+
+<section class="sec plan-sec" id="lista">
+  <svg class="stripes" viewBox="0 0 900 1080" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M929 -1Q891 11 871 13Q851 15 832 15Q812 15 792 16Q772 17 752 19Q731 21 711 25Q690 28 669 32Q649 36 628 40Q607 43 587 45Q566 47 546 52Q526 57 506 62Q487 68 467 75Q448 83 448 83Q448 83 468 78Q488 73 508 69Q528 66 548 64Q568 62 588 60Q608 58 629 60Q649 61 670 64Q691 67 712 70Q732 73 754 74Q775 75 796 74Q817 72 838 67Q859 63 879 58Q900 53 920 49Q940 45 935 22Z M693 45Q675 35 665 30Q656 26 645 24Q634 22 623 20Q612 19 602 18Q592 17 581 17Q571 16 561 17Q550 17 540 18Q530 19 530 19Q530 19 540 20Q550 20 561 21Q571 22 581 22Q591 23 601 26Q610 29 619 34Q628 39 637 44Q645 50 655 55Q665 59 675 62Q686 64 690 55Z M908 27Q886 46 876 58Q866 69 855 79Q845 88 834 95Q823 101 811 105Q799 108 787 110Q774 112 763 113Q751 115 739 118Q727 121 714 125Q702 130 688 130Q675 131 661 130Q647 130 633 128Q618 126 618 126Q618 126 632 131Q646 136 659 140Q673 144 687 147Q701 150 714 155Q728 159 742 160Q756 160 770 158Q784 155 796 151Q809 147 822 143Q835 138 848 137Q861 135 875 136Q889 137 904 140Q918 143 932 145Q946 147 927 87Z M805 124Q789 120 781 117Q774 114 766 112Q758 110 750 109Q741 108 733 108Q724 108 716 107Q708 106 699 106Q691 106 682 107Q674 108 674 108Q674 108 682 108Q691 109 699 110Q707 112 715 113Q723 115 730 119Q737 123 745 127Q752 131 760 134Q768 136 776 137Q785 138 793 140Q801 141 803 132Z M932 187Q902 189 886 188Q871 188 855 189Q840 189 824 191Q808 194 792 197Q776 200 760 204Q744 207 728 210Q712 213 696 216Q681 218 665 220Q649 222 634 226Q619 230 604 234Q589 238 574 242Q559 246 559 246Q559 246 574 244Q590 241 605 239Q620 237 636 235Q651 234 667 231Q682 228 698 227Q713 226 729 227Q745 228 761 230Q777 232 793 235Q809 237 825 239Q842 240 858 239Q874 238 891 235Q907 232 922 228Q938 224 935 205Z M840 205Q826 209 819 208Q813 207 806 206Q799 204 792 204Q785 204 778 205Q770 206 762 205Q755 204 747 204Q740 204 733 204Q725 204 725 204Q725 204 732 205Q740 207 746 209Q753 212 760 214Q767 217 774 221Q781 225 788 228Q795 230 803 231Q811 231 819 230Q827 229 834 230Q842 231 841 218Z M616 291Q601 290 595 291Q588 293 583 295Q577 297 571 299Q566 302 561 305Q556 308 551 312Q547 315 542 320Q537 324 534 330Q530 336 530 336Q530 336 537 337Q544 338 550 337Q557 337 563 335Q569 334 575 331Q581 329 586 325Q591 322 596 318Q601 313 605 308Q609 304 612 297Q616 291 616 291Z M904 241Q874 269 859 284Q845 299 829 313Q814 326 798 337Q782 347 765 356Q748 364 731 372Q714 379 698 386Q682 393 665 400Q649 406 632 412Q615 419 597 422Q579 425 561 427Q542 429 524 431Q505 433 505 433Q505 433 524 433Q543 434 561 435Q580 435 598 435Q617 435 636 435Q655 435 675 432Q694 429 712 423Q731 417 748 408Q766 398 782 387Q799 377 816 366Q833 356 852 348Q870 340 889 336Q908 331 927 328Q946 325 925 283Z M797 342Q779 340 770 340Q761 340 752 339Q743 338 735 336Q727 333 719 330Q711 328 702 325Q694 323 686 319Q678 315 670 311Q663 306 663 306Q663 306 670 311Q677 317 684 322Q692 327 700 332Q707 337 716 339Q724 342 732 344Q741 347 749 350Q757 354 764 359Q772 364 779 368Q787 372 792 357Z M604 373Q587 364 578 361Q570 359 562 357Q554 356 545 355Q537 355 528 356Q519 357 510 361Q502 364 494 369Q486 374 480 382Q474 391 474 391Q474 391 483 393Q493 396 501 397Q509 398 516 398Q524 399 531 399Q539 399 547 398Q555 397 563 395Q572 394 580 390Q588 387 596 380Q604 373 604 373Z M913 376Q880 405 863 418Q845 431 827 442Q809 452 790 460Q771 469 751 476Q732 484 713 491Q694 499 675 507Q656 515 637 524Q617 532 598 540Q578 547 558 554Q538 561 519 568Q499 574 479 582Q459 589 459 589Q459 589 480 584Q500 578 520 574Q541 569 561 565Q582 560 603 557Q624 553 645 549Q666 545 686 540Q707 535 727 527Q747 519 766 509Q785 500 804 490Q823 479 842 470Q861 461 882 454Q902 446 923 441Q944 436 928 406Z M531 554Q510 549 500 550Q490 551 480 555Q470 558 461 563Q452 567 444 573Q436 580 429 586Q422 593 416 601Q409 608 404 618Q398 627 398 627Q398 627 409 625Q420 624 429 620Q439 617 447 612Q456 608 464 603Q472 598 480 593Q487 588 494 583Q501 578 508 572Q516 567 524 560Q531 554 531 554Z M928 539Q899 551 884 553Q869 555 853 555Q838 555 823 556Q807 556 791 558Q775 560 759 564Q742 567 726 571Q709 575 692 579Q676 583 659 585Q643 587 627 592Q611 597 596 603Q581 610 566 617Q552 625 552 625Q552 625 567 620Q583 614 598 611Q614 607 630 605Q646 604 662 602Q677 600 694 602Q710 604 726 607Q743 611 759 614Q776 617 793 619Q810 620 827 618Q845 616 861 611Q878 607 895 601Q911 596 927 592Q944 588 936 564Z M932 666Q893 668 874 665Q855 662 835 658Q816 655 795 654Q775 653 754 654Q732 656 710 660Q688 663 667 667Q645 670 624 674Q603 677 583 679Q562 681 542 687Q522 693 503 701Q484 709 465 718Q446 727 446 727Q446 727 466 721Q486 715 506 711Q526 707 546 705Q565 703 585 700Q605 697 625 699Q645 702 665 708Q685 713 705 721Q725 728 745 735Q766 741 787 744Q809 747 831 746Q853 745 875 742Q897 738 918 735Q939 732 935 699Z M885 690Q862 721 851 738Q840 755 829 770Q818 785 805 796Q792 807 777 815Q763 823 748 829Q734 835 720 840Q706 846 691 852Q677 858 662 865Q646 871 629 873Q612 875 593 875Q575 875 556 874Q537 873 537 873Q537 873 556 878Q574 882 593 886Q611 890 629 892Q647 895 666 898Q685 901 703 899Q721 897 739 891Q756 884 772 875Q787 866 802 856Q817 845 832 837Q848 829 865 824Q883 819 901 817Q919 816 937 815Q955 814 920 752Z M539 913Q516 906 506 907Q495 908 486 910Q478 913 470 917Q463 920 457 924Q451 928 446 933Q440 937 434 943Q428 949 420 958Q413 967 413 967Q413 967 423 974Q433 981 444 983Q454 985 465 984Q475 983 485 979Q494 975 502 970Q510 964 516 957Q521 950 526 942Q531 934 535 924Q539 913 539 913Z M930 878Q899 875 883 876Q867 876 851 880Q835 884 819 891Q804 897 790 905Q775 914 762 922Q748 931 735 939Q721 947 708 956Q694 965 682 975Q669 985 657 996Q645 1008 633 1019Q621 1031 609 1042Q598 1053 598 1053Q598 1053 611 1043Q624 1034 637 1024Q651 1014 664 1005Q677 996 690 986Q703 977 716 969Q729 961 743 955Q756 949 771 946Q785 942 800 942Q815 942 829 942Q844 943 859 943Q873 943 888 942Q903 940 918 937Q934 933 932 906Z M909 935Q890 960 880 970Q870 980 859 986Q848 992 836 995Q824 997 812 998Q801 999 789 1000Q778 1001 766 1004Q755 1006 742 1008Q729 1011 716 1012Q703 1013 689 1012Q676 1012 662 1010Q648 1009 635 1008Q621 1007 621 1007Q621 1007 634 1011Q647 1015 660 1020Q673 1024 686 1029Q699 1033 712 1038Q725 1044 739 1048Q753 1053 767 1055Q781 1057 795 1056Q810 1054 823 1050Q837 1045 850 1040Q863 1035 876 1031Q890 1027 904 1027Q919 1026 934 1028Q950 1029 929 982Z M666 1025Q655 1013 651 1009Q647 1006 643 1004Q638 1002 634 1001Q629 1001 623 1002Q618 1003 613 1006Q608 1010 603 1015Q599 1020 597 1028Q595 1037 595 1037Q595 1037 602 1041Q609 1046 613 1048Q618 1051 621 1052Q625 1054 628 1055Q632 1055 636 1054Q640 1053 645 1051Q650 1049 654 1044Q659 1040 662 1033Q666 1025 666 1025Z M926 1113Q889 1131 869 1135Q850 1138 831 1138Q811 1137 792 1136Q772 1134 752 1133Q732 1131 710 1130Q689 1130 666 1129Q644 1129 622 1128Q599 1127 578 1124Q556 1121 534 1122Q513 1122 492 1124Q471 1126 450 1131Q430 1135 430 1135Q430 1135 450 1133Q471 1132 492 1132Q513 1133 533 1136Q554 1139 575 1142Q596 1145 617 1153Q638 1160 659 1168Q680 1176 702 1183Q723 1189 746 1193Q768 1196 791 1195Q813 1194 835 1190Q857 1186 879 1181Q901 1176 922 1171Q944 1167 935 1140Z M796 1136Q777 1150 769 1160Q762 1171 755 1181Q748 1190 740 1199Q732 1207 724 1216Q715 1224 708 1233Q701 1242 694 1250Q686 1257 677 1264Q668 1271 668 1271Q668 1271 678 1266Q688 1261 698 1254Q707 1248 717 1241Q726 1234 734 1226Q742 1217 750 1209Q758 1202 768 1197Q778 1192 789 1189Q799 1187 809 1184Q820 1181 808 1158Z M932 1174Q893 1167 873 1167Q852 1168 832 1174Q812 1179 793 1189Q774 1198 757 1208Q739 1219 723 1228Q706 1238 689 1247Q672 1257 656 1266Q639 1275 623 1287Q608 1298 593 1309Q578 1321 562 1332Q547 1343 531 1353Q516 1363 516 1363Q516 1363 533 1356Q550 1349 568 1341Q585 1333 602 1324Q619 1316 636 1307Q652 1298 668 1289Q684 1280 701 1273Q718 1266 735 1263Q752 1259 770 1261Q788 1262 805 1266Q822 1269 839 1273Q856 1276 873 1277Q891 1277 910 1275Q928 1272 930 1223Z M749 1209Q725 1210 713 1213Q701 1216 689 1218Q678 1220 666 1220Q655 1220 644 1219Q632 1218 621 1218Q610 1218 598 1215Q587 1212 576 1207Q564 1202 564 1202Q564 1202 575 1209Q586 1215 597 1219Q608 1224 620 1227Q631 1230 643 1231Q655 1231 666 1231Q678 1231 689 1232Q701 1234 712 1237Q723 1241 734 1244Q745 1248 747 1228Z M610 1305Q594 1296 588 1293Q582 1291 577 1290Q571 1288 566 1288Q560 1288 554 1290Q548 1291 542 1294Q536 1297 530 1302Q524 1308 520 1317Q516 1325 516 1325Q516 1325 523 1331Q531 1336 537 1339Q543 1342 549 1343Q554 1345 561 1345Q567 1345 573 1344Q580 1342 587 1338Q593 1335 598 1329Q604 1323 607 1314Q610 1305 610 1305Z"/></svg>
+  <div class="wrap" style="position:relative">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Partiu, Tigre!</p><h2 class="disp">Minha lista<br>de viagens</h2></div>
+      <p>Monte sua lista, veja quanto vai rodar e gastar, e mande o link para os amigos compararem.</p>
+    </div>
+    <div class="friend" id="friend"></div>
+    <div class="plan">
+      <div class="plan-list" id="planList"></div>
+      <div class="plan-sum" id="planSum"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <img src="escudo-mono.png" alt="Escudo do Vila Nova F.C. em versão monocromática">
+    <div>
+      <h4>De onde vêm os números</h4>
+      <ul>
+        <li><b>Adversários:</b> clubes confirmados na Série A 2027 após o Brasileirão e os playoffs da Série B 2026.</li>
+        <li><b>Distâncias:</b> rotas rodoviárias de valorfinal.com.br e emsampa.com.br; valores com ≈ são estimados.</li>
+        <li><b>Ônibus:</b> preço médio ou faixa e duração em Buser, BusOn e Omio (só ida). <b>Avião:</b> média ida e volta e tempo de voo em Kayak e Mundi. Pesquisa de dezembro de 2026 — preços mudam com data e antecedência.</li>
+        <li><b>Estádios:</b> capacidades de reportagens do O Popular, Placar e Soccerway; fotos e resumos da Wikipédia (licenças livres, ver crédito em cada foto).</li>
+        <li><b>Torcidas:</b> classificação informada pela torcida do Vila; organizadas de Mirassol, Novorizontino e Bragantino conforme cadastro da Federação Paulista de Futebol.</li>
+      </ul>
+      <p style="margin-top:18px">Feito por torcedor, para torcedor. Vamos, Tigre!</p>
+    </div>
+  </div>
+</footer>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalhes do jogo"></aside>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const STRIPE_CARD = "<svg class=\"\" viewBox=\"0 0 640 400\" preserveAspectRatio=\"xMaxYMid slice\" aria-hidden=\"true\"><path d=\"M657 -36Q635 -18 625 -9Q614 0 603 9Q593 18 581 27Q570 35 559 42Q547 50 536 57Q524 64 513 71Q501 78 490 85Q478 91 467 98Q455 104 443 110Q431 115 419 120Q407 125 394 130Q382 135 382 135Q382 135 395 131Q407 127 420 123Q432 118 445 114Q458 110 470 106Q483 101 496 96Q508 91 520 84Q532 77 544 70Q555 62 566 54Q577 45 589 37Q600 29 612 22Q624 15 636 10Q649 4 662 -0Q674 -5 666 -20Z M405 63Q396 61 391 60Q387 60 382 60Q378 60 373 61Q369 62 364 64Q360 66 356 69Q352 72 349 75Q346 79 344 84Q342 89 342 89Q342 89 347 87Q351 86 355 84Q359 82 363 81Q367 80 370 78Q374 77 377 76Q381 75 385 74Q389 72 393 71Q397 69 401 66Q405 63 405 63Z M671 36Q639 32 622 32Q606 33 589 36Q573 39 557 45Q542 50 527 57Q512 64 497 72Q483 79 468 87Q454 95 440 104Q425 112 411 122Q397 132 384 143Q370 154 357 165Q344 176 330 188Q317 199 317 199Q317 199 331 189Q346 179 360 169Q374 159 389 150Q403 140 417 131Q431 122 445 113Q459 105 474 99Q488 92 503 88Q518 84 534 83Q549 81 564 82Q579 82 594 82Q609 82 624 82Q639 81 655 80Q670 78 671 57Z M377 88Q365 83 358 83Q351 83 345 85Q339 86 333 89Q327 91 323 94Q318 97 313 100Q309 102 304 105Q300 108 294 112Q289 116 289 116Q289 116 295 119Q301 122 308 122Q315 122 321 121Q328 120 333 117Q339 115 344 112Q349 109 354 106Q358 103 363 100Q367 96 372 92Q377 88 377 88Z M663 102Q639 109 628 115Q616 120 605 125Q593 131 582 136Q570 141 559 146Q547 150 535 154Q524 158 512 161Q500 165 488 169Q477 172 465 176Q453 180 441 183Q429 185 417 187Q404 189 392 190Q379 192 379 192Q379 192 392 191Q405 191 417 190Q430 189 442 187Q454 186 467 184Q479 182 491 179Q503 176 515 172Q527 168 539 164Q551 160 562 156Q574 153 586 150Q599 147 611 146Q623 144 635 143Q648 141 660 140Q672 138 668 120Z M549 158Q535 154 528 151Q521 149 514 146Q507 144 500 142Q493 139 486 137Q479 135 471 133Q464 132 457 131Q450 129 443 129Q435 128 435 128Q435 128 443 129Q450 130 457 132Q464 133 471 135Q478 137 485 140Q492 142 498 146Q505 149 512 152Q519 155 526 157Q533 159 540 161Q548 163 548 160Z M403 191Q390 192 383 193Q377 195 371 197Q365 199 360 201Q355 203 349 204Q344 206 338 207Q333 208 326 208Q320 208 313 208Q306 209 306 209Q306 209 312 212Q318 216 325 218Q332 220 339 221Q346 221 353 220Q359 218 365 216Q371 213 377 210Q383 207 388 203Q393 199 398 195Q403 191 403 191Z M669 164Q639 163 625 165Q610 166 596 169Q581 172 567 177Q554 181 540 186Q526 192 513 197Q500 202 487 207Q473 212 460 217Q447 223 434 229Q421 235 408 240Q395 246 382 251Q369 256 355 260Q342 264 342 264Q342 264 356 261Q369 258 383 254Q397 250 410 245Q424 241 437 236Q450 231 463 226Q476 220 490 215Q503 210 516 207Q530 203 544 202Q557 200 571 200Q585 199 599 200Q613 200 627 200Q641 199 655 199Q669 198 669 181Z M656 241Q636 262 625 270Q614 279 602 285Q590 291 578 295Q565 299 553 301Q540 304 527 306Q514 308 501 309Q488 311 474 312Q460 313 446 313Q431 313 416 312Q402 310 387 308Q372 307 357 305Q342 303 342 303Q342 303 357 306Q371 309 386 313Q401 316 415 320Q430 323 444 326Q459 330 473 332Q488 335 502 335Q517 336 531 334Q546 332 559 327Q573 323 586 317Q599 312 612 306Q625 301 639 297Q652 292 667 289Q681 285 668 263Z M676 353Q649 354 636 353Q622 352 608 352Q594 352 579 354Q565 355 550 358Q536 362 522 366Q508 371 495 376Q481 381 469 387Q456 393 443 400Q431 406 420 415Q409 425 398 435Q387 446 377 457Q367 468 367 468Q367 468 378 458Q389 448 401 439Q413 430 425 422Q436 415 448 408Q460 401 473 397Q485 393 498 392Q512 391 525 392Q539 392 552 394Q566 396 580 397Q594 398 609 397Q623 396 638 394Q653 392 666 389Q680 386 678 370Z M528 372Q524 388 521 394Q517 401 513 407Q508 413 503 418Q498 424 494 429Q489 435 484 441Q479 447 473 452Q468 457 463 463Q458 469 458 469Q458 469 464 464Q470 459 476 455Q482 450 488 446Q495 442 501 437Q508 433 513 427Q518 421 522 414Q526 407 531 400Q535 394 541 388Q546 382 537 377Z M367 437Q352 433 344 435Q337 436 329 438Q322 441 316 445Q309 449 304 453Q298 457 293 462Q288 466 283 471Q278 475 273 481Q268 487 268 487Q268 487 276 487Q284 488 291 487Q299 485 306 482Q313 479 319 475Q325 472 330 468Q336 464 341 459Q346 455 351 451Q356 447 362 442Q367 437 367 437Z M670 387Q646 384 634 385Q622 385 609 388Q597 390 585 395Q574 399 562 405Q551 410 541 415Q530 420 519 425Q509 430 498 435Q488 440 477 446Q467 452 457 458Q448 465 438 470Q428 476 418 482Q407 487 407 487Q407 487 418 483Q429 479 440 475Q450 470 461 465Q472 460 482 455Q493 450 503 445Q513 440 524 437Q534 433 546 431Q557 429 568 429Q579 429 590 431Q602 432 613 433Q624 434 636 434Q647 433 659 432Q671 430 671 408Z M573 404Q561 406 556 409Q550 413 546 417Q541 422 537 426Q532 430 528 433Q523 437 519 441Q515 445 511 449Q506 453 502 456Q497 459 497 459Q497 459 503 457Q508 454 513 451Q517 448 522 445Q527 441 531 438Q536 435 541 433Q546 431 552 431Q558 430 563 430Q569 429 574 427Q579 424 576 414Z M450 457Q438 456 433 458Q427 459 422 462Q418 464 414 467Q410 469 406 472Q402 474 399 477Q396 480 392 483Q388 487 385 491Q382 496 382 496Q382 496 387 498Q393 499 398 499Q404 499 409 497Q414 496 419 493Q424 491 428 487Q432 484 436 480Q439 476 442 472Q445 468 448 463Q450 457 450 457Z M673 484Q647 478 634 475Q622 471 608 469Q595 467 581 466Q567 465 553 466Q538 466 524 467Q510 468 496 468Q482 468 469 468Q455 468 442 468Q428 467 415 469Q402 470 388 472Q375 473 362 475Q349 476 349 476Q349 476 362 476Q375 477 389 477Q402 477 415 478Q428 478 442 478Q455 478 468 480Q481 481 494 484Q508 487 520 491Q533 496 546 501Q559 507 572 511Q586 516 600 518Q613 521 628 522Q642 523 656 522Q670 521 671 502Z\"/></svg>";
+// ---------- DADOS ----------
+const HOME = {name:'Goiânia', lat:-16.686, lng:-49.264};
+const TIERS = {
+  A:{name:'Aliada', desc:'Torcidas parceiras do Vila', color:'#2F6B4F', rank:0},
+  N:{name:'Neutra', desc:'Sem histórico de conflito', color:'#3F6491', rank:1},
+  P:{name:'Neutra · atenção', desc:'Pequena chance de conflito', color:'#8A5E12', rank:2},
+  I:{name:'Inimiga', desc:'Chance de confronto', color:'#B33A0C', rank:3},
+  M:{name:'Inimiga mortal', desc:'Risco alto de confronto', color:'#1E0D0E', rank:4}
+};
+// bus: preço só ida (texto), mid numérico, tempo; air: preço i/v (texto), num, tempo
+const CITIES = {
+  mirassol:{name:'Mirassol', uf:'SP', lat:-20.819, lng:-49.521, km:540, approx:true,
+    bus:{p:'R$ 175–356', v:277, t:'≈10h até Rio Preto', n:'Sem linha direta: desça em S. J. do Rio Preto e pegue o ônibus local (≈30 min, ≈R$ 11).'},
+    air:{p:'R$ 1.188', v:1188, t:'≈3h45 com escala', n:'Voo até S. J. do Rio Preto (SJP), a ≈15 km.'}},
+  novo:{name:'Novo Horizonte', uf:'SP', lat:-21.468, lng:-49.221, km:620, approx:true,
+    bus:{p:'R$ 175–356', v:266, t:'≈10h até Rio Preto', n:'Sem linha direta: vá até S. J. do Rio Preto e siga por estrada até Novo Horizonte (trecho final não incluso).'},
+    air:{p:'R$ 1.188', v:1188, t:'≈3h45 com escala', n:'Voo até S. J. do Rio Preto (SJP) + trecho por estrada.'}},
+  bh:{name:'Belo Horizonte', uf:'MG', lat:-19.917, lng:-43.934, km:894,
+    bus:{p:'R$ 241', v:241, t:'≈14h50', n:'Preço médio, com saídas diretas da rodoviária de Goiânia.'},
+    air:{p:'R$ 909', v:909, t:'≈1h20 voo direto', n:'Média ida e volta até Confins (CNF).'}},
+  sp:{name:'São Paulo', uf:'SP', lat:-23.550, lng:-46.633, km:909,
+    bus:{p:'R$ 314', v:314, t:'≈15h30', n:'Preço médio; a viagem mais rápida faz em ≈12h30.'},
+    air:{p:'R$ 859', v:859, t:'≈1h30 voo direto', n:'Média ida e volta (Congonhas, Guarulhos ou Viracopos).'}},
+  braganca:{name:'Bragança Paulista', uf:'SP', lat:-22.952, lng:-46.542, km:915, approx:true,
+    bus:{p:'R$ 171', v:222, t:'≈14h30 até Campinas', n:'Preço médio até Campinas + ônibus Campinas → Bragança (≈1h15, ≈R$ 51).'},
+    air:{p:'R$ 859', v:908, t:'≈1h30 até SP', n:'Média ida e volta até São Paulo + ônibus até Bragança (≈1h, ≈R$ 49).'}},
+  santos:{name:'Santos', uf:'SP', lat:-23.960, lng:-46.333, km:1007,
+    bus:{p:'R$ 235–484', v:360, t:'≈21h', n:'Faixa de preços com saída direta para a rodoviária de Santos.'},
+    air:{p:'R$ 859', v:859, t:'≈1h30 até SP', n:'Média ida e volta até São Paulo + descida da serra até Santos.'}},
+  curitiba:{name:'Curitiba', uf:'PR', lat:-25.429, lng:-49.271, km:1217,
+    bus:{p:'R$ 503–799', v:651, t:'≈21h a 27h', n:'Faixa de preços, viagem direta.'},
+    air:{p:'R$ 838', v:838, t:'≈4h40 com escala', n:'Média ida e volta até Afonso Pena (CWB).'}},
+  rio:{name:'Rio de Janeiro', uf:'RJ', lat:-22.906, lng:-43.172, km:1298,
+    bus:{p:'R$ 403', v:403, t:'≈23h', n:'Preço médio; algumas opções fazem conexão em São Paulo.'},
+    air:{p:'R$ 1.002', v:1002, t:'≈1h45 voo direto', n:'Média ida e volta (Galeão ou Santos Dumont).'}},
+  salvador:{name:'Salvador', uf:'BA', lat:-12.971, lng:-38.501, km:1692,
+    bus:{p:'R$ 662–940', v:801, t:'≈31h a 36h', n:'Faixa de preços, viagem direta.'},
+    air:{p:'R$ 1.282', v:1282, t:'≈2h voo direto', n:'Média ida e volta (SSA).'}},
+  caxias:{name:'Caxias do Sul', uf:'RS', lat:-29.168, lng:-51.179, km:1700, approx:true,
+    bus:{p:'R$ 946', v:946, t:'≈37h até Porto Alegre', n:'Sem linha direta: preço médio até Porto Alegre + trecho rodoviário até Caxias.'},
+    air:{p:'≈R$ 1.275', v:1275, t:'≈4h35 com escala', n:'Faixa típica ida e volta de R$ 1.225 a R$ 1.325 (CXJ).'}},
+  poa:{name:'Porto Alegre', uf:'RS', lat:-30.034, lng:-51.217, km:1835,
+    bus:{p:'R$ 946', v:946, t:'≈37h', n:'Preço médio, viagem direta.'},
+    air:{p:'R$ 832', v:832, t:'≈4h55 com escala', n:'Média ida e volta (POA) — sai mais barato que o ônibus.'}},
+  fortaleza:{name:'Fortaleza', uf:'CE', lat:-3.731, lng:-38.526, km:2340,
+    bus:{p:'R$ 943–1.010', v:977, t:'≈53h', n:'Mais de dois dias de estrada.'},
+    air:{p:'R$ 1.309', v:1309, t:'≈5h com escala', n:'Média ida e volta (FOR).'}}
+};
+// wiki: títulos na Wikipédia (pt, depois en) para foto e resumo
+const GAMES = [
+ {id:'mirassol', club:'Mirassol', city:'mirassol', stadium:'Estádio José Maria de Campos Maia', nick:'Maião', cap:'≈15.000', inaug:null, tor:[['N','Fúria do Leão']], wiki:['Estádio_José_Maria_de_Campos_Maia','José_Maria_de_Campos_Maia_Stadium']},
+ {id:'novorizontino', club:'Novorizontino', city:'novo', stadium:'Estádio Jorge Ismael de Biasi', nick:'Jorjão', cap:'≈16.000', inaug:null, tor:[['N','FanaTigrão, Garra do Tigre, Raça Novorizontina']], wiki:['Estádio_Doutor_Jorge_Ismael_de_Biasi','Estádio_Jorge_Ismael_de_Biasi']},
+ {id:'atletico-mg', club:'Atlético-MG', city:'bh', stadium:'Arena MRV', cap:'46.000', inaug:2023, tor:[['A','Galoucura, GRD']], wiki:['Arena_MRV']},
+ {id:'cruzeiro', club:'Cruzeiro', city:'bh', stadium:'Mineirão', cap:'61.927', inaug:1965, tor:[['M','Máfia Azul, Pavilhão Independente']], wiki:['Mineirão']},
+ {id:'corinthians', club:'Corinthians', city:'sp', stadium:'Neo Química Arena', cap:'49.205', inaug:2014, tor:[['I','Gaviões da Fiel']], wiki:['Neo_Química_Arena']},
+ {id:'palmeiras', club:'Palmeiras', city:'sp', stadium:'Allianz Parque', cap:'43.713', inaug:2014, tor:[['M','Mancha Verde']], wiki:['Allianz_Parque']},
+ {id:'sao-paulo', club:'São Paulo', city:'sp', stadium:'MorumBIS', cap:'66.795', inaug:1960, tor:[['N','Independente, Dragões da Real']], wiki:['Estádio_do_Morumbi','Estádio_Cícero_Pompeu_de_Toledo','Morumbi_Stadium']},
+ {id:'bragantino', club:'Red Bull Bragantino', city:'braganca', stadium:'Estádio Nabi Abi Chedid', cap:'17.022', inaug:1949, tor:[['N','Guerreiros do Leão, Fanáticos do Puleiro, Toros Lokos']], wiki:['Estádio_Nabi_Abi_Chedid']},
+ {id:'santos', club:'Santos', city:'santos', stadium:'Vila Belmiro', cap:'≈16.000', inaug:1916, tor:[['A','Torcida Jovem, Sangue Jovem, BBF']], wiki:['Vila_Belmiro','Estádio_Urbano_Caldeira']},
+ {id:'athletico', club:'Athletico-PR', city:'curitiba', stadium:'Arena da Baixada', cap:'42.372', inaug:1914, tor:[['A','Os Fanáticos']], wiki:['Arena_da_Baixada']},
+ {id:'coritiba', club:'Coritiba', city:'curitiba', stadium:'Couto Pereira', cap:'40.502', inaug:1932, tor:[['M','Império Alviverde']], wiki:['Estádio_Couto_Pereira','Estádio_Major_Antônio_Couto_Pereira']},
+ {id:'flamengo', club:'Flamengo', city:'rio', stadium:'Maracanã', cap:'78.838', inaug:1950, tor:[['I','Torcida Jovem Fla, Urubuzada']], wiki:['Estádio_do_Maracanã','Maracanã_Stadium']},
+ {id:'fluminense', club:'Fluminense', city:'rio', stadium:'Maracanã', cap:'78.838', inaug:1950, tor:[['A','Força Flu, Young Flu']], wiki:['Estádio_do_Maracanã','Maracanã_Stadium']},
+ {id:'vasco', club:'Vasco', city:'rio', stadium:'São Januário', cap:'21.419', inaug:1927, tor:[['M','Força Jovem']], wiki:['Estádio_São_Januário']},
+ {id:'bahia', club:'Bahia', city:'salvador', stadium:'Arena Fonte Nova', cap:'48.902', inaug:2013, tor:[['M','Bamor']], wiki:['Arena_Fonte_Nova','Itaipava_Arena_Fonte_Nova']},
+ {id:'vitoria', club:'Vitória', city:'salvador', stadium:'Barradão', cap:'30.618', inaug:1986, tor:[['A','Camisa 12'],['P','Os Imbatíveis']], wiki:['Estádio_Manoel_Barradas','Barradão']},
+ {id:'juventude', club:'Juventude', city:'caxias', stadium:'Estádio Alfredo Jaconi', cap:'18.413', inaug:1975, tor:[['P','Mancha Verde']], wiki:['Estádio_Alfredo_Jaconi']},
+ {id:'gremio', club:'Grêmio', city:'poa', stadium:'Arena do Grêmio', cap:'55.396', inaug:2012, tor:[['M','Geral do Grêmio']], wiki:['Arena_do_Grêmio']},
+ {id:'fortaleza', club:'Fortaleza', city:'fortaleza', stadium:'Arena Castelão', cap:'63.903', inaug:1973, tor:[['A','Leões da TUF']], wiki:['Arena_Castelão','Estádio_Governador_Plácido_Castelo']}
+];
+GAMES.forEach(g=>{g.c=CITIES[g.city]; g.worst=g.tor.reduce((a,[t])=>TIERS[t].rank>TIERS[a].rank?t:a,g.tor[0][0]); g.best=g.tor.reduce((a,[t])=>TIERS[t].rank<TIERS[a].rank?t:a,g.tor[0][0]);});
+Object.entries(CITIES).forEach(([k,c])=>{c.id=k; c.games=GAMES.filter(g=>g.city===k); c.worst=c.games.reduce((a,g)=>TIERS[g.worst].rank>TIERS[a].rank?g.worst:a,'A'); c.cheap=(2*c.bus.v<=c.air.v)?'bus':'air';});
+const CITY_ORDER = Object.values(CITIES).sort((a,b)=>a.km-b.km);
+
+// ---------- UTIL ----------
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('pt-BR');
+const kmTxt=c=>(c.approx?'≈':'')+fmt(c.km)+' km';
+const pill=(t,txt)=>`<span class="tpill" style="background:${TIERS[t].color}">${TIERS[t].name}${txt?' · '+txt:''}</span>`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+
+// ---------- FOTOS (Wikipédia) ----------
+const photoCache={};
+async function wikiInfo(g){
+  if(photoCache[g.id]) return photoCache[g.id];
+  const key='wk:'+g.wiki[0]; let cached=null; try{cached=JSON.parse(sessionStorage.getItem(key))}catch(e){}
+  if(cached) return photoCache[g.id]=cached;
+  const p=(async()=>{
+    for(const lang of ['pt','en']){
+      for(const title of g.wiki){
+        try{
+          const r=await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`);
+          if(!r.ok) continue; const j=await r.json();
+          if(j.type==='disambiguation') continue;
+          const thumb=j.thumbnail&&j.thumbnail.source; if(!thumb && !j.extract) continue;
+          const big=thumb?thumb.replace(/\/\d+px-/,'/960px-'):null;
+          const info={thumb, big, orig:j.originalimage&&j.originalimage.source, extract:j.extract, url:j.content_urls&&j.content_urls.desktop.page, lang};
+          try{sessionStorage.setItem(key,JSON.stringify(info))}catch(e){}
+          return info;
+        }catch(e){ return null }
+      }
+    }
+    return null;
+  })();
+  photoCache[g.id]=p; return p;
+}
+function setImg(img,info,big){
+  if(!info||!info.thumb) return;
+  const srcs=[big?info.big:info.thumb.replace(/\/\d+px-/,'/640px-'), info.thumb, info.orig].filter(Boolean);
+  let i=0; img.onerror=()=>{i++; if(srcs[i]) img.src=srcs[i];}; img.onload=()=>img.classList.add('ok');
+  img.src=srcs[0];
+}
+
+// ---------- ESTADO ----------
+let picks=new Set(store.get('vn-picks',[]));
+const params=new URLSearchParams(location.hash.slice(1));
+let friend=params.get('lista')?params.get('lista').split(',').filter(id=>GAMES.some(g=>g.id===id)):null;
+function savePicks(){store.set('vn-picks',[...picks]); updateCount(); renderPlan(); $$('.go').forEach(b=>b.classList.toggle('on',picks.has(b.dataset.id)));}
+function toggle(id,btn){ if(picks.has(id)){picks.delete(id);toast('Removido da sua lista')} else {picks.add(id);toast('Adicionado à sua lista ♥')} if(btn){btn.classList.remove('burst');void btn.offsetWidth;btn.classList.add('burst')} savePicks(); const sb=$('#sheet .btn-red'); if(sb&&sb.dataset.id===id) syncSheetBtn(sb);}
+function updateCount(){const b=$('#count'); b.textContent=picks.size; b.classList.add('bump'); setTimeout(()=>b.classList.remove('bump'),250)}
+
+// ---------- NAV / HERO ----------
+addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+function countUp(el){const to=+el.dataset.count; if(reduce){el.textContent=to;return} const t0=performance.now(); const step=t=>{const k=Math.min(1,(t-t0)/1400); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step)}; requestAnimationFrame(step)}
+setTimeout(()=>$$('[data-count]').forEach(countUp),500);
+
+// ---------- MAPA ----------
+let map, routes={}, markers={};
+function arc(a,b,bend=.18){ // pontos de uma curva entre a e b
+  const pts=[], dx=b.lng-a.lng, dy=b.lat-a.lat, mx=(a.lng+b.lng)/2-dy*bend, my=(a.lat+b.lat)/2+dx*bend;
+  for(let i=0;i<=40;i++){const t=i/40, x=(1-t)*(1-t)*a.lng+2*(1-t)*t*mx+t*t*b.lng, y=(1-t)*(1-t)*a.lat+2*(1-t)*t*my+t*t*b.lat; pts.push([y,x]);}
+  return pts;
+}
+let tierFilter=null;
+function initMap(){
+  if(!window.L){ $('#map').innerHTML='<p style="padding:30px;color:#6A4A4B">O mapa não carregou. Verifique a conexão.</p>'; return; }
+  map=L.map('map',{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([-18,-46],4);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap · © CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);
+  map.on('click',()=>map.scrollWheelZoom.enable());
+  CITY_ORDER.forEach((c,i)=>{
+    const col=TIERS[c.worst].color==='#1E0D0E'?'#1E0D0E':TIERS[c.worst].color;
+    routes[c.id]=L.polyline(arc(HOME,c),{color:col,weight:2.5,opacity:.75,className:'route'}).addTo(map);
+    const icon=L.divIcon({className:'',html:`<div class="pin" style="background:${col};color:${col}"></div>`,iconSize:[18,18],iconAnchor:[9,9]});
+    markers[c.id]=L.marker([c.lat,c.lng],{icon,title:c.name,keyboard:true}).addTo(map)
+      .bindTooltip(`${c.name} · ${kmTxt(c)}`,{className:'pin-label',direction:'top',offset:[0,-10]})
+      .on('click',()=>focusCity(c.id,true));
+  });
+  L.marker([HOME.lat,HOME.lng],{icon:L.divIcon({className:'',html:'<div class="pin pin-home"></div>',iconSize:[46,54],iconAnchor:[23,40]}),zIndexOffset:1000})
+    .addTo(map).bindTooltip('Goiânia · casa do Tigre',{className:'pin-label',direction:'top',offset:[0,-34]});
+  fitAll();
+}
+function fitAll(){ if(!map) return; const b=L.latLngBounds([[HOME.lat,HOME.lng],...CITY_ORDER.map(c=>[c.lat,c.lng])]); map.fitBounds(b,{padding:[30,30]}); }
+let activeCity=null;
+function focusCity(id,openSheet){
+  activeCity=id; const c=CITIES[id];
+  $$('.city-row').forEach(r=>r.classList.toggle('active',r.dataset.id===id));
+  Object.entries(routes).forEach(([k,r])=>{ r.setStyle({weight:k===id?5:2.5,opacity:k===id?1:.25}); r.getElement()&&r.getElement().classList.toggle('route-hi',k===id); });
+  if(map) map.flyToBounds(L.latLngBounds([[HOME.lat,HOME.lng],[c.lat,c.lng]]),{padding:[60,60],duration:reduce?0:1.1,maxZoom:7});
+  if(openSheet){ if(c.games.length===1) openGame(c.games[0].id); else openCity(id); }
+}
+function renderSide(){
+  const lg=$('#legend');
+  lg.innerHTML=`<button class="chip on" data-t="">Todas</button>`+Object.entries(TIERS).map(([k,t])=>`<button class="chip" data-t="${k}"><i style="background:${t.color};box-shadow:0 0 0 2px rgba(255,255,255,.4)"></i>${t.name}</button>`).join('');
+  lg.onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; $$('#legend .chip').forEach(x=>x.classList.toggle('on',x===b)); tierFilter=b.dataset.t||null; applyMapFilter();};
+  $('#cityList').innerHTML=CITY_ORDER.map((c,i)=>`<button class="city-row" data-id="${c.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b><span class="dot" style="background:${TIERS[c.worst].color}"></span> ${c.name} · ${c.uf}</b><small>${c.games.map(g=>g.club).join(', ')}</small></span><span class="km">${kmTxt(c)}</span></button>`).join('');
+  $('#cityList').onclick=e=>{const r=e.target.closest('.city-row'); if(r) focusCity(r.dataset.id,true)};
+}
+function applyMapFilter(){
+  CITY_ORDER.forEach(c=>{const show=!tierFilter||c.games.some(g=>g.tor.some(([t])=>t===tierFilter));
+    const row=$(`.city-row[data-id="${c.id}"]`); row.style.display=show?'':'none';
+    if(map){ routes[c.id].setStyle({opacity:show?.75:.06}); const el=markers[c.id].getElement(); if(el) el.style.opacity=show?1:.15; }});
+}
+
+// ---------- CARDS ----------
+let filt={tier:null,mode:null}, sortBy='km';
+function card(g){
+  const c=g.c, best=c.cheap;
+  return `<article class="game reveal" data-id="${g.id}" tabindex="0" aria-label="${g.club}, ${c.name}">
+  <div class="ph"><div class="fallback">${STRIPE_CARD}</div><img alt="${g.stadium}" loading="lazy"><div class="grad"></div>
+    <div class="tier">${pill(g.worst)}</div>
+    <button class="go ${picks.has(g.id)?'on':''}" data-id="${g.id}" aria-label="Quero ir a ${g.club}">${HEART}</button>
+    <div class="km">${kmTxt(c)}<small>${c.name} · ${c.uf}</small></div></div>
+  <div class="gbody"><h3>${g.club}</h3><div class="where">${g.stadium}${g.nick?' ('+g.nick+')':''} · ${g.cap} lugares</div>
+    <div class="mini"><div class="${best==='bus'?'best':''}"><small>Ônibus (ida)</small><b>${c.bus.p}</b></div><div class="${best==='air'?'best':''}"><small>Avião (ida+volta)</small><b>${c.air.p}</b></div></div></div></article>`;
+}
+function renderFilters(){
+  const f=$('#filters');
+  f.innerHTML=`<button class="fchip on" data-k="all">Todos</button>
+   <button class="fchip" data-k="tier" data-v="A">Aliadas</button><button class="fchip" data-k="tier" data-v="N">Neutras</button><button class="fchip" data-k="tier" data-v="R">Rivais</button>
+   <span class="fsep"></span><button class="fchip" data-k="mode" data-v="bus">Ônibus compensa</button><button class="fchip" data-k="mode" data-v="air">Avião compensa</button>
+   <span class="fsep"></span><button class="fchip" data-k="mine">♥ Minha lista</button>
+   <label class="sort">Ordenar <select id="sortSel"><option value="km">Distância</option><option value="cost">Custo</option><option value="risk">Risco</option><option value="cap">Capacidade</option></select></label>`;
+  f.onclick=e=>{const b=e.target.closest('.fchip'); if(!b) return;
+    if(b.dataset.k==='all'){filt={tier:null,mode:null,mine:false}; $$('#filters .fchip').forEach(x=>x.classList.toggle('on',x===b));}
+    else { const k=b.dataset.k; if(k==='mine'){filt.mine=!filt.mine; b.classList.toggle('on',filt.mine);} else { const same=filt[k]===b.dataset.v; filt[k]=same?null:b.dataset.v; $$(`#filters .fchip[data-k="${k}"]`).forEach(x=>x.classList.toggle('on',!same&&x===b)); }
+      $('#filters .fchip[data-k="all"]').classList.toggle('on',!filt.tier&&!filt.mode&&!filt.mine); }
+    applyFilters();};
+  $('#sortSel').onchange=e=>{sortBy=e.target.value; renderGrid();};
+}
+const capNum=g=>+g.cap.replace(/\D/g,'');
+function renderGrid(){
+  const arr=[...GAMES].sort((a,b)=> sortBy==='cost'? Math.min(2*a.c.bus.v,a.c.air.v)-Math.min(2*b.c.bus.v,b.c.air.v) : sortBy==='risk'? TIERS[b.worst].rank-TIERS[a.worst].rank : sortBy==='cap'? capNum(b)-capNum(a) : a.c.km-b.c.km);
+  $('#grid').innerHTML=arr.map(card).join('');
+  $$('#grid .game').forEach((el,i)=>{ el.style.transitionDelay=(i%4)*70+'ms'; const g=GAMES.find(x=>x.id===el.dataset.id); wikiInfo(g).then(info=>setImg(el.querySelector('.ph img'),info,false)); io.observe(el); });
+  applyFilters();
+}
+function applyFilters(){
+  $$('#grid .game').forEach(el=>{const g=GAMES.find(x=>x.id===el.dataset.id); let ok=true;
+    if(filt.tier==='A') ok=g.tor.some(([t])=>t==='A'); if(filt.tier==='N') ok=g.tor.some(([t])=>t==='N'||t==='P'); if(filt.tier==='R') ok=g.tor.some(([t])=>t==='I'||t==='M');
+    if(ok&&filt.mode) ok=g.c.cheap===filt.mode; if(ok&&filt.mine) ok=picks.has(g.id);
+    el.classList.toggle('hide',!ok);});
+}
+$('#grid').addEventListener('click',e=>{const go=e.target.closest('.go'); if(go){e.stopPropagation(); toggle(go.dataset.id,go); return} const c=e.target.closest('.game'); if(c) openGame(c.dataset.id)});
+$('#grid').addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest('.game'); if(c) openGame(c.dataset.id)}});
+
+// ---------- SHEET ----------
+const sheet=$('#sheet'), bg=$('#sheetBg');
+function openSheet(html){sheet.innerHTML='<div class="grab"></div><button class="x" aria-label="Fechar">×</button>'+html; sheet.scrollTop=0; sheet.classList.add('open'); bg.classList.add('open'); document.body.style.overflow='hidden'; sheet.querySelector('.x').onclick=closeSheet; requestAnimationFrame(()=>setTimeout(()=>$$('#sheet [data-w]').forEach(f=>f.style.width=f.dataset.w),80));}
+function closeSheet(){sheet.classList.remove('open'); bg.classList.remove('open'); document.body.style.overflow='';}
+bg.onclick=closeSheet; addEventListener('keydown',e=>{if(e.key==='Escape') closeSheet()});
+// arrastar para fechar no celular
+let y0=null; sheet.addEventListener('touchstart',e=>{if(sheet.scrollTop<=0) y0=e.touches[0].clientY},{passive:true});
+sheet.addEventListener('touchmove',e=>{if(y0===null) return; const d=e.touches[0].clientY-y0; if(d>0) sheet.style.transform=`translateY(${d}px)`},{passive:true});
+sheet.addEventListener('touchend',e=>{if(y0===null) return; const d=(e.changedTouches[0].clientY-y0); sheet.style.transform=''; y0=null; if(d>120) closeSheet()});
+function syncSheetBtn(b){const on=picks.has(b.dataset.id); b.classList.toggle('on',on); b.textContent=on?'✓ Na minha lista':'♥ Quero ir'}
+function transportBlock(c){
+  const busRT=2*c.bus.v, max=Math.max(busRT,c.air.v)*1.08;
+  return `<div class="blk"><h4>Como chegar</h4><div class="cmp">
+    <div class="bar"><span>Ônibus<br><small class="note">${c.bus.t}</small></span><div class="track"><div class="fill bus" data-w="${busRT/max*100}%">≈ R$ ${fmt(busRT)} ida e volta</div></div></div>
+    <div class="bar"><span>Avião<br><small class="note">${c.air.t}</small></span><div class="track"><div class="fill air" data-w="${c.air.v/max*100}%">${c.air.p} ida e volta</div></div></div>
+    <p class="note">Ônibus: ${c.bus.p} só ida. ${c.bus.n}</p><p class="note">Avião: ${c.air.n}</p>
+    <div class="verdict"><span>Pelo bolso:</span><b>${c.cheap==='bus'?'ÔNIBUS':'AVIÃO'}</b><span style="font-size:13px;opacity:.8">${c.cheap==='bus'?'duas passagens de ônibus custam menos':'o voo ida e volta sai mais barato e poupa estrada'}</span></div></div></div>`;
+}
+async function openGame(id){
+  const g=GAMES.find(x=>x.id===id), c=g.c; focusIfMap(c.id);
+  const risky=g.tor.some(([t])=>t==='I'||t==='M');
+  openSheet(`<div class="sh-ph"><div class="fallback" style="position:absolute;inset:0">${STRIPE_CARD}</div><img alt="${g.stadium}" id="shImg" style="position:relative" style="opacity:0;transition:opacity .5s"><div class="grad"></div><div class="t"><h3>${g.club}</h3><p>${g.stadium}${g.nick?' ('+g.nick+')':''} · ${c.name}, ${c.uf}</p></div></div>
+  <div class="sh-body">
+    <div class="facts"><div><small>Estrada</small><b>${kmTxt(c)}</b></div><div><small>Capacidade</small><b>${g.cap}</b></div><div><small>Inaugurado</small><b>${g.inaug||'—'}</b></div></div>
+    <div class="blk"><h4>Torcidas da casa</h4><div class="torc">${g.tor.map(([t,n])=>`<div class="row">${pill(t)}<span>${n}</span></div>`).join('')}</div>
+      ${risky?'<p class="warn" style="margin-top:10px"><b>Jogo de risco.</b> Vá em grupo, com a caravana, fique no setor visitante e evite a camisa do Vila no trajeto.</p>':''}</div>
+    ${transportBlock(c)}
+    <div class="blk" id="shAbout"><h4>Sobre o estádio</h4><p class="note">Carregando…</p></div>
+  </div>
+  <div class="sheet-cta"><button class="btn btn-red" data-id="${g.id}"></button><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(g.stadium+' '+c.name)}">Rota ↗</a></div>`);
+  const b=sheet.querySelector('.btn-red'); syncSheetBtn(b); b.onclick=()=>toggle(g.id);
+  const info=await wikiInfo(g); const img=$('#shImg');
+  if(img&&info&&info.thumb){img.onload=()=>img.style.opacity=1; setImg(img,info,true);
+    const cr=document.createElement('a'); cr.className='credit'; cr.href=info.url; cr.target='_blank'; cr.rel='noopener'; cr.textContent='Foto: Wikipédia'; img.parentNode.appendChild(cr);}
+  const ab=$('#shAbout'); if(ab) ab.innerHTML= info&&info.extract? `<h4>Sobre o estádio</h4><p>${info.extract}</p><p class="note" style="margin-top:6px"><a href="${info.url}" target="_blank" rel="noopener">Leia mais na Wikipédia ↗</a></p>` : `<h4>Sobre o estádio</h4><p class="note">Casa do ${g.club}${g.inaug?', inaugurado em '+g.inaug:''}, com capacidade para ${g.cap} torcedores.</p>`;
+}
+function openCity(id){
+  const c=CITIES[id];
+  openSheet(`<div class="sh-ph" style="aspect-ratio:16/8"><div class="fallback" style="position:absolute;inset:0">${STRIPE_CARD}</div><div class="grad"></div><div class="t"><p style="opacity:.8;font-size:12px;letter-spacing:.2em">DESTINO · ${c.uf}</p><h3>${c.name}</h3><p>${kmTxt(c)} de estrada desde Goiânia</p></div></div>
+  <div class="sh-body"><div class="blk"><h4>${c.games.length} jogos nesta cidade</h4><div class="cmp">${c.games.map(g=>`<button class="city-row" style="background:var(--card);border:1px solid var(--line);grid-template-columns:1fr auto;color:var(--ink)" data-g="${g.id}"><span><b>${g.club}</b><small style="color:var(--soft)">${g.stadium} · ${g.cap} lugares</small></span>${pill(g.worst)}</button>`).join('')}</div></div>${transportBlock(c)}</div>`);
+  sheet.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>openGame(b.dataset.g));
+}
+function focusIfMap(cid){ if(activeCity!==cid && map && $('#mapa').getBoundingClientRect().bottom>0 && $('#mapa').getBoundingClientRect().top<innerHeight) focusCity(cid,false); }
+
+// ---------- TORCIDAS ----------
+function renderTiers(){
+  $('#tiers').innerHTML=Object.entries(TIERS).map(([k,t])=>{const items=GAMES.flatMap(g=>g.tor.filter(([x])=>x===k).map(([,n])=>({g,n})));
+    return `<div class="tier-col reveal"><header style="background:${t.color}"><b>${t.name.toUpperCase()}</b><small>${t.desc}</small></header><ul>${items.map(({g,n})=>`<li data-g="${g.id}"><b>${g.club}</b><span>${n}</span></li>`).join('')}</ul></div>`}).join('');
+  $('#tiers').onclick=e=>{const li=e.target.closest('li'); if(li) openGame(li.dataset.g)};
+}
+
+// ---------- VEREDITO ----------
+function renderVer(){
+  const max=Math.max(...CITY_ORDER.map(c=>Math.max(2*c.bus.v,c.air.v)));
+  $('#ver').innerHTML=CITY_ORDER.map(c=>`<div class="vrow reveal"><div class="c"><b>${c.name}</b><small>${kmTxt(c)}</small></div>
+    <div class="vbars"><div class="vb bus" data-w="${2*c.bus.v/max*80}%"><span>R$ ${fmt(2*c.bus.v)}</span></div><div class="vb air" data-w="${c.air.v/max*80}%"><span>${c.air.p.replace('≈','')}</span></div></div>
+    <div class="w" style="color:${c.cheap==='bus'?'var(--hot)':'var(--paper)'}">${c.cheap==='bus'?'ÔNIBUS':'AVIÃO'}</div></div>`).join('');
+}
+
+// ---------- PLANEJADOR ----------
+function renderPlan(){
+  const list=GAMES.filter(g=>picks.has(g.id)).sort((a,b)=>a.c.km-b.c.km);
+  $('#planList').innerHTML=list.length? list.map(g=>`<div class="plan-item"><div class="thumb" data-thumb="${g.id}"></div><div><b>${g.club}</b><small>${g.c.name} · ${kmTxt(g.c)} · ${TIERS[g.worst].name}</small></div><button class="rm" data-id="${g.id}" aria-label="Remover">×</button></div>`).join('')
+   : `<div class="plan-empty"><p style="font-size:40px">♥</p><p>Nenhum jogo ainda. Marque o coração nos cards dos jogos.</p><p style="margin-top:14px"><a class="btn btn-red" href="#jogos">Escolher jogos</a></p></div>`;
+  list.forEach(g=>wikiInfo(g).then(i=>{const t=$(`[data-thumb="${g.id}"]`); if(t&&i&&i.thumb) t.style.backgroundImage=`url("${i.thumb}")`;}));
+  $$('#planList .rm').forEach(b=>b.onclick=()=>toggle(b.dataset.id));
+  const km=list.reduce((s,g)=>s+2*g.c.km,0), cost=list.reduce((s,g)=>s+Math.min(2*g.c.bus.v,g.c.air.v),0);
+  const hours=list.reduce((s,g)=>s+(g.c.cheap==='bus'?2*(parseFloat(g.c.bus.t.match(/\d+/))||0):0),0);
+  const counts={}; list.forEach(g=>counts[g.worst]=(counts[g.worst]||0)+1);
+  $('#planSum').innerHTML=`<div><small>Jogos escolhidos</small><div class="big">${list.length}<span style="font-size:18px;color:var(--mist)"> / 19</span></div></div>
+   <div class="row"><div><small>Estrada (ida e volta)</small><b>${fmt(km)} km</b></div><div><small>Transporte estimado*</small><b>R$ ${fmt(cost)}</b></div></div>
+   <div><small>Clima das torcidas</small><div class="risk-line" style="margin-top:8px">${Object.keys(TIERS).map(k=>counts[k]?`<i style="width:${counts[k]/list.length*100}%;background:${TIERS[k].color==='#1E0D0E'?'#000':TIERS[k].color}" title="${TIERS[k].name}: ${counts[k]}"></i>`:'').join('')}</div>
+   <small style="display:block;margin-top:6px">${list.length?Object.keys(TIERS).filter(k=>counts[k]).map(k=>`${counts[k]} ${TIERS[k].name.toLowerCase()}`).join(' · '):'—'}</small></div>
+   <div class="plan-actions"><button class="btn btn-light" id="share" ${list.length?'':'disabled style="opacity:.5"'}>Compartilhar minha lista</button>
+   <a class="btn btn-ghost" id="wa" target="_blank" rel="noopener" style="justify-content:center;${list.length?'':'pointer-events:none;opacity:.5'}">Mandar no WhatsApp</a></div>
+   <small>* Pelo transporte mais barato de cada viagem (médias de dez/2026), sem hospedagem nem ingresso.</small>`;
+  const url=location.origin+location.pathname+'#lista='+list.map(g=>g.id).join(',');
+  const text=`Bora acompanhar o Vila fora de casa em 2027? Minha lista: ${list.map(g=>g.club).join(', ')}. Monta a sua: ${url}`;
+  $('#wa').href='https://wa.me/?text='+encodeURIComponent(text);
+  const sh=$('#share'); if(sh) sh.onclick=async()=>{ try{ if(navigator.share){await navigator.share({title:'Longe de Casa · Vila Nova',text,url}); return} await navigator.clipboard.writeText(url); toast('Link copiado! Manda pra galera.')}catch(e){ prompt('Copie o link:',url) } };
+}
+function renderFriend(){
+  if(!friend||!friend.length) return; const f=$('#friend');
+  const names=friend.map(id=>GAMES.find(g=>g.id===id).club);
+  const both=friend.filter(id=>picks.has(id)).length;
+  f.innerHTML=`<span style="font-size:22px">🐯</span><span><b>Um amigo te mandou a lista dele:</b> ${names.join(', ')}.${picks.size?` Vocês têm ${both} jogo${both===1?'':'s'} em comum.`:''}</span><button class="btn btn-red" style="margin-left:auto;padding:10px 16px" id="addFriend">Juntar à minha</button>`;
+  f.classList.add('show'); $('#addFriend').onclick=()=>{friend.forEach(id=>picks.add(id)); savePicks(); renderFriend(); toast('Lista do amigo adicionada')};
+  // destaca nos cards
+  setTimeout(()=>friend.forEach(id=>{const c=$(`.game[data-id="${id}"] .tier`); if(c&&!c.querySelector('.fr')) c.insertAdjacentHTML('beforeend',' <span class="tpill fr" style="background:#C33D41">amigo vai</span>')}),50);
+}
+
+// ---------- REVEAL ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); e.target.querySelectorAll('[data-w]').forEach(f=>f.style.width=f.dataset.w); if(e.target.matches('[data-w]')) e.target.style.width=e.target.dataset.w; io.unobserve(e.target)}}),{threshold:.12});
+
+// ---------- INIT ----------
+renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount();
+$$('.reveal').forEach(el=>io.observe(el));
+try{ initMap(); }catch(e){ console.error(e); }
+renderFriend();
+if(friend) setTimeout(()=>$('#lista').scrollIntoView({behavior:reduce?'auto':'smooth'}),900);
+
+</script>
+</body>
+</html>
