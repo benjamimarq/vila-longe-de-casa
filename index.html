@@ -264,6 +264,32 @@ section{position:relative}
 .risk-line{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--ink2)}
 .risk-line i{display:block;height:100%;transition:width .6s}
 .plan-actions{display:flex;flex-direction:column;gap:10px}
+.tier-head{margin:4px 12px 10px;padding:10px 12px;border-radius:12px;background:var(--tc);color:#fff;display:flex;flex-direction:column;gap:2px}
+.tier-head b{font-family:var(--disp);font-size:13px;letter-spacing:.04em}.tier-head span{font-size:12px;opacity:.85}
+.leaflet-tooltip.pin-label small{opacity:.75;font-size:11px}
+/* Tigrão */
+.tigrao{position:fixed;right:18px;bottom:18px;z-index:1500;width:96px;height:112px;cursor:pointer;border:0;background:none;padding:0;filter:drop-shadow(0 10px 18px rgba(30,13,14,.35));animation:tgIn .8s cubic-bezier(.2,1.4,.4,1) 1.2s both;-webkit-tap-highlight-color:transparent}
+.tigrao svg{width:100%;height:100%;overflow:visible;animation:tgBob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.tigrao:hover svg{animation:tgWiggle .5s ease-in-out}
+.tigrao:focus-visible{outline:3px solid var(--hot);outline-offset:4px;border-radius:20px}
+.tigrao .lid{transform-origin:center;transform-box:fill-box;transform:scaleY(0);animation:tgBlink 5s infinite}
+.tigrao .mouth-open{display:none}.tigrao.screaming .mouth-open{display:inline}.tigrao.screaming .mouth-closed{display:none}
+.tigrao.screaming svg{animation:tgShake .09s linear infinite}
+.tigrao.screaming .brow-l{transform:rotate(18deg) translate(0,3px)}.tigrao.screaming .brow-r{transform:rotate(-18deg) translate(0,3px)}
+.tigrao .brow-l,.tigrao .brow-r{transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.tigrao .tail{transform-origin:12px 100px;animation:tgTail 2.4s ease-in-out infinite}
+.tg-bubble{position:fixed;right:22px;bottom:138px;z-index:1501;max-width:240px;background:#FFF8F4;color:#1E0D0E;border:2px solid #1E0D0E;border-radius:16px;padding:12px 14px;font-size:14px;line-height:1.4;box-shadow:4px 4px 0 #1E0D0E;opacity:0;transform:translateY(10px) scale(.9);transform-origin:85% 100%;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1)}
+.tg-bubble::after{content:"";position:absolute;right:38px;bottom:-11px;width:16px;height:16px;background:#FFF8F4;border-right:2px solid #1E0D0E;border-bottom:2px solid #1E0D0E;transform:rotate(45deg)}
+.tg-bubble.show{opacity:1;transform:none;pointer-events:auto}
+.tg-bubble.big{font-family:var(--disp);font-size:clamp(22px,5vw,34px);color:#C33D41;max-width:min(560px,86vw);letter-spacing:.02em;animation:tgShake .12s linear 8}
+@keyframes tgIn{from{transform:translateY(160px)}to{transform:none}}
+@keyframes tgBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-2deg)}}
+@keyframes tgWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes tgShake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-2px,1px) rotate(-3deg)}50%{transform:translate(2px,-1px) rotate(3deg)}75%{transform:translate(-1px,-2px) rotate(-1deg)}100%{transform:translate(0,0)}}
+@keyframes tgBlink{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+@keyframes tgTail{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+body:has(.sheet.open) .tigrao,body:has(.sheet.open) .tg-bubble{opacity:0;pointer-events:none}
+@media (max-width:700px){.tigrao{width:72px;height:84px;right:10px;bottom:12px}.tg-bubble{right:12px;bottom:104px;max-width:210px;font-size:13px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14px;z-index:3000;transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .toast.show{transform:translate(-50%,0)}
 .friend{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:none;align-items:center;gap:12px;font-size:14px}
@@ -390,6 +416,34 @@ footer a{color:var(--rose)}
 <div class="sheet-bg" id="sheetBg"></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalhes do jogo"></aside>
 <div class="toast" id="toast"></div>
+<button class="tigrao" id="tigrao" aria-label="Tigrão, o mascote. Clique para ele gritar">
+<svg viewBox="0 0 120 140" aria-hidden="true">
+ <path class="tail" d="M22 118 C2 112 0 92 10 84 C16 80 20 86 15 90 C10 96 14 106 26 108Z" fill="#F0892B" stroke="#1E0D0E" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M8 88l6 3M5 97l7 1" stroke="#1E0D0E" stroke-width="3" stroke-linecap="round"/>
+ <path d="M26 138 C24 112 34 96 60 96 C86 96 96 112 94 138Z" fill="#C33D41" stroke="#1E0D0E" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M48 97 L60 110 L72 97" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+ <text x="60" y="130" text-anchor="middle" font-family="Krona One, sans-serif" font-size="13" fill="#fff">VN</text>
+ <circle cx="27" cy="26" r="13" fill="#F0892B" stroke="#1E0D0E" stroke-width="3"/><circle cx="27" cy="27" r="6" fill="#F7B6A8"/>
+ <circle cx="93" cy="26" r="13" fill="#F0892B" stroke="#1E0D0E" stroke-width="3"/><circle cx="93" cy="27" r="6" fill="#F7B6A8"/>
+ <ellipse cx="60" cy="58" rx="44" ry="40" fill="#F0892B" stroke="#1E0D0E" stroke-width="3"/>
+ <path d="M60 19 l-5 14 h10z M45 22 l2 12 5-2z M75 22 l-2 12 -5-2z" fill="#1E0D0E"/>
+ <path d="M17 52 l12 3 -12 4z M103 52 l-12 3 12 4z M19 68 l10 0 -9 5z M101 68 l-10 0 9 5z" fill="#1E0D0E"/>
+ <ellipse cx="47" cy="78" rx="17" ry="14" fill="#FFF8F4"/><ellipse cx="73" cy="78" rx="17" ry="14" fill="#FFF8F4"/>
+ <path class="brow-l" d="M33 38 q9 -6 18 0" fill="none" stroke="#1E0D0E" stroke-width="4" stroke-linecap="round"/>
+ <path class="brow-r" d="M69 38 q9 -6 18 0" fill="none" stroke="#1E0D0E" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="44" cy="52" rx="11" ry="12" fill="#fff" stroke="#1E0D0E" stroke-width="2.5"/>
+ <ellipse cx="76" cy="52" rx="11" ry="12" fill="#fff" stroke="#1E0D0E" stroke-width="2.5"/>
+ <g class="pupil"><circle cx="44" cy="53" r="5" fill="#1E0D0E"/><circle cx="45.6" cy="51" r="1.6" fill="#fff"/></g>
+ <g class="pupil"><circle cx="76" cy="53" r="5" fill="#1E0D0E"/><circle cx="77.6" cy="51" r="1.6" fill="#fff"/></g>
+ <ellipse class="lid" cx="44" cy="52" rx="11.5" ry="12.5" fill="#F0892B" stroke="#1E0D0E" stroke-width="2.5"/>
+ <ellipse class="lid" cx="76" cy="52" rx="11.5" ry="12.5" fill="#F0892B" stroke="#1E0D0E" stroke-width="2.5"/>
+ <path d="M53 68 h14 l-7 7z" fill="#8E2328" stroke="#1E0D0E" stroke-width="2" stroke-linejoin="round"/>
+ <path class="mouth-closed" d="M60 75 v4 M60 79 q-7 7 -13 1 M60 79 q7 7 13 1" fill="none" stroke="#1E0D0E" stroke-width="2.5" stroke-linecap="round"/>
+ <g class="mouth-open"><path d="M46 79 Q60 76 74 79 Q72 100 60 100 Q48 100 46 79Z" fill="#5a1418" stroke="#1E0D0E" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 94 q8 -6 16 0 q-2 6 -8 6 q-6 0 -8 -6z" fill="#EE6B6F"/><path d="M49 80 l3 6 3-6z M71 80 l-3 6 -3-6z" fill="#fff"/></g>
+ <path d="M32 74 l-16 -3 M32 79 l-15 3 M88 74 l16 -3 M88 79 l15 3" stroke="#1E0D0E" stroke-width="1.6" stroke-linecap="round"/>
+</svg></button>
+<div class="tg-bubble" id="tgBubble" role="status" aria-live="polite"></div>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -565,24 +619,43 @@ let activeCity=null;
 function focusCity(id,openSheet){
   activeCity=id; const c=CITIES[id];
   $$('.city-row').forEach(r=>r.classList.toggle('active',r.dataset.id===id));
-  Object.entries(routes).forEach(([k,r])=>{ r.setStyle({weight:k===id?5:2.5,opacity:k===id?1:.25}); r.getElement()&&r.getElement().classList.toggle('route-hi',k===id); });
+  Object.entries(routes).forEach(([k,r])=>{ const vis=!tierFilter||tierGames(CITIES[k],tierFilter).length; r.setStyle({weight:k===id?5:2.5,opacity:k===id?1:(vis?.25:.05)}); r.getElement()&&r.getElement().classList.toggle('route-hi',k===id); });
   if(map) map.flyToBounds(L.latLngBounds([[HOME.lat,HOME.lng],[c.lat,c.lng]]),{padding:[60,60],duration:reduce?0:1.1,maxZoom:7});
-  if(openSheet){ if(c.games.length===1) openGame(c.games[0].id); else openCity(id); }
+  if(openSheet){ const gs=tierFilter?tierGames(c,tierFilter):c.games; if(gs.length===1) openGame(gs[0].id); else openCity(id); }
 }
 function renderSide(){
   const lg=$('#legend');
   lg.innerHTML=`<button class="chip on" data-t="">Todas</button>`+Object.entries(TIERS).map(([k,t])=>`<button class="chip" data-t="${k}"><i style="background:${t.color};box-shadow:0 0 0 2px rgba(255,255,255,.4)"></i>${t.name}</button>`).join('');
-  lg.onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; $$('#legend .chip').forEach(x=>x.classList.toggle('on',x===b)); tierFilter=b.dataset.t||null; if(!tierFilter) resetFocus(); applyMapFilter();};
-  $('#cityList').innerHTML=CITY_ORDER.map((c,i)=>`<button class="city-row" data-id="${c.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b><span class="dot" style="background:${TIERS[c.worst].color}"></span> ${c.name} · ${c.uf}</b><small>${c.games.map(g=>g.club).join(', ')}</small></span><span class="km">${kmTxt(c)}</span></button>`).join('');
-  $('#cityList').onclick=e=>{const r=e.target.closest('.city-row'); if(r) focusCity(r.dataset.id,true)};
+  lg.onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; $$('#legend .chip').forEach(x=>x.classList.toggle('on',x===b)); tierFilter=b.dataset.t||null; activeCity=null; $$('.city-row').forEach(r=>r.classList.remove('active')); if(!tierFilter) resetFocus(); applyMapFilter();};
+  renderCityList();
+  $('#cityList').onclick=e=>{const r=e.target.closest('.city-row'); if(!r) return; if(r.dataset.g){ const g=GAMES.find(x=>x.id===r.dataset.g); focusCity(g.city,false); openGame(g.id);} else focusCity(r.dataset.id,true)};
 }
-function resetFocus(){ activeCity=null; $$('.city-row').forEach(r=>r.classList.remove('active')); Object.values(routes).forEach(r=>r.setStyle({weight:2.5,opacity:.75})); fitAll(); }
+const tierGames=(c,t)=>c.games.filter(g=>g.tor.some(([x])=>x===t));
+function renderCityList(){
+  const L_=$('#cityList');
+  if(!tierFilter){
+    L_.innerHTML=CITY_ORDER.map((c,i)=>`<button class="city-row" data-id="${c.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b><span class="dot" style="background:${TIERS[c.worst].color}"></span> ${c.name} · ${c.uf}</b><small>${c.games.map(g=>g.club).join(', ')}</small></span><span class="km">${kmTxt(c)}</span></button>`).join('');
+    return;
+  }
+  const t=TIERS[tierFilter];
+  const rows=CITY_ORDER.flatMap(c=>tierGames(c,tierFilter).map(g=>({g,c,names:g.tor.filter(([x])=>x===tierFilter).map(([,n])=>n).join(', ')})));
+  L_.innerHTML=`<p class="tier-head" style="--tc:${t.color}"><b>${t.name}</b><span>${t.desc} · ${rows.length} ${rows.length===1?'clube':'clubes'}</span></p>`+
+    rows.map(({g,c,names},i)=>`<button class="city-row" data-id="${c.id}" data-g="${g.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b><span class="dot" style="background:${t.color}"></span> ${g.club}</b><small>${names} · ${c.name}</small></span><span class="km">${kmTxt(c)}</span></button>`).join('');
+}
+function resetFocus(){ activeCity=null; $$('.city-row').forEach(r=>r.classList.remove('active')); fitAll(); }
+function pinIcon(col){return L.divIcon({className:'',html:`<div class="pin" style="background:${col};color:${col}"></div>`,iconSize:[18,18],iconAnchor:[9,9]})}
 function applyMapFilter(){
-  CITY_ORDER.forEach(c=>{const show=!tierFilter||c.games.some(g=>g.tor.some(([t])=>t===tierFilter));
-    const row=$(`.city-row[data-id="${c.id}"]`); row.style.display=show?'':'none';
-    if(map){ routes[c.id].setStyle({opacity:show?.75:.06}); const el=markers[c.id].getElement(); if(el) el.style.opacity=show?1:.15; }});
+  renderCityList();
+  CITY_ORDER.forEach(c=>{
+    const games=tierFilter?tierGames(c,tierFilter):c.games, show=games.length>0;
+    const col=tierFilter?TIERS[tierFilter].color:TIERS[c.worst].color;
+    if(!map) return;
+    routes[c.id].setStyle({color:col,opacity:show?.85:.05,weight:show&&tierFilter?3.5:2.5});
+    const m=markers[c.id]; m.setIcon(pinIcon(col)); const el=m.getElement(); if(el){el.style.opacity=show?1:.12; el.style.pointerEvents=show?'':'none';}
+    m.setTooltipContent(`${c.name} · ${kmTxt(c)}<br><small>${games.map(g=>g.club).join(', ')||'—'}</small>`);
+  });
+  if(map&&tierFilter){ const pts=CITY_ORDER.filter(c=>tierGames(c,tierFilter).length).map(c=>[c.lat,c.lng]); map.flyToBounds(L.latLngBounds([[HOME.lat,HOME.lng],...pts]),{padding:[40,40],duration:reduce?0:.9,maxZoom:6.5}); }
 }
-
 // ---------- CARDS ----------
 let filt={tier:null,mode:null}, sortBy='km';
 function card(g){
@@ -718,6 +791,40 @@ function renderFriend(){
 
 // ---------- REVEAL ----------
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in'); e.target.querySelectorAll('[data-w]').forEach(f=>f.style.width=f.dataset.w); if(e.target.matches('[data-w]')) e.target.style.width=e.target.dataset.w; io.unobserve(e.target)}}),{threshold:.12});
+
+// ---------- TIGRÃO (mascote) ----------
+const tg=$('#tigrao'), tgBub=$('#tgBubble'), pupils=$$('#tigrao .pupil');
+let tgTimer=null, actx=null;
+function say(html,ms=4200,cls=''){ tgBub.innerHTML=html; tgBub.className='tg-bubble show '+cls; clearTimeout(tgTimer); tgTimer=setTimeout(()=>tgBub.className='tg-bubble',ms); }
+const TIPS=['Oi! Eu sou o Tigrão. Me aperta aí! 🐯','Marca o ♥ nos jogos que você quer ir e manda pros amigos.','Jogo contra inimiga mortal? Vai de caravana, hein.','Toca numa cidade no mapa pra ver o estádio e o preço.','Pro Sul e pro Nordeste o avião costuma sair mais barato.'];
+let tipI=0;
+setTimeout(()=>say(TIPS[0],5000),3500);
+setInterval(()=>{ if(document.hidden||sheet.classList.contains('open')||tg.classList.contains('screaming')) return; tipI=(tipI%(TIPS.length-1))+1; say(TIPS[tipI],5500); },45000);
+addEventListener('pointermove',e=>{ const r=tg.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height*.4; const a=Math.atan2(e.clientY-cy,e.clientX-cx), d=Math.min(3.2,Math.hypot(e.clientX-cx,e.clientY-cy)/60); pupils.forEach(p=>p.setAttribute('transform',`translate(${(Math.cos(a)*d).toFixed(2)} ${(Math.sin(a)*d).toFixed(2)})`)); },{passive:true});
+function roar(){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)(); const ctx=actx; if(ctx.state==='suspended') ctx.resume();
+    const t=ctx.currentTime, dur=2.4, out=ctx.createGain(); out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.55,t+.08); out.gain.setValueAtTime(.55,t+dur-.6); out.gain.exponentialRampToValueAtTime(.001,t+dur); out.connect(ctx.destination);
+    // voz: duas serras com vibrato, formantes de "aaa"
+    [[220,.5],[224,.35],[110,.3]].forEach(([f,v])=>{ const o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.setValueAtTime(f*.8,t); o.frequency.linearRampToValueAtTime(f*1.25,t+.25); o.frequency.linearRampToValueAtTime(f*1.15,t+dur);
+      const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=6; lg.gain.value=f*.03; lfo.connect(lg); lg.connect(o.frequency);
+      const g=ctx.createGain(); g.gain.value=v; o.connect(g);
+      [[800,6],[1250,5]].forEach(([ff,q])=>{ const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=ff; bp.Q.value=q; g.connect(bp); bp.connect(out); });
+      o.start(t); lfo.start(t); o.stop(t+dur); lfo.stop(t+dur); });
+    // ruído de torcida por trás
+    const buf=ctx.createBuffer(1,ctx.sampleRate*dur,ctx.sampleRate), d=buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    const n=ctx.createBufferSource(); n.buffer=buf; const nf=ctx.createBiquadFilter(); nf.type='bandpass'; nf.frequency.value=900; nf.Q.value=.7; const ng=ctx.createGain(); ng.gain.value=.25; n.connect(nf); nf.connect(ng); ng.connect(out); n.start(t);
+  }catch(e){}
+  try{ if('speechSynthesis' in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance('Vilaaaaaaaaaaaaaaa!'); u.lang='pt-BR'; u.rate=.75; u.pitch=1.6; u.volume=1; const v=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); } }catch(e){}
+}
+tg.addEventListener('click',()=>{
+  if(tg.classList.contains('screaming')) return;
+  tg.classList.add('screaming'); roar(); say('VILAAAAAAAAAAA!',2600,'big');
+  if(navigator.vibrate) try{navigator.vibrate([80,40,80,40,200])}catch(e){}
+  setTimeout(()=>tg.classList.remove('screaming'),2500);
+});
+tg.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tg.click(); } });
+tgBub.addEventListener('click',()=>tgBub.className='tg-bubble');
 
 // ---------- INIT ----------
 renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount();
