@@ -820,18 +820,18 @@ function roar(){
   try{ if('speechSynthesis' in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance('Vilaaaaaaaaaaaaaaa!'); u.lang='pt-BR'; u.rate=.75; u.pitch=1.6; u.volume=1; const v=speechSynthesis.getVoices().find(v=>/pt[-_]BR/i.test(v.lang)); if(v) u.voice=v; speechSynthesis.speak(u); } }catch(e){}
 }
 // grito: áudio do vídeo do YouTube (player oficial escondido); sem ele, cai no grito sintetizado
-const YT_ID='-3WxQUC7IHo'; let ytP=null, ytReady=false, ytEndT=null, ytWatch=null;
+const YT_ID='-3WxQUC7IHo', YT_END=15; let ytP=null, ytReady=false, ytEndT=null, ytWatch=null;
 window.onYouTubeIframeAPIReady=()=>{ try{ ytP=new YT.Player('ytVila',{width:200,height:200,videoId:YT_ID,playerVars:{controls:0,disablekb:1,playsinline:1,rel:0,modestbranding:1},
-  events:{onReady:()=>{ytReady=true}, onStateChange:ev=>{ if(ev.data===YT.PlayerState.PLAYING){ clearTimeout(ytWatch); const d=Math.max(1.5,(ytP.getDuration()||3)-ytP.getCurrentTime()); clearTimeout(ytEndT); ytEndT=setTimeout(stopScream,d*1000+200); say('VILAAAAAAAAAAA!',d*1000+200,'big');} if(ev.data===YT.PlayerState.ENDED) stopScream(); }}}); }catch(e){} };
+  events:{onReady:()=>{ytReady=true}, onStateChange:ev=>{ if(ev.data===YT.PlayerState.PLAYING){ clearTimeout(ytWatch); const d=Math.max(.5,Math.min(YT_END,ytP.getDuration()||YT_END)-ytP.getCurrentTime()); clearTimeout(ytEndT); ytEndT=setTimeout(stopScream,d*1000+200); say('VILAAAAAAAAAAA!',d*1000+200,'big');} if(ev.data===YT.PlayerState.ENDED) stopScream(); }}}); }catch(e){} };
 setTimeout(()=>{ const s=document.createElement('script'); s.src='https://www.youtube.com/iframe_api'; s.async=true; document.body.appendChild(s); },1500);
-function stopScream(){ clearTimeout(ytEndT); tg.classList.remove('screaming'); tgBub.className='tg-bubble'; }
+function stopScream(){ clearTimeout(ytEndT); try{ytP&&ytP.pauseVideo&&ytP.pauseVideo()}catch(e){} tg.classList.remove('screaming'); tgBub.className='tg-bubble'; }
 function scream(){
-  if(tg.classList.contains('screaming')){ try{ytP&&ytP.pauseVideo&&ytP.pauseVideo()}catch(e){} stopScream(); return; }
+  if(tg.classList.contains('screaming')){ stopScream(); return; }
   tg.classList.add('screaming'); say('VILAAAAAAAAAAA!',3200,'big');
   if(navigator.vibrate) try{navigator.vibrate([80,40,80,40,200])}catch(e){}
   if(ytReady&&ytP&&ytP.playVideo){
     try{ ytP.unMute(); ytP.setVolume(100); ytP.seekTo(0,true); ytP.playVideo(); }catch(e){}
-    clearTimeout(ytWatch); ytWatch=setTimeout(()=>{ let st=-1; try{st=ytP.getPlayerState()}catch(e){} if(st!==1){ roar(); clearTimeout(ytEndT); ytEndT=setTimeout(stopScream,2500);} },1800);
+    clearTimeout(ytWatch); ytWatch=setTimeout(()=>{ let st=-1; try{st=ytP.getPlayerState()}catch(e){} if(st===-1||st===5||st===2){ try{ytP.pauseVideo()}catch(e){} window._tgFallback=(window._tgFallback||0)+1; roar(); clearTimeout(ytEndT); ytEndT=setTimeout(stopScream,2500);} },3500);
   } else { roar(); clearTimeout(ytEndT); ytEndT=setTimeout(stopScream,2500); }
 }
 tg.addEventListener('click',scream);
