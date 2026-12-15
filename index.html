@@ -566,7 +566,7 @@ async function wikiInfo(g){
 function setImg(img,info,big){
   if(!info||!info.thumb) return;
   const srcs=[big?info.big:info.thumb.replace(/\/\d+px-/,'/640px-'), info.thumb, info.orig].filter(Boolean);
-  let i=0; img.onerror=()=>{i++; if(srcs[i]) img.src=srcs[i];}; img.onload=()=>img.classList.add('ok');
+  let i=0; img.onerror=()=>{i++; if(srcs[i]) img.src=srcs[i];}; img.onload=()=>{img.classList.add('ok'); img.style.opacity=1;};
   img.src=srcs[0];
 }
 
