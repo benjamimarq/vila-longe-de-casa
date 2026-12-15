@@ -537,7 +537,10 @@ let tierFilter=null;
 function initMap(){
   if(!window.L){ $('#map').innerHTML='<p style="padding:30px;color:#6A4A4B">O mapa não carregou. Verifique a conexão.</p>'; return; }
   map=L.map('map',{zoomControl:true,scrollWheelZoom:false,attributionControl:true}).setView([-18,-46],4);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap · © CARTO',subdomains:'abcd',maxZoom:12}).addTo(map);
+  const esri='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  const base=L.tileLayer(esri+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Mapa © Esri, HERE, Garmin, © OpenStreetMap',maxZoom:12}).addTo(map);
+  L.tileLayer(esri+'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,pane:'shadowPane',opacity:.9}).addTo(map);
+  let errs=0; base.on('tileerror',()=>{ if(++errs===4){ map.removeLayer(base); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:12}).addTo(map).bringToBack(); } });
   map.on('click',()=>map.scrollWheelZoom.enable());
   CITY_ORDER.forEach((c,i)=>{
     const col=TIERS[c.worst].color==='#1E0D0E'?'#1E0D0E':TIERS[c.worst].color;
@@ -550,8 +553,14 @@ function initMap(){
   L.marker([HOME.lat,HOME.lng],{icon:L.divIcon({className:'',html:'<div class="pin pin-home"></div>',iconSize:[46,54],iconAnchor:[23,40]}),zIndexOffset:1000})
     .addTo(map).bindTooltip('Goiânia · casa do Tigre',{className:'pin-label',direction:'top',offset:[0,-34]});
   fitAll();
+  // o mapa pode nascer escondido/animado: recalcula o tamanho quando aparece e quando a tela muda
+  let fitted=false;
+  const mapIO=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ map.invalidateSize(); if(!fitted&&!activeCity){ fitAll(); fitted=true; } } },{threshold:.2});
+  mapIO.observe($('#map'));
+  const mapRO=new ResizeObserver(()=>{ map.invalidateSize(); if(!activeCity) fitAll(); });
+  mapRO.observe($('#map'));
 }
-function fitAll(){ if(!map) return; const b=L.latLngBounds([[HOME.lat,HOME.lng],...CITY_ORDER.map(c=>[c.lat,c.lng])]); map.fitBounds(b,{padding:[30,30]}); }
+function fitAll(){ if(!map) return; const b=L.latLngBounds([[HOME.lat,HOME.lng],...CITY_ORDER.map(c=>[c.lat,c.lng])]); map.invalidateSize(); map.fitBounds(b,{padding:[24,24],animate:false}); }
 let activeCity=null;
 function focusCity(id,openSheet){
   activeCity=id; const c=CITIES[id];
@@ -563,10 +572,11 @@ function focusCity(id,openSheet){
 function renderSide(){
   const lg=$('#legend');
   lg.innerHTML=`<button class="chip on" data-t="">Todas</button>`+Object.entries(TIERS).map(([k,t])=>`<button class="chip" data-t="${k}"><i style="background:${t.color};box-shadow:0 0 0 2px rgba(255,255,255,.4)"></i>${t.name}</button>`).join('');
-  lg.onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; $$('#legend .chip').forEach(x=>x.classList.toggle('on',x===b)); tierFilter=b.dataset.t||null; applyMapFilter();};
+  lg.onclick=e=>{const b=e.target.closest('.chip'); if(!b) return; $$('#legend .chip').forEach(x=>x.classList.toggle('on',x===b)); tierFilter=b.dataset.t||null; if(!tierFilter) resetFocus(); applyMapFilter();};
   $('#cityList').innerHTML=CITY_ORDER.map((c,i)=>`<button class="city-row" data-id="${c.id}"><span class="n">${String(i+1).padStart(2,'0')}</span><span><b><span class="dot" style="background:${TIERS[c.worst].color}"></span> ${c.name} · ${c.uf}</b><small>${c.games.map(g=>g.club).join(', ')}</small></span><span class="km">${kmTxt(c)}</span></button>`).join('');
   $('#cityList').onclick=e=>{const r=e.target.closest('.city-row'); if(r) focusCity(r.dataset.id,true)};
 }
+function resetFocus(){ activeCity=null; $$('.city-row').forEach(r=>r.classList.remove('active')); Object.values(routes).forEach(r=>r.setStyle({weight:2.5,opacity:.75})); fitAll(); }
 function applyMapFilter(){
   CITY_ORDER.forEach(c=>{const show=!tierFilter||c.games.some(g=>g.tor.some(([t])=>t===tierFilter));
     const row=$(`.city-row[data-id="${c.id}"]`); row.style.display=show?'':'none';
