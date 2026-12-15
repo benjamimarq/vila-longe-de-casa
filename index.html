@@ -493,7 +493,7 @@ async function wikiInfo(g){
           if(!r.ok) continue; const j=await r.json();
           if(j.type==='disambiguation') continue;
           const thumb=j.thumbnail&&j.thumbnail.source;
-          const bad=!thumb||/logo|\.png|\.svg/i.test(thumb.split('?')[0]);
+          const bad=!thumb||/logo|\.svg/i.test(thumb.split('?')[0]);
           const info={thumb:bad?null:thumb, big:bad?null:thumb.replace(/\/\d+px-/,'/960px-'), orig:bad?null:(j.originalimage&&j.originalimage.source), extract:j.extract, url:j.content_urls&&j.content_urls.desktop.page, lang};
           if(bad){ if(!fallback&&j.extract) fallback=info; continue; }
           if(fallback&&fallback.extract&&lang!=='pt'){ info.extract=fallback.extract; info.url=fallback.url; }
