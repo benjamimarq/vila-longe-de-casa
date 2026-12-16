@@ -303,6 +303,13 @@ section{position:relative}
 body:has(.sheet.open) .tigrao,body:has(.sheet.open) .tg-bubble{opacity:0;pointer-events:none}
 @media (max-width:700px){.tigrao{width:72px;height:84px;right:10px;bottom:12px}.tg-bubble{right:12px;bottom:104px;max-width:210px;font-size:13px}}
 .yt-hide{position:fixed;left:-400px;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;overflow:hidden}
+.live{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;margin-top:3px;font-size:11px;line-height:1.2}
+.live i{font-style:normal;color:var(--soft)}
+.lv{font-weight:700}.lv.dn{color:#1f7a4d}.lv.up{color:#C33D41}.lv.eq{color:var(--soft)}
+.spark{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.spark small{font-size:12px;color:var(--soft)}
+.spark svg{display:block;width:100%;height:70px;margin-top:6px}
+.sp-lbl{font-size:12px;color:var(--soft);margin-top:4px}
 .price-note{margin-top:10px;font-size:14px;font-weight:500;color:var(--deep);background:var(--rose);border-radius:10px;padding:8px 12px;display:inline-block}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14px;z-index:3000;transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .toast.show{transform:translate(-50%,0)}
@@ -684,7 +691,7 @@ function card(g){
     <button class="go ${picks.has(g.id)?'on':''}" data-id="${g.id}" aria-label="Quero ir a ${g.club}">${HEART}</button>
     <div class="km">${kmTxt(c)}<small>${c.name} · ${c.uf}</small></div></div>
   <div class="gbody"><h3>${g.club}</h3><div class="where">${g.stadium}${g.nick?' ('+g.nick+')':''} · ${g.cap} lugares</div>
-    <div class="mini"><div class="${best==='bus'?'best':''}"><small>Ônibus (ida)</small><b>${c.bus.p}</b></div><div class="${best==='air'?'best':''}"><small>Avião (ida+volta)</small><b>${c.air.p}</b></div></div></div></article>`;
+    <div class="mini"><div class="${best==='bus'?'best':''}"><small>Ônibus (ida)</small><b>${c.bus.p}</b></div><div class="${best==='air'?'best':''}"><small>Avião (ida+volta)</small><b>${c.air.p}</b>${liveTag(c)}</div></div></div></article>`;
 }
 function renderFilters(){
   const f=$('#filters');
@@ -728,10 +735,11 @@ sheet.addEventListener('touchend',e=>{if(y0===null) return; const d=(e.changedTo
 function syncSheetBtn(b){const on=picks.has(b.dataset.id); b.classList.toggle('on',on); b.textContent=on?'✓ Na minha lista':'♥ Quero ir'}
 function transportBlock(c){
   const busRT=2*c.bus.v, max=Math.max(busRT,c.air.v)*1.08;
-  return `<div class="blk"><h4>Como chegar</h4><p class="note" style="margin:-4px 0 10px">Preços de referência (médias de dez/2026). Confira antes de comprar.</p><div class="cmp">
+  return `<div class="blk"><h4>Como chegar</h4><p class="note" style="margin:-4px 0 10px">${c.air.live?"Avião: preço monitorado, atualizado ao meio-dia e à meia-noite. Ônibus: média de dez/2026.":"Preços de referência (médias de dez/2026)."} Confira antes de comprar.</p><div class="cmp">
     <div class="bar"><span>Ônibus<br><small class="note">${c.bus.t}</small></span><div class="track"><div class="fill bus" data-w="${busRT/max*100}%">≈ R$ ${fmt(busRT)} ida e volta</div></div></div>
     <div class="bar"><span>Avião<br><small class="note">${c.air.t}</small></span><div class="track"><div class="fill air" data-w="${c.air.v/max*100}%">${c.air.p} ida e volta</div></div></div>
-    <p class="note">Ônibus: ${c.bus.p} só ida. ${c.bus.n}</p><p class="note">Avião: ${c.air.n}</p>
+    <p class="note">Ônibus: ${c.bus.p} só ida. ${c.bus.n}</p><p class="note">Avião: ${c.air.live?liveInfo(c):c.air.n}</p>
+    ${c.air.live?`<div class="spark" data-iata="${IATA[c.id]}"><small>Avião nos últimos 30 dias</small><svg viewBox="0 0 300 70" preserveAspectRatio="none"></svg><div class="sp-lbl"></div></div>`:''}
     <div class="verdict"><span>Pelo bolso:</span><b>${c.cheap==='bus'?'ÔNIBUS':'AVIÃO'}</b><span style="font-size:13px;opacity:.8">${c.cheap==='bus'?'duas passagens de ônibus custam menos':'o voo ida e volta sai mais barato e poupa estrada'}</span></div></div></div>`;
 }
 async function openGame(id){
@@ -855,8 +863,41 @@ tg.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDe
 tgBub.addEventListener('click',()=>tgBub.className='tg-bubble');
 
 
+// ---------- PREÇOS AO VIVO (avião) ----------
+const IATA={mirassol:'SJP',novo:'SJP',bh:'BHZ',sp:'SAO',braganca:'SAO',santos:'SAO',curitiba:'CWB',rio:'RIO',salvador:'SSA',caxias:'CXJ',poa:'POA',fortaleza:'FOR'};
+const AIRL={G3:'GOL',LA:'LATAM',JJ:'LATAM',AD:'Azul',H2:'Sky',JA:'JetSMART'};
+const SBURL='https://yrpztqxrvzewvmzzclal.supabase.co', SBKEY='sb_publishable_7DRkQsaRcd5UgNaURMEUiA_oo3hNztU';
+const sbGet=p=>fetch(SBURL+'/rest/v1/'+p,{headers:{apikey:SBKEY}}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+const brl=n=>'R$ '+fmt(Math.round(n));
+const fdate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'';
+function ago(ts){ const h=(Date.now()-new Date(ts))/36e5; if(h<1) return 'há menos de 1 h'; if(h<24) return 'há '+Math.floor(h)+' h'; const d=Math.floor(h/24); return 'há '+d+(d>1?' dias':' dia'); }
+function liveTag(c){ const L=c.air.live; if(!L) return ''; const d=L.ant!=null?L.preco-L.ant:0;
+  const arrow=!d?'<span class="lv eq">= estável</span>':d<0?`<span class="lv dn">▼ ${brl(-d)}</span>`:`<span class="lv up">▲ ${brl(d)}</span>`;
+  return `<span class="live">${arrow}<i>ao vivo · ${ago(L.at)}</i></span>`; }
+function liveInfo(c){ const L=c.air.live;
+  return `menor ida e volta encontrado <b>${brl(L.preco)}</b>${L.ida?` (ida ${fdate(L.ida)}${L.volta?', volta '+fdate(L.volta):''})`:''}${L.cia?' · '+(AIRL[L.cia]||L.cia):''}${L.esc!=null?' · '+(L.esc?L.esc+' escala'+(L.esc>1?'s':''):'direto'):''}. Atualizado ${ago(L.at)}.${L.min30!=null&&L.amostras>1?` Últimos 30 dias: de ${brl(L.min30)} a ${brl(L.max30)}.`:''}`; }
+async function drawSpark(el){ const ia=el.dataset.iata, since=new Date(Date.now()-30*864e5).toISOString();
+  const rows=await sbGet(`precos_aviao?destino=eq.${ia}&coletado_em=gte.${since}&select=preco,coletado_em&order=coletado_em.asc`);
+  const svg=el.querySelector('svg'), lbl=el.querySelector('.sp-lbl');
+  if(rows.length<2){ svg.style.display='none'; lbl.textContent='O gráfico aparece a partir da 2ª atualização.'; return; }
+  const v=rows.map(r=>+r.preco), mn=Math.min(...v), mx=Math.max(...v), rg=(mx-mn)||1;
+  const pts=v.map((y,i)=>[i/(v.length-1)*300, 62-(y-mn)/rg*54]);
+  svg.innerHTML=`<polyline points="${pts.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#C33D41" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="4" fill="#C33D41"/>`;
+  lbl.textContent=`mín. ${brl(mn)} · máx. ${brl(mx)} · ${rows.length} leituras`; }
+new MutationObserver(()=>$$('#sheet .spark:not([data-done])').forEach(el=>{el.dataset.done=1; drawSpark(el);})).observe(document.getElementById('sheet'),{childList:true});
+async function loadLive(){
+  const rows=await sbGet('precos_atual?select=*'); if(!rows.length) return;
+  const by=Object.fromEntries(rows.map(r=>[r.destino,r])); let last=null;
+  Object.values(CITIES).forEach(c=>{ const r=by[IATA[c.id]]; if(!r||r.preco==null) return;
+    c.air.live={preco:+r.preco,ant:r.preco_anterior!=null?+r.preco_anterior:null,min30:r.min30!=null?+r.min30:null,max30:r.max30!=null?+r.max30:null,amostras:r.amostras,ida:r.ida,volta:r.volta,cia:r.companhia,esc:r.escalas,at:r.coletado_em};
+    c.air.v=+r.preco; c.air.p=brl(+r.preco); c.cheap=(2*c.bus.v<=c.air.v)?'bus':'air';
+    if(!last||r.coletado_em>last) last=r.coletado_em; });
+  renderGrid(); renderVer(); renderPlan();
+  const n=$('.price-note'); if(n&&last) n.innerHTML=`✈️ Avião: preço monitorado, atualizado todo dia ao meio-dia e à meia-noite (última leitura ${ago(last)}). 🚌 Ônibus: médias de dez/2026. Confira antes de comprar.`;
+}
+
 // ---------- INIT ----------
-renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount();
+renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount(); loadLive();
 $$('.reveal').forEach(el=>io.observe(el));
 try{ initMap(); }catch(e){ console.error(e); }
 renderFriend();
