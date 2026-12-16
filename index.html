@@ -330,7 +330,7 @@ footer a{color:var(--rose)}
 <body>
 <nav class="nav" id="nav">
   <a class="brand" href="#top"><img src="escudo.png" alt="Escudo do Vila Nova F.C."><span>LONGE DE CASA</span></a>
-  <div class="nav-links"><a href="#mapa">Mapa</a><a href="#jogos">Jogos</a><a href="#torcidas">Torcidas</a><a href="#veredito">Ônibus × avião</a><a href="#ingressos">Ingressos</a></div>
+  <div class="nav-links"><a href="#mapa">Mapa</a><a href="#jogos">Jogos</a><a href="#torcidas">Torcidas</a><a href="#veredito">Ônibus × avião</a><a href="#ingressos">Ingressos</a><a href="#encontro">Encontro</a></div>
   <a class="list-btn" href="#lista">Minha lista <b id="count">0</b></a>
 </nav>
 
@@ -440,6 +440,34 @@ footer a{color:var(--rose)}
     </div>
     <div id="ingNext" class="reveal"></div>
     <div id="ingList" class="ing-list"></div>
+  </div>
+</section>
+
+<section class="sec enc-sec" id="encontro">
+<style>
+.enc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.enc-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.enc-card h3{font-family:var(--disp);font-weight:400;font-size:18px;line-height:1.15;margin:0}
+.enc-card .w{font-size:13px;color:var(--soft);margin-top:2px}
+.enc-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.enc-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-size:14px}
+.enc-list .ic{font-size:18px;line-height:1.2}
+.enc-list b{display:block}
+.enc-list small{color:var(--soft);font-size:12.5px;display:block}
+.enc-list a{color:var(--red);font-weight:700;font-size:13px}
+.enc-empty{font-size:13.5px;color:var(--soft);font-style:italic}
+.enc-maps{margin-top:auto;font-size:13px;font-weight:700;color:var(--deep);text-decoration:none}
+.enc-maps:hover{text-decoration:underline}
+.enc-search{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.enc-search input{flex:1;min-width:200px;font-size:16px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+</style>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Pontos de encontro</p><h2 class="disp">Onde a torcida<br>se encontra</h2></div>
+      <p>Bares e restaurantes que são referência para a torcida do Vila em cada cidade. Lista em construção: as indicações vão sendo adicionadas aos poucos.</p>
+    </div>
+    <div class="enc-search reveal"><input type="search" id="encQ" placeholder="Buscar cidade, clube ou estádio" aria-label="Buscar ponto de encontro"></div>
+    <div class="enc-grid" id="encGrid"></div>
   </div>
 </section>
 
@@ -791,6 +819,7 @@ async function openGame(id){
     <div class="blk"><h4>Torcidas da casa</h4><div class="torc">${g.tor.map(([t,n])=>`<div class="row">${pill(t)}<span>${n}</span></div>`).join('')}</div>
 </div>
     <div class="blk"><h4>Ingresso</h4><p class="note">${ingLinha(g.id)}</p></div>
+    <div class="blk"><h4>Pontos de encontro</h4>${encBloco(g)}</div>
     ${transportBlock(c)}
     <div class="blk" id="shAbout"><h4>Sobre o estádio</h4><p class="note">Carregando…</p></div>
   </div>
@@ -964,8 +993,23 @@ function renderIng(){
 async function loadIng(){ const [rows,h]=await Promise.all([sbGet('ingressos?select=*'),sbGet('ingressos_historico?select=*&order=registrado_em.asc')]); ING=Object.fromEntries(rows.map(r=>[r.jogo,r])); ING_H=h; renderIng(); }
 window.closeSheet=closeSheet;
 
+// ---------- PONTOS DE ENCONTRO ----------
+let PONTOS=[];
+const TIPO_IC={bar:'🍺',restaurante:'🍽️',outro:'📍'}, TIPO_NM={bar:'Bar',restaurante:'Restaurante',outro:'Ponto de encontro'};
+const mapsQ=q=>'https://www.google.com/maps/search/'+encodeURIComponent(q);
+function encBloco(g){ const ps=PONTOS.filter(p=>p.jogo===g.id);
+  const lis=ps.map(p=>`<li><span class="ic">${TIPO_IC[p.tipo]||'📍'}</span><span><b>${escH(p.nome)}</b><small>${TIPO_NM[p.tipo]||''}${p.endereco?' · '+escH(p.endereco):''}</small>${p.nota?`<small>${escH(p.nota)}</small>`:''}<a href="${p.link&&/^https?:\/\//.test(p.link)?escH(p.link):mapsQ(p.nome+' '+(p.endereco||g.c.name))}" target="_blank" rel="noopener">Ver no mapa ↗</a></span></li>`).join('');
+  return (ps.length?`<ul class="enc-list">${lis}</ul>`:`<p class="enc-empty">Ainda sem indicação para este jogo. Em breve!</p>`)+
+    `<a class="enc-maps" href="${mapsQ('bares perto do '+g.stadium+' '+g.c.name)}" target="_blank" rel="noopener">Ver bares perto do estádio ↗</a>`; }
+function renderEnc(){ const q=($('#encQ')?.value||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const list=[...GAMES].sort((a,b)=>a.c.km-b.c.km).filter(g=>!q||norm(g.club+' '+g.stadium+' '+g.c.name).includes(q));
+  $('#encGrid').innerHTML=list.map(g=>`<div class="enc-card"><div><h3>${escH(g.club)}</h3><div class="w">${escH(g.stadium)} · ${escH(g.c.name)}, ${g.c.uf}</div></div>${encBloco(g)}</div>`).join('')||'<p class="enc-empty">Nada encontrado.</p>'; }
+async function loadEnc(){ PONTOS=await sbGet('pontos?select=*&order=criado_em.asc'); renderEnc(); }
+document.addEventListener('input',e=>{ if(e.target.id==='encQ') renderEnc(); });
+
 // ---------- INIT ----------
-renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount(); loadLive(); renderIng(); loadIng();
+renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount(); loadLive(); renderIng(); loadIng(); renderEnc(); loadEnc();
 $$('.reveal').forEach(el=>io.observe(el));
 try{ initMap(); }catch(e){ console.error(e); }
 renderFriend();

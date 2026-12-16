@@ -158,7 +158,7 @@ footer.f button{color:var(--soft);text-decoration:underline;font-size:13px}
   </div>
 </header>
 
-<div class="adminbar" id="adminbar" hidden><div class="wrap"><span>🔑 Modo admin: você pode apagar qualquer foto.</span><span style="display:flex;gap:16px"><button id="openIng">Ingressos</button><button id="openInv">Convites</button><button id="logout">Sair</button></span></div></div>
+<div class="adminbar" id="adminbar" hidden><div class="wrap"><span>🔑 Modo admin: você pode apagar qualquer foto.</span><span style="display:flex;gap:16px"><button id="openPts">Pontos</button><button id="openIng">Ingressos</button><button id="openInv">Convites</button><button id="logout">Sair</button></span></div></div>
 <nav class="filters" aria-label="Filtrar por jogo"><div class="wrap frow" id="frow"></div></nav>
 
 <main class="wrap">
@@ -232,6 +232,21 @@ footer.f button{color:var(--soft);text-decoration:underline;font-size:13px}
   <label for="iObs">Observação</label><textarea id="iObs" maxlength="300" placeholder="ex.: venda só para sócios até quinta"></textarea>
   <p class="err" id="iErr"></p>
   <div class="actions"><button type="button" class="btn btn-line" id="cancelIng">Cancelar</button><button type="submit" class="btn btn-red">Salvar</button></div>
+</form>
+<form class="modal" id="ptsBox" novalidate>
+  <button type="button" class="x" id="closePts" aria-label="Fechar">×</button>
+  <h2 class="disp" style="font-size:22px">Pontos de encontro</h2>
+  <p class="sub" style="margin-top:8px">Bares e restaurantes de referência para a torcida em cada jogo.</p>
+  <label for="pJogo">Jogo</label><select id="pJogo"></select>
+  <div id="pList" style="display:grid;gap:8px;margin-top:10px"></div>
+  <h3 style="font-size:15px;margin-top:18px">Adicionar</h3>
+  <label for="pNome">Nome</label><input type="text" id="pNome" maxlength="80" placeholder="ex.: Bar do Zé">
+  <label for="pTipo">Tipo</label><select id="pTipo"><option value="bar">Bar</option><option value="restaurante">Restaurante</option><option value="outro">Outro ponto de encontro</option></select>
+  <label for="pEnd">Endereço</label><input type="text" id="pEnd" maxlength="160" placeholder="Rua, número, bairro">
+  <label for="pLink">Link do mapa (opcional)</label><input type="text" id="pLink" maxlength="300" placeholder="https://maps.app.goo.gl/…">
+  <label for="pNota">Observação (opcional)</label><input type="text" id="pNota" maxlength="200" placeholder="ex.: concentração 2h antes do jogo">
+  <p class="err" id="pErr"></p>
+  <div class="actions"><button type="button" class="btn btn-line" id="cancelPts">Fechar</button><button type="submit" class="btn btn-red">Adicionar</button></div>
 </form>
 <div class="toast" id="toast"></div>
 
@@ -434,6 +449,19 @@ $('#ingBox').onsubmit=async e=>{ e.preventDefault(); const pi=num($('#iInt').val
   const dv=$('#iData').value;
   const {error}=await sb.rpc('salvar_ingresso',{p_jogo:$('#iJogo').value,p_data:dv?new Date(dv).toISOString():null,p_status:$('#iSt').value,p_inteira:pi,p_meia:pm,p_setor:$('#iSetor').value,p_onde:onde,p_obs:$('#iObs').value});
   if(error){ $('#iErr').textContent='Não deu para salvar.'; return; } closeIng(); toast('Ingresso atualizado'); };
+// ===== pontos de encontro (admin) =====
+$('#pJogo').innerHTML=GAMES.map(g=>`<option value="${g.id}">${esc(g.club)} — ${esc(g.city)}</option>`).join('');
+async function listPts(){ const {data}=await sb.from('pontos').select('*').eq('jogo',$('#pJogo').value).order('criado_em');
+  $('#pList').innerHTML=(data||[]).map(p=>`<div class="inv"><div><b>${esc(p.nome)}</b><br><small>${esc(p.tipo)}${p.endereco?' · '+esc(p.endereco):''}</small></div><span></span><div class="acts"><button type="button" data-del="${p.id}">Remover</button></div></div>`).join('')||'<p class="sub">Nenhum ponto cadastrado para este jogo.</p>'; }
+$('#pJogo').onchange=listPts;
+$('#openPts').onclick=()=>{ $('#pErr').textContent=''; $('#bg').classList.add('open'); $('#ptsBox').classList.add('open'); listPts(); };
+const closePts=()=>{ $('#ptsBox').classList.remove('open'); $('#bg').classList.remove('open'); };
+$('#closePts').onclick=closePts; $('#cancelPts').onclick=closePts; $('#bg').addEventListener('click',()=>$('#ptsBox').classList.remove('open'));
+$('#pList').onclick=async e=>{ const b=e.target.closest('[data-del]'); if(!b) return; await sb.rpc('apagar_ponto',{p_id:+b.dataset.del}); listPts(); toast('Ponto removido'); };
+$('#ptsBox').onsubmit=async e=>{ e.preventDefault(); const nome=$('#pNome').value.trim(); if(!nome) return $('#pErr').textContent='Digite o nome.';
+  const link=$('#pLink').value.trim(); if(link&&!/^https?:\/\//.test(link)) return $('#pErr').textContent='O link precisa começar com https://';
+  const {error}=await sb.rpc('salvar_ponto',{p_jogo:$('#pJogo').value,p_nome:nome,p_tipo:$('#pTipo').value,p_endereco:$('#pEnd').value,p_link:link,p_nota:$('#pNota').value});
+  if(error) return $('#pErr').textContent='Não deu para salvar.'; ['#pNome','#pEnd','#pLink','#pNota'].forEach(s=>$(s).value=''); $('#pErr').textContent=''; listPts(); toast('Ponto adicionado'); };
 // usado pelo portão de entrada
 window.vnAdminLogin=async email=>{ email=email.trim().toLowerCase(); if(!/^\S+@\S+\.\S+$/.test(email)) return 'Digite um e-mail válido.'; if(!sb) return 'Sem conexão.';
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname+'?admin=1'}});
