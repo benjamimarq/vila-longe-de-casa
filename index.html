@@ -467,7 +467,7 @@ footer a{color:var(--rose)}
 const STRIPE_CARD = "";
 // ---------- DADOS ----------
 const HOME = {name:'Goiânia', lat:-16.686, lng:-49.264};
-const TIERS = {
+const TIERS0 = {
   A:{name:'Aliada', desc:'Torcidas parceiras do Vila', color:'#C33D41', rank:0},
   N:{name:'Neutra', desc:'Sem histórico de conflito', color:'#3F6491', rank:1},
   P:{name:'Neutra · atenção', desc:'Pequena chance de conflito', color:'#8A5E12', rank:2},
@@ -530,11 +530,12 @@ const GAMES = [
  {id:'fluminense', club:'Fluminense', city:'rio', stadium:'Maracanã', cap:'78.838', inaug:1950, tor:[['A','Força Flu, Young Flu']], wiki:['Estádio_do_Maracanã','Maracanã_Stadium']},
  {id:'vasco', club:'Vasco', city:'rio', stadium:'São Januário', cap:'21.419', inaug:1927, tor:[['M','Força Jovem']], wiki:['Estádio_São_Januário']},
  {id:'bahia', club:'Bahia', city:'salvador', stadium:'Arena Fonte Nova', cap:'48.902', inaug:2013, tor:[['M','Bamor']], wiki:['Arena_Fonte_Nova','Itaipava_Arena_Fonte_Nova']},
- {id:'vitoria', club:'Vitória', city:'salvador', stadium:'Barradão', cap:'30.618', inaug:1986, tor:[['A','Camisa 12'],['P','Os Imbatíveis']], wiki:['Estádio_Manoel_Barradas','Barradão']},
- {id:'juventude', club:'Juventude', city:'caxias', stadium:'Estádio Alfredo Jaconi', cap:'18.413', inaug:1975, tor:[['P','Mancha Verde']], wiki:['Estádio_Alfredo_Jaconi']},
+ {id:'vitoria', club:'Vitória', city:'salvador', stadium:'Barradão', cap:'30.618', inaug:1986, tor:[['A','Camisa 12']], wiki:['Estádio_Manoel_Barradas','Barradão']},
+ {id:'juventude', club:'Juventude', city:'caxias', stadium:'Estádio Alfredo Jaconi', cap:'18.413', inaug:1975, tor:[['N','Mancha Verde']], wiki:['Estádio_Alfredo_Jaconi']},
  {id:'gremio', club:'Grêmio', city:'poa', stadium:'Arena do Grêmio', cap:'55.396', inaug:2012, tor:[['M','Geral do Grêmio']], wiki:['Arena_do_Grêmio']},
  {id:'fortaleza', club:'Fortaleza', city:'fortaleza', stadium:'Arena Castelão', cap:'63.903', inaug:1973, tor:[['A','Leões da TUF']], wiki:['Arena_Castelão','Estádio_Governador_Plácido_Castelo']}
 ];
+const TIERS=Object.fromEntries(Object.entries(TIERS0).filter(([k])=>GAMES.some(g=>g.tor.some(([t])=>t===k))));
 GAMES.forEach(g=>{g.c=CITIES[g.city]; g.worst=g.tor.reduce((a,[t])=>TIERS[t].rank>TIERS[a].rank?t:a,g.tor[0][0]); g.best=g.tor.reduce((a,[t])=>TIERS[t].rank<TIERS[a].rank?t:a,g.tor[0][0]);});
 Object.entries(CITIES).forEach(([k,c])=>{c.id=k; c.games=GAMES.filter(g=>g.city===k); c.worst=c.games.reduce((a,g)=>TIERS[g.worst].rank>TIERS[a].rank?g.worst:a,'A'); c.cheap=(2*c.bus.v<=c.air.v)?'bus':'air';});
 const CITY_ORDER = Object.values(CITIES).sort((a,b)=>a.km-b.km);
