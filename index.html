@@ -873,9 +873,9 @@ const fdate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digi
 function ago(ts){ const h=(Date.now()-new Date(ts))/36e5; if(h<1) return 'há menos de 1 h'; if(h<24) return 'há '+Math.floor(h)+' h'; const d=Math.floor(h/24); return 'há '+d+(d>1?' dias':' dia'); }
 function liveTag(c){ const L=c.air.live; if(!L) return ''; const d=L.ant!=null?L.preco-L.ant:0;
   const arrow=!d?'<span class="lv eq">= estável</span>':d<0?`<span class="lv dn">▼ ${brl(-d)}</span>`:`<span class="lv up">▲ ${brl(d)}</span>`;
-  return `<span class="live">${arrow}<i>ao vivo · ${ago(L.at)}</i></span>`; }
+  return `<span class="live">${arrow}<i>${L.est?'estimado':'ao vivo'} · ${ago(L.at)}</i></span>`; }
 function liveInfo(c){ const L=c.air.live;
-  return `menor ida e volta encontrado <b>${brl(L.preco)}</b>${L.ida?` (ida ${fdate(L.ida)}${L.volta?', volta '+fdate(L.volta):''})`:''}${L.cia?' · '+(AIRL[L.cia]||L.cia):''}${L.esc!=null?' · '+(L.esc?L.esc+' escala'+(L.esc>1?'s':''):'direto'):''}. Atualizado ${ago(L.at)}.${L.min30!=null&&L.amostras>1?` Últimos 30 dias: de ${brl(L.min30)} a ${brl(L.max30)}.`:''}`; }
+  return `${L.est?'estimativa de ida e volta (2× o menor só ida)':'menor ida e volta encontrado'} <b>${brl(L.preco)}</b>${L.ida?` (ida ${fdate(L.ida)}${L.volta?', volta '+fdate(L.volta):''})`:''}${L.cia?' · '+(AIRL[L.cia]||L.cia):''}${L.esc!=null?' · '+(L.esc?L.esc+' escala'+(L.esc>1?'s':''):'direto'):''}. Atualizado ${ago(L.at)}.${L.min30!=null&&L.amostras>1?` Últimos 30 dias: de ${brl(L.min30)} a ${brl(L.max30)}.`:''}`; }
 async function drawSpark(el){ const ia=el.dataset.iata, since=new Date(Date.now()-30*864e5).toISOString();
   const rows=await sbGet(`precos_aviao?destino=eq.${ia}&coletado_em=gte.${since}&select=preco,coletado_em&order=coletado_em.asc`);
   const svg=el.querySelector('svg'), lbl=el.querySelector('.sp-lbl');
@@ -889,7 +889,7 @@ async function loadLive(){
   const rows=await sbGet('precos_atual?select=*'); if(!rows.length) return;
   const by=Object.fromEntries(rows.map(r=>[r.destino,r])); let last=null;
   Object.values(CITIES).forEach(c=>{ const r=by[IATA[c.id]]; if(!r||r.preco==null) return;
-    c.air.live={preco:+r.preco,ant:r.preco_anterior!=null?+r.preco_anterior:null,min30:r.min30!=null?+r.min30:null,max30:r.max30!=null?+r.max30:null,amostras:r.amostras,ida:r.ida,volta:r.volta,cia:r.companhia,esc:r.escalas,at:r.coletado_em};
+    c.air.live={preco:+r.preco,ant:r.preco_anterior!=null?+r.preco_anterior:null,min30:r.min30!=null?+r.min30:null,max30:r.max30!=null?+r.max30:null,amostras:r.amostras,ida:r.ida,volta:r.volta,cia:r.companhia,esc:r.escalas,est:!!r.estimado,at:r.coletado_em};
     c.air.v=+r.preco; c.air.p=brl(+r.preco); c.cheap=(2*c.bus.v<=c.air.v)?'bus':'air';
     if(!last||r.coletado_em>last) last=r.coletado_em; });
   renderGrid(); renderVer(); renderPlan();
