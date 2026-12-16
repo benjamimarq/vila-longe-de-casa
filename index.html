@@ -303,6 +303,7 @@ section{position:relative}
 body:has(.sheet.open) .tigrao,body:has(.sheet.open) .tg-bubble{opacity:0;pointer-events:none}
 @media (max-width:700px){.tigrao{width:72px;height:84px;right:10px;bottom:12px}.tg-bubble{right:12px;bottom:104px;max-width:210px;font-size:13px}}
 .yt-hide{position:fixed;left:-400px;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none;overflow:hidden}
+.price-note{margin-top:10px;font-size:14px;font-weight:500;color:var(--deep);background:var(--rose);border-radius:10px;padding:8px 12px;display:inline-block}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:999px;font-size:14px;z-index:3000;transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .toast.show{transform:translate(-50%,0)}
 .friend{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:none;align-items:center;gap:12px;font-size:14px}
@@ -366,6 +367,7 @@ footer a{color:var(--rose)}
     <div class="sec-head reveal">
       <div><p class="eyebrow">Destino a destino</p><h2 class="disp">Os 19 jogos<br>fora de casa</h2></div>
       <p>Marque com ♥ os jogos que você quer acompanhar. Toque no card para ver o estádio, o transporte e as torcidas.</p>
+      <p class="price-note">💡 Preços de referência: médias pesquisadas em dez/2026. Confira os valores atuais antes de comprar.</p>
     </div>
   </div>
   <div class="filters"><div class="wrap" id="filters"></div></div>
@@ -376,7 +378,7 @@ footer a{color:var(--rose)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">Mapa das torcidas</p><h2 class="disp">Amigos, neutros<br>e rivais</h2></div>
-      <p>Classificação da torcida do Vila. Jogos contra inimigas pedem planejamento extra de segurança.</p>
+      <p>Classificação da torcida do Vila. Jogos de rivalidade pedem planejamento extra de segurança.</p>
     </div>
     <div class="tiers" id="tiers"></div>
     <div class="safety reveal"><b>Em jogo de risco</b><span>Viaje em grupo e com a caravana organizada · fique no setor visitante e siga a escolta da PM · evite a camisa do Vila no trajeto · confira as orientações do clube antes de sair.</span></div>
@@ -469,8 +471,8 @@ const TIERS = {
   A:{name:'Aliada', desc:'Torcidas parceiras do Vila', color:'#C33D41', rank:0},
   N:{name:'Neutra', desc:'Sem histórico de conflito', color:'#3F6491', rank:1},
   P:{name:'Neutra · atenção', desc:'Pequena chance de conflito', color:'#8A5E12', rank:2},
-  I:{name:'Inimiga', desc:'Chance de confronto', color:'#E07A1F', rank:3},
-  M:{name:'Inimiga mortal', desc:'Risco alto de confronto', color:'#1E0D0E', rank:4}
+  I:{name:'Rivalidade', desc:'Atenção: chance de confronto', color:'#E07A1F', rank:3},
+  M:{name:'Grande rivalidade · muito cuidado', short:'Grande rivalidade', desc:'Muito cuidado: risco alto de confronto', color:'#1E0D0E', rank:4}
 };
 // bus: preço só ida (texto), mid numérico, tempo; air: preço i/v (texto), num, tempo
 const CITIES = {
@@ -541,7 +543,7 @@ const CITY_ORDER = Object.values(CITIES).sort((a,b)=>a.km-b.km);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>n.toLocaleString('pt-BR');
 const kmTxt=c=>(c.approx?'≈':'')+fmt(c.km)+' km';
-const pill=(t,txt)=>`<span class="tpill" style="background:${TIERS[t].color}">${TIERS[t].name}${txt?' · '+txt:''}</span>`;
+const pill=(t,txt)=>`<span class="tpill" style="background:${TIERS[t].color}">${TIERS[t].short||TIERS[t].name}${txt?' · '+txt:''}</span>`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -725,7 +727,7 @@ sheet.addEventListener('touchend',e=>{if(y0===null) return; const d=(e.changedTo
 function syncSheetBtn(b){const on=picks.has(b.dataset.id); b.classList.toggle('on',on); b.textContent=on?'✓ Na minha lista':'♥ Quero ir'}
 function transportBlock(c){
   const busRT=2*c.bus.v, max=Math.max(busRT,c.air.v)*1.08;
-  return `<div class="blk"><h4>Como chegar</h4><div class="cmp">
+  return `<div class="blk"><h4>Como chegar</h4><p class="note" style="margin:-4px 0 10px">Preços de referência (médias de dez/2026). Confira antes de comprar.</p><div class="cmp">
     <div class="bar"><span>Ônibus<br><small class="note">${c.bus.t}</small></span><div class="track"><div class="fill bus" data-w="${busRT/max*100}%">≈ R$ ${fmt(busRT)} ida e volta</div></div></div>
     <div class="bar"><span>Avião<br><small class="note">${c.air.t}</small></span><div class="track"><div class="fill air" data-w="${c.air.v/max*100}%">${c.air.p} ida e volta</div></div></div>
     <p class="note">Ônibus: ${c.bus.p} só ida. ${c.bus.n}</p><p class="note">Avião: ${c.air.n}</p>
@@ -811,7 +813,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const tg=$('#tigrao'), tgBub=$('#tgBubble'), pupils=$$('#tigrao .pupil');
 let tgTimer=null, actx=null;
 function say(html,ms=4200,cls=''){ tgBub.innerHTML=html; tgBub.className='tg-bubble show '+cls; clearTimeout(tgTimer); tgTimer=setTimeout(()=>tgBub.className='tg-bubble',ms); }
-const TIPS=['Oi! Eu sou o Tigrão. Me aperta aí! 🐯','Marca o ♥ nos jogos que você quer ir e manda pros amigos.','Jogo contra inimiga mortal? Vai de caravana, hein.','Toca numa cidade no mapa pra ver o estádio e o preço.','Pro Sul e pro Nordeste o avião costuma sair mais barato.'];
+const TIPS=['Oi! Eu sou o Tigrão. Me aperta aí! 🐯','Marca o ♥ nos jogos que você quer ir e manda pros amigos.','Jogo de grande rivalidade? Vai de caravana, hein.','Toca numa cidade no mapa pra ver o estádio e o preço.','Pro Sul e pro Nordeste o avião costuma sair mais barato.'];
 let tipI=0;
 setTimeout(()=>say(TIPS[0],5000),3500);
 setInterval(()=>{ if(document.hidden||sheet.classList.contains('open')||tg.classList.contains('screaming')) return; tipI=(tipI%(TIPS.length-1))+1; say(TIPS[tipI],5500); },45000);
@@ -894,7 +896,7 @@ if(friend) setTimeout(()=>$('#lista').scrollIntoView({behavior:reduce?'auto':'sm
   <span class="vg-small">© 2026 Guilherme Benjamim · conteúdo protegido · <a href="fotos.html?admin=1" id="vnGateA">sou o administrador</a></span>
 </form>
 </div>
-<div class="vn-copy"><b>© 2026 Guilherme Benjamim — Longe de Casa.</b> Ideia, design, textos, mapas e levantamento de dados são de autoria de Guilherme Benjamim. Proibida a cópia, reprodução ou uso comercial sem autorização do autor.</div>
+<div class="vn-copy"><b>Site de torcedor, não oficial, sem vínculo com o Vila Nova Futebol Clube.</b> Escudo, nome e marcas do Vila Nova pertencem ao clube. Fotos dos estádios: Wikipédia. Ideia, design, textos, mapas e levantamento de dados <b>© 2026 Guilherme Benjamim</b>; proibida a cópia ou reprodução desse conteúdo sem autorização.</div>
 <script>
 {
 const SB='https://yrpztqxrvzewvmzzclal.supabase.co', KEY='sb_publishable_7DRkQsaRcd5UgNaURMEUiA_oo3hNztU';
