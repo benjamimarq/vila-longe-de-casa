@@ -822,6 +822,7 @@ function renderVer(){
   $('#ver').innerHTML=CITY_ORDER.map(c=>`<div class="vrow reveal"><div class="c"><b>${c.name}</b><small>${kmTxt(c)}</small></div>
     <div class="vbars"><div class="vb bus" data-w="${2*c.bus.v/max*80}%"><span>R$ ${fmt(2*c.bus.v)}</span></div><div class="vb air" data-w="${c.air.v/max*80}%"><span>${c.air.p.replace('≈','')}</span></div></div>
     <div class="w" style="color:${c.cheap==='bus'?'var(--hot)':'var(--paper)'}">${c.cheap==='bus'?'ÔNIBUS':'AVIÃO'}</div></div>`).join('');
+  try{ $$('#ver .reveal').forEach(el=>io.observe(el)); }catch(e){ $$('#ver .reveal').forEach(el=>{el.classList.add('in'); el.querySelectorAll('[data-w]').forEach(f=>f.style.width=f.dataset.w);}); }
 }
 
 // ---------- PLANEJADOR ----------
