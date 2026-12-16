@@ -330,7 +330,7 @@ footer a{color:var(--rose)}
 <body>
 <nav class="nav" id="nav">
   <a class="brand" href="#top"><img src="escudo.png" alt="Escudo do Vila Nova F.C."><span>LONGE DE CASA</span></a>
-  <div class="nav-links"><a href="#mapa">Mapa</a><a href="#jogos">Jogos</a><a href="#torcidas">Torcidas</a><a href="#veredito">Ônibus × avião</a><a href="fotos.html">Fotos</a></div>
+  <div class="nav-links"><a href="#mapa">Mapa</a><a href="#jogos">Jogos</a><a href="#torcidas">Torcidas</a><a href="#veredito">Ônibus × avião</a><a href="#ingressos">Ingressos</a></div>
   <a class="list-btn" href="#lista">Minha lista <b id="count">0</b></a>
 </nav>
 
@@ -346,7 +346,7 @@ footer a{color:var(--rose)}
         <div><strong data-count="12">0</strong><small>cidades</small></div>
         <div><strong data-count="46">0</strong><small>mil km ida e volta</small></div>
       </div>
-      <div class="cta"><a class="btn btn-light" href="#mapa">Ver o mapa →</a><a class="btn btn-ghost" href="#jogos">Escolher jogos</a><a class="btn btn-ghost" href="fotos.html">📸 Fotos da galera</a></div>
+      <div class="cta"><a class="btn btn-light" href="#mapa">Ver o mapa →</a><a class="btn btn-ghost" href="#jogos">Escolher jogos</a><a class="btn btn-ghost" href="#ingressos">🎟️ Ingressos</a></div>
     </div>
     <img class="hero-shield" src="escudo.png" alt="Escudo do Vila Nova F.C.">
   </div>
@@ -388,7 +388,6 @@ footer a{color:var(--rose)}
       <p>Classificação da torcida do Vila. Jogos de rivalidade pedem planejamento extra de segurança.</p>
     </div>
     <div class="tiers" id="tiers"></div>
-    <div class="safety reveal"><b>Em jogo de risco</b><span>Viaje em grupo e com a caravana organizada · fique no setor visitante e siga a escolta da PM · evite a camisa do Vila no trajeto · confira as orientações do clube antes de sair.</span></div>
   </div>
 </section>
 
@@ -400,6 +399,47 @@ footer a{color:var(--rose)}
     </div>
     <div class="vlegend reveal"><span><i style="background:var(--red)"></i>Ônibus ida e volta</span><span><i style="background:var(--paper)"></i>Avião ida e volta</span></div>
     <div class="ver-grid" id="ver"></div>
+  </div>
+</section>
+
+<section class="sec ing-sec" id="ingressos">
+<style>
+.ing-sec{background:var(--card)}
+.ing-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:24px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 40px rgba(30,13,14,.08)}
+.ing-ph{position:relative;min-height:280px;background:var(--red)}
+.ing-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ing-ph .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,13,14,0) 35%,rgba(30,13,14,.85))}
+.ing-ph .t{position:absolute;left:24px;right:24px;bottom:20px;color:#fff}
+.ing-ph .t small{opacity:.85;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.ing-ph .t h3{font-family:var(--disp);font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:6px 0 4px}
+.ing-body{padding:26px;display:flex;flex-direction:column;gap:16px}
+.ing-st{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;background:var(--rose);color:var(--deep)}
+.ing-st.a_venda{background:#C33D41;color:#fff}.ing-st.esgotado{background:var(--ink);color:#fff}
+.ing-st i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.ing-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ing-prices div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ing-prices small{display:block;font-size:12px;color:var(--soft)}
+.ing-prices b{font-family:var(--disp);font-weight:400;font-size:24px}
+.ing-meta{font-size:14px;color:var(--soft);line-height:1.5}
+.ing-hist{display:flex;flex-wrap:wrap;gap:6px}
+.ing-hist span{font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--soft)}
+.ing-empty{padding:34px;text-align:center;border-radius:24px;background:var(--paper);border:1px dashed var(--mist)}
+.ing-empty b{display:block;font-family:var(--disp);font-weight:400;font-size:22px;margin-bottom:8px}
+.ing-empty p{color:var(--soft);max-width:60ch;margin:0 auto}
+.ing-list{margin-top:22px;display:grid;gap:8px}
+.ing-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px}
+.ing-row .d{font-weight:700}
+.ing-row .s{font-size:12px;font-weight:700;color:var(--deep);white-space:nowrap}
+@media (max-width:760px){.ing-card{grid-template-columns:1fr}.ing-ph{min-height:200px}.ing-row{grid-template-columns:70px minmax(0,1fr)}.ing-row .s{grid-column:2}}
+</style>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Ingressos</p><h2 class="disp">Próximo jogo<br>fora de casa</h2></div>
+      <p>Assim que a venda do setor visitante for liberada, o preço aparece aqui. O acompanhamento segue sempre o próximo jogo do Vila fora de casa.</p>
+    </div>
+    <div id="ingNext" class="reveal"></div>
+    <div id="ingList" class="ing-list"></div>
   </div>
 </section>
 
@@ -749,11 +789,12 @@ async function openGame(id){
   <div class="sh-body">
     <div class="facts"><div><small>Estrada</small><b>${kmTxt(c)}</b></div><div><small>Capacidade</small><b>${g.cap}</b></div><div><small>Inaugurado</small><b>${g.inaug||'—'}</b></div></div>
     <div class="blk"><h4>Torcidas da casa</h4><div class="torc">${g.tor.map(([t,n])=>`<div class="row">${pill(t)}<span>${n}</span></div>`).join('')}</div>
-      ${risky?'<p class="warn" style="margin-top:10px"><b>Jogo de risco.</b> Vá em grupo, com a caravana, fique no setor visitante e evite a camisa do Vila no trajeto.</p>':''}</div>
+</div>
+    <div class="blk"><h4>Ingresso</h4><p class="note">${ingLinha(g.id)}</p></div>
     ${transportBlock(c)}
     <div class="blk" id="shAbout"><h4>Sobre o estádio</h4><p class="note">Carregando…</p></div>
   </div>
-  <div class="sheet-cta"><button class="btn btn-red" data-id="${g.id}"></button><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(g.stadium+' '+c.name)}">Rota ↗</a><a class="btn btn-line" href="fotos.html?jogo=${g.id}">📸 Fotos</a></div>`);
+  <div class="sheet-cta"><button class="btn btn-red" data-id="${g.id}"></button><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(g.stadium+' '+c.name)}">Rota ↗</a><a class="btn btn-line" href="#ingressos" onclick="closeSheet()">🎟️ Ingresso</a></div>`);
   const b=sheet.querySelector('.btn-red'); syncSheetBtn(b); b.onclick=()=>toggle(g.id);
   const info=await wikiInfo(g); const img=$('#shImg');
   if(img&&info&&info.thumb){img.onload=()=>img.style.opacity=1; setImg(img,info,true);
@@ -822,7 +863,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 const tg=$('#tigrao'), tgBub=$('#tgBubble'), pupils=$$('#tigrao .pupil');
 let tgTimer=null, actx=null;
 function say(html,ms=4200,cls=''){ tgBub.innerHTML=html; tgBub.className='tg-bubble show '+cls; clearTimeout(tgTimer); tgTimer=setTimeout(()=>tgBub.className='tg-bubble',ms); }
-const TIPS=['Oi! Eu sou o Tigrão. Me aperta aí! 🐯','Marca o ♥ nos jogos que você quer ir e manda pros amigos.','Jogo de grande rivalidade? Vai de caravana, hein.','Toca numa cidade no mapa pra ver o estádio e o preço.','Pro Sul e pro Nordeste o avião costuma sair mais barato.'];
+const TIPS=['Oi! Eu sou o Tigrão. Me aperta aí! 🐯','Marca o ♥ nos jogos que você quer ir e manda pros amigos.','De olho na aba Ingressos: o preço do próximo jogo aparece lá.','Toca numa cidade no mapa pra ver o estádio e o preço.','Pro Sul e pro Nordeste o avião costuma sair mais barato.'];
 let tipI=0;
 setTimeout(()=>say(TIPS[0],5000),3500);
 setInterval(()=>{ if(document.hidden||sheet.classList.contains('open')||tg.classList.contains('screaming')) return; tipI=(tipI%(TIPS.length-1))+1; say(TIPS[tipI],5500); },45000);
@@ -896,8 +937,34 @@ async function loadLive(){
   const n=$('.price-note'); if(n&&last) n.innerHTML=`✈️ Avião: preço monitorado, atualizado todo dia ao meio-dia e à meia-noite (última leitura ${ago(last)}). 🚌 Ônibus: médias de dez/2026. Confira antes de comprar.`;
 }
 
+// ---------- INGRESSOS ----------
+const ING_ST={aguardando:'Venda ainda não aberta',em_breve:'Abre em breve',a_venda:'À venda',esgotado:'Esgotado',encerrado:'Jogo encerrado'};
+let ING={}, ING_H=[];
+const fdt=s=>new Date(s).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',', ' ·');
+const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ingLinha(id){ const r=ING[id]; if(!r||!r.data_jogo) return 'Aguardando a tabela de 2027 e a abertura das vendas.';
+  let s=fdt(r.data_jogo)+' · '+ING_ST[r.status]; if(r.preco_inteira!=null) s+=' · inteira '+brl(r.preco_inteira)+(r.preco_meia!=null?', meia '+brl(r.preco_meia):''); return escH(s); }
+function proximo(){ const agora=Date.now()-3*36e5; return Object.values(ING).filter(r=>r.data_jogo&&new Date(r.data_jogo)>=agora&&r.status!=='encerrado').sort((a,b)=>new Date(a.data_jogo)-new Date(b.data_jogo)); }
+function renderIng(){
+  const box=$('#ingNext'); if(!box) return; const fila=proximo();
+  if(!fila.length){ box.innerHTML=`<div class="ing-empty"><b>A tabela de 2027 ainda não saiu</b><p>Assim que a CBF divulgar as datas, o próximo jogo do Vila fora de casa aparece aqui, com o status da venda e o preço do ingresso do setor visitante, atualizado conforme as vendas abrirem.</p></div>`; $('#ingList').innerHTML=''; return; }
+  const r=fila[0], g=GAMES.find(x=>x.id===r.jogo), c=g.c, hist=ING_H.filter(h=>h.jogo===r.jogo);
+  box.innerHTML=`<div class="ing-card"><div class="ing-ph"><img id="ingImg" alt="${escH(g.stadium)}" style="opacity:0;transition:opacity .5s"><div class="grad"></div><div class="t"><small>${fdt(r.data_jogo)}</small><h3>${escH(g.club)} × Vila Nova</h3><div>${escH(g.stadium)} · ${escH(c.name)}, ${c.uf}</div></div></div>
+   <div class="ing-body"><span class="ing-st ${r.status}">${r.status==='a_venda'?'<i></i>':''}${ING_ST[r.status]}</span>
+    ${r.preco_inteira!=null||r.preco_meia!=null?`<div class="ing-prices"><div><small>Inteira${r.setor?' · '+escH(r.setor):''}</small><b>${r.preco_inteira!=null?brl(r.preco_inteira):'—'}</b></div><div><small>Meia-entrada</small><b>${r.preco_meia!=null?brl(r.preco_meia):'—'}</b></div></div>`:`<p class="ing-meta">O preço do setor visitante aparece aqui assim que o mandante divulgar.</p>`}
+    ${r.observacao?`<p class="ing-meta">${escH(r.observacao)}</p>`:''}
+    ${hist.length>1?`<div class="ing-hist">${hist.map(h=>`<span>${new Date(h.registrado_em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}: ${ING_ST[h.status]||''}${h.preco_inteira!=null?' '+brl(h.preco_inteira):''}</span>`).join('')}</div>`:''}
+    <p class="ing-meta">Atualizado ${ago(r.atualizado_em)}.</p>
+    ${r.onde&&/^https?:\/\//.test(r.onde)?`<a class="btn btn-red" href="${escH(r.onde)}" target="_blank" rel="noopener">Comprar no site oficial ↗</a>`:''}
+   </div></div>`;
+  wikiInfo(g).then(i=>{ const im=$('#ingImg'); if(im&&i&&i.thumb){ im.onload=()=>im.style.opacity=1; im.src=(i.big||i.thumb); } });
+  $('#ingList').innerHTML=fila.slice(1,6).map(x=>{ const gg=GAMES.find(y=>y.id===x.jogo); return `<div class="ing-row"><span class="d">${new Date(x.data_jogo).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><span>${escH(gg.club)} × Vila · ${escH(gg.c.name)}</span><span class="s">${ING_ST[x.status]}${x.preco_inteira!=null?' · '+brl(x.preco_inteira):''}</span></div>`; }).join('');
+}
+async function loadIng(){ const [rows,h]=await Promise.all([sbGet('ingressos?select=*'),sbGet('ingressos_historico?select=*&order=registrado_em.asc')]); ING=Object.fromEntries(rows.map(r=>[r.jogo,r])); ING_H=h; renderIng(); }
+window.closeSheet=closeSheet;
+
 // ---------- INIT ----------
-renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount(); loadLive();
+renderSide(); renderFilters(); renderGrid(); renderTiers(); renderVer(); renderPlan(); updateCount(); loadLive(); renderIng(); loadIng();
 $$('.reveal').forEach(el=>io.observe(el));
 try{ initMap(); }catch(e){ console.error(e); }
 renderFriend();
