@@ -517,11 +517,7 @@ const html=document.documentElement, q=new URLSearchParams(location.search), adm
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 async function nomeDo(code){ try{ const r=await fetch(SB+'/rest/v1/rpc/tester_nome',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})}); if(!r.ok) return undefined; return await r.json(); }catch(e){ return undefined; } }
 function wm(nome){
-  const d=new Date().toLocaleDateString('pt-BR');
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300"><g transform="rotate(-24 260 150)" font-family="Arial,Helvetica,sans-serif" fill="#1E0D0E" text-anchor="middle"><text x="260" y="138" font-size="20" font-weight="700">LONGE DE CASA © GUILHERME BENJAMIM</text><text x="260" y="168" font-size="15">${nome?"convidado: "+esc(nome)+" · ":"conteúdo protegido · "}${d}</text></g></svg>`;
-  let el=document.querySelector('.vn-wm'); if(!el){ el=document.createElement('div'); el.className='vn-wm'; el.setAttribute('aria-hidden','true'); document.body.appendChild(el); }
-  el.style.backgroundImage=`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+  document.querySelectorAll('.vn-wm').forEach(e=>e.remove());
   let b=document.querySelector('.vn-badge');
   if(!nome){ if(b) b.remove(); return; }
   if(!b){ b=document.createElement('div'); b.className='vn-badge'; document.body.appendChild(b); }
