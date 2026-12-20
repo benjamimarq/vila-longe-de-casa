@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <defs>
+    <clipPath id="pin"><path d="M60 4C30.2 4 7 27.4 7 56.6c0 21.6 13.6 39.2 26.8 53.2C44.6 121.3 54 130 60 136c6-6 15.4-14.7 26.2-26.2C99.4 95.8 113 78.2 113 56.6 113 27.4 89.8 4 60 4z"/></clipPath>
+  </defs>
+  <path d="M60 4C30.2 4 7 27.4 7 56.6c0 21.6 13.6 39.2 26.8 53.2C44.6 121.3 54 130 60 136c6-6 15.4-14.7 26.2-26.2C99.4 95.8 113 78.2 113 56.6 113 27.4 89.8 4 60 4z" fill="#C33D41" stroke="#F8F1EC" stroke-width="5" stroke-linejoin="round"/>
+  <g clip-path="url(#pin)" fill="#1E0D0E">
+    <path d="M0 30 L22 40 L4 46Z"/><path d="M0 62 L26 66 L2 76Z"/><path d="M4 92 L28 90 L10 104Z"/>
+    <path d="M120 30 L98 40 L116 46Z"/><path d="M120 62 L94 66 L118 76Z"/><path d="M116 92 L92 90 L110 104Z"/>
+  </g>
+  <circle cx="60" cy="56" r="34" fill="#F8F1EC"/>
+  <path d="M38 60 L60 40 L82 60" fill="none" stroke="#1E0D0E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 57 V76 H76 V57" fill="none" stroke="#1E0D0E" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="55" y="63" width="10" height="13" rx="1.5" fill="#C33D41"/>
+</svg>

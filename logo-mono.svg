@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="120" height="140">
+  <defs>
+    <clipPath id="pin"><path d="M60 4C30.2 4 7 27.4 7 56.6c0 21.6 13.6 39.2 26.8 53.2C44.6 121.3 54 130 60 136c6-6 15.4-14.7 26.2-26.2C99.4 95.8 113 78.2 113 56.6 113 27.4 89.8 4 60 4z"/></clipPath>
+  </defs>
+  <path d="M60 4C30.2 4 7 27.4 7 56.6c0 21.6 13.6 39.2 26.8 53.2C44.6 121.3 54 130 60 136c6-6 15.4-14.7 26.2-26.2C99.4 95.8 113 78.2 113 56.6 113 27.4 89.8 4 60 4z" fill="none" stroke="#F8F1EC" stroke-width="6"/>
+    
+  <path d="M38 60 L60 40 L82 60" fill="none" stroke="#F8F1EC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 57 V76 H76 V57" fill="none" stroke="#F8F1EC" stroke-width="7" stroke-linejoin="round"/>
+  <rect x="55" y="63" width="10" height="13" rx="1.5" fill="none" stroke="#F8F1EC" stroke-width="6"/>
+</svg>
