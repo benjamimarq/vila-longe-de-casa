@@ -1077,7 +1077,7 @@ async function nomeDo(code){ try{ const r=await fetch(SB+'/rest/v1/rpc/tester_no
 (async()=>{ try{ const pg=/fotos\.html/.test(location.pathname)?'fotos':'index';
   const r=await fetch(SB+'/rest/v1/rpc/registrar_visita',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pagina:pg})});
   if(!r.ok) return; const v=await r.json(), el=document.getElementById('vnVis'); if(!el||!v||v.total==null) return;
-  el.textContent='👀 '+Number(v.total).toLocaleString('pt-BR')+' visitas · '+Number(v.hoje).toLocaleString('pt-BR')+' hoje'; el.hidden=false; }catch(e){} })();
+  el.textContent='👀 '+Number(v.total).toLocaleString('pt-BR')+(Number(v.total)===1?' visita · ':' visitas · ')+Number(v.hoje).toLocaleString('pt-BR')+' hoje'; el.hidden=false; }catch(e){} })();
 function wm(nome){
   document.querySelectorAll('.vn-wm').forEach(e=>e.remove());
   let b=document.querySelector('.vn-badge');
