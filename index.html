@@ -164,6 +164,7 @@ section{position:relative}
 .gbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
 .gbody h3{font-family:var(--disp);font-size:19px;font-weight:400;line-height:1.15}
 .gbody .where{font-size:14px;color:var(--soft)}
+.gbody .rod{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
 .mini div{background:var(--paper);border-radius:10px;padding:8px 10px}
 .mini small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
@@ -395,7 +396,7 @@ footer a{color:var(--rose)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div><p class="eyebrow">Ônibus ou avião?</p><h2 class="disp">O veredito<br>da estrada</h2></div>
-      <p>Duas passagens de ônibus (ida e volta, médias de dez/2026) contra o avião ida e volta, com o preço monitorado ao meio-dia e à meia-noite. O vencedor de cada destino muda conforme as passagens sobem ou descem.</p>
+      <p>Duas passagens de ônibus (ida e volta, médias de dez/2026) contra o voo ida e volta mais barato entre os jogos de cada cidade (chegando um dia antes e voltando um dia depois), com o preço monitorado ao meio-dia e à meia-noite. O vencedor de cada destino muda conforme as passagens sobem ou descem.</p>
     </div>
     <div class="vlegend reveal"><span><i style="background:var(--red)"></i>Ônibus ida e volta</span><span><i style="background:var(--paper)"></i>Avião ida e volta</span></div>
     <div class="ver-grid" id="ver"></div>
@@ -614,6 +615,13 @@ const TIERS=Object.fromEntries(Object.entries(TIERS0).filter(([k])=>GAMES.some(g
 GAMES.forEach(g=>{g.c=CITIES[g.city]; g.worst=g.tor.reduce((a,[t])=>TIERS[t].rank>TIERS[a].rank?t:a,g.tor[0][0]); g.best=g.tor.reduce((a,[t])=>TIERS[t].rank<TIERS[a].rank?t:a,g.tor[0][0]);});
 Object.entries(CITIES).forEach(([k,c])=>{c.id=k; c.games=GAMES.filter(g=>g.city===k); c.worst=c.games.reduce((a,g)=>TIERS[g.worst].rank>TIERS[a].rank?g.worst:a,'A'); c.cheap=(2*c.bus.v<=c.air.v)?'bus':'air';});
 const CITY_ORDER = Object.values(CITIES).sort((a,b)=>a.km-b.km);
+// Tabela básica CBF 2027 (emitida 19/12/2026): rodada e janela de datas de cada jogo fora
+const CAL={fortaleza:[2,'2027-02-03','2027-02-04'],vitoria:[3,'2027-02-10','2027-02-11'],juventude:[5,'2027-03-10','2027-03-11'],fluminense:[7,'2027-03-20','2027-03-21'],coritiba:[9,'2027-04-03','2027-04-05'],corinthians:[11,'2027-04-17','2027-04-19'],'atletico-mg':[12,'2027-04-24','2027-04-26'],novorizontino:[14,'2027-05-08','2027-05-10'],bragantino:[16,'2027-05-22','2027-05-24'],santos:[18,'2027-06-05','2027-06-06'],flamengo:[20,'2027-07-28','2027-07-29'],athletico:[23,'2027-08-07','2027-08-09'],vasco:[25,'2027-08-25','2027-08-26'],palmeiras:[27,'2027-09-04','2027-09-06'],bahia:[29,'2027-09-18','2027-09-19'],'sao-paulo':[32,'2027-10-16','2027-10-18'],gremio:[34,'2027-10-27','2027-10-28'],mirassol:[36,'2027-11-20','2027-11-22'],cruzeiro:[38,'2027-12-01','2027-12-01']};
+const DSEM=['dom','seg','ter','qua','qui','sex','sáb'], dd=s=>new Date(s+'T12:00:00');
+function janela(d1,d2){ const a=[]; for(let d=dd(d1); d<=dd(d2); d=new Date(+d+864e5)) a.push(d); const p=d=>String(d.getDate()).padStart(2,'0'), mm=String(a[0].getMonth()+1).padStart(2,'0');
+  const s=a.map(d=>DSEM[d.getDay()]+' '+p(d)); return (s.length>1? s.slice(0,-1).join(', ')+' ou '+s.at(-1) : s[0])+'/'+mm; }
+GAMES.forEach(g=>{ const k=CAL[g.id]; g.rod=k[0]; g.d1=k[1]; g.d2=k[2]; g.air={...g.c.air}; g.cheap=g.c.cheap; });
+function dataTxt(g){ const r=ING[g.id]; if(r&&r.data_jogo) return fdt(r.data_jogo); return janela(g.d1,g.d2); }
 
 // ---------- UTIL ----------
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -750,16 +758,16 @@ function applyMapFilter(){
   if(map&&tierFilter){ const pts=CITY_ORDER.filter(c=>tierGames(c,tierFilter).length).map(c=>[c.lat,c.lng]); map.flyToBounds(L.latLngBounds([[HOME.lat,HOME.lng],...pts]),{padding:[40,40],duration:reduce?0:.9,maxZoom:6.5}); }
 }
 // ---------- CARDS ----------
-let filt={tier:null,mode:null}, sortBy='km';
+let filt={tier:null,mode:null}, sortBy='data';
 function card(g){
-  const c=g.c, best=c.cheap;
+  const c=g.c, best=g.cheap;
   return `<article class="game reveal" data-id="${g.id}" tabindex="0" aria-label="${g.club}, ${c.name}">
   <div class="ph"><div class="fallback"></div><img alt="${g.stadium}" loading="lazy"><div class="grad"></div>
     <div class="tier">${pill(g.worst)}</div>
     <button class="go ${picks.has(g.id)?'on':''}" data-id="${g.id}" aria-label="Quero ir a ${g.club}">${HEART}</button>
     <div class="km">${kmTxt(c)}<small>${c.name} · ${c.uf}</small></div></div>
-  <div class="gbody"><h3>${g.club}</h3><div class="where">${g.stadium}${g.nick?' ('+g.nick+')':''} · ${g.cap} lugares</div>
-    <div class="mini"><div class="${best==='bus'?'best':''}"><small>Ônibus (ida)</small><b>${c.bus.p}</b></div><div class="${best==='air'?'best':''}"><small>Avião (ida+volta)</small><b>${c.air.p}</b>${liveTag(c)}</div></div></div></article>`;
+  <div class="gbody"><div class="rod">Rodada ${g.rod} · ${dataTxt(g)}</div><h3>${g.club}</h3><div class="where">${g.stadium}${g.nick?' ('+g.nick+')':''} · ${g.cap} lugares</div>
+    <div class="mini"><div class="${best==='bus'?'best':''}"><small>Ônibus (ida)</small><b>${c.bus.p}</b></div><div class="${best==='air'?'best':''}"><small>Avião (ida+volta)</small><b>${g.air.p}</b>${liveTag(g)}</div></div></div></article>`;
 }
 function renderFilters(){
   const f=$('#filters');
@@ -767,7 +775,7 @@ function renderFilters(){
    <button class="fchip" data-k="tier" data-v="A">Aliadas</button><button class="fchip" data-k="tier" data-v="N">Neutras</button><button class="fchip" data-k="tier" data-v="R">Rivais</button>
    <span class="fsep"></span><button class="fchip" data-k="mode" data-v="bus">Ônibus compensa</button><button class="fchip" data-k="mode" data-v="air">Avião compensa</button>
    <span class="fsep"></span><button class="fchip" data-k="mine">♥ Minha lista</button>
-   <label class="sort">Ordenar <select id="sortSel"><option value="km">Distância</option><option value="cost">Custo</option><option value="risk">Risco</option><option value="cap">Capacidade</option></select></label>`;
+   <label class="sort">Ordenar <select id="sortSel"><option value="data">Data</option><option value="km">Distância</option><option value="cost">Custo</option><option value="risk">Risco</option><option value="cap">Capacidade</option></select></label>`;
   f.onclick=e=>{const b=e.target.closest('.fchip'); if(!b) return;
     if(b.dataset.k==='all'){filt={tier:null,mode:null,mine:false}; $$('#filters .fchip').forEach(x=>x.classList.toggle('on',x===b));}
     else { const k=b.dataset.k; if(k==='mine'){filt.mine=!filt.mine; b.classList.toggle('on',filt.mine);} else { const same=filt[k]===b.dataset.v; filt[k]=same?null:b.dataset.v; $$(`#filters .fchip[data-k="${k}"]`).forEach(x=>x.classList.toggle('on',!same&&x===b)); }
@@ -777,7 +785,7 @@ function renderFilters(){
 }
 const capNum=g=>+g.cap.replace(/\D/g,'');
 function renderGrid(){
-  const arr=[...GAMES].sort((a,b)=> sortBy==='cost'? Math.min(2*a.c.bus.v,a.c.air.v)-Math.min(2*b.c.bus.v,b.c.air.v) : sortBy==='risk'? TIERS[b.worst].rank-TIERS[a.worst].rank : sortBy==='cap'? capNum(b)-capNum(a) : a.c.km-b.c.km);
+  const arr=[...GAMES].sort((a,b)=> sortBy==='data'? a.rod-b.rod : sortBy==='cost'? Math.min(2*a.c.bus.v,a.air.v)-Math.min(2*b.c.bus.v,b.air.v) : sortBy==='risk'? TIERS[b.worst].rank-TIERS[a.worst].rank : sortBy==='cap'? capNum(b)-capNum(a) : a.c.km-b.c.km);
   $('#grid').innerHTML=arr.map(card).join('');
   $$('#grid .game').forEach((el,i)=>{ el.style.transitionDelay=(i%4)*70+'ms'; const g=GAMES.find(x=>x.id===el.dataset.id); wikiInfo(g).then(info=>setImg(el.querySelector('.ph img'),info,false)); io.observe(el); });
   applyFilters();
@@ -785,7 +793,7 @@ function renderGrid(){
 function applyFilters(){
   $$('#grid .game').forEach(el=>{const g=GAMES.find(x=>x.id===el.dataset.id); let ok=true;
     if(filt.tier==='A') ok=g.tor.some(([t])=>t==='A'); if(filt.tier==='N') ok=g.tor.some(([t])=>t==='N'||t==='P'); if(filt.tier==='R') ok=g.tor.some(([t])=>t==='I'||t==='M');
-    if(ok&&filt.mode) ok=g.c.cheap===filt.mode; if(ok&&filt.mine) ok=picks.has(g.id);
+    if(ok&&filt.mode) ok=g.cheap===filt.mode; if(ok&&filt.mine) ok=picks.has(g.id);
     el.classList.toggle('hide',!ok);});
 }
 $('#grid').addEventListener('click',e=>{const go=e.target.closest('.go'); if(go){e.stopPropagation(); toggle(go.dataset.id,go); return} const c=e.target.closest('.game'); if(c) openGame(c.dataset.id)});
@@ -801,13 +809,14 @@ let y0=null; sheet.addEventListener('touchstart',e=>{if(sheet.scrollTop<=0) y0=e
 sheet.addEventListener('touchmove',e=>{if(y0===null) return; const d=e.touches[0].clientY-y0; if(d>0) sheet.style.transform=`translateY(${d}px)`},{passive:true});
 sheet.addEventListener('touchend',e=>{if(y0===null) return; const d=(e.changedTouches[0].clientY-y0); sheet.style.transform=''; y0=null; if(d>120) closeSheet()});
 function syncSheetBtn(b){const on=picks.has(b.dataset.id); b.classList.toggle('on',on); b.textContent=on?'✓ Na minha lista':'♥ Quero ir'}
-function transportBlock(c){
+function transportBlock(c,g){
+  const x=g||c; c={...c,air:x.air,cheap:x.cheap};
   const busRT=2*c.bus.v, max=Math.max(busRT,c.air.v)*1.08;
   return `<div class="blk"><h4>Como chegar</h4><p class="note" style="margin:-4px 0 10px">${c.air.live?"Avião: preço monitorado, atualizado ao meio-dia e à meia-noite. Ônibus: média de dez/2026.":"Preços de referência (médias de dez/2026)."} Confira antes de comprar.</p><div class="cmp">
     <div class="bar"><span>Ônibus<br><small class="note">${c.bus.t}</small></span><div class="track"><div class="fill bus" data-w="${busRT/max*100}%">≈ R$ ${fmt(busRT)} ida e volta</div></div></div>
     <div class="bar"><span>Avião<br><small class="note">${c.air.t}</small></span><div class="track"><div class="fill air" data-w="${c.air.v/max*100}%">${c.air.p} ida e volta</div></div></div>
     <p class="note">Ônibus: ${c.bus.p} só ida. ${c.bus.n}</p><p class="note">Avião: ${c.air.live?liveInfo(c):c.air.n}</p>
-    ${c.air.live?`<div class="spark" data-iata="${IATA[c.id]}"><small>Avião nos últimos 30 dias</small><svg viewBox="0 0 300 70" preserveAspectRatio="none"></svg><div class="sp-lbl"></div></div>`:''}
+    ${g&&c.air.live?`<div class="spark" data-jogo="${g.id}"><small>Avião nos últimos 30 dias</small><svg viewBox="0 0 300 70" preserveAspectRatio="none"></svg><div class="sp-lbl"></div></div>`:''}
     <div class="verdict"><span>Pelo bolso:</span><b>${c.cheap==='bus'?'ÔNIBUS':'AVIÃO'}</b><span style="font-size:13px;opacity:.8">${c.cheap==='bus'?'duas passagens de ônibus custam menos':'o voo ida e volta sai mais barato e poupa estrada'}</span></div></div></div>`;
 }
 async function openGame(id){
@@ -815,12 +824,12 @@ async function openGame(id){
   const risky=g.tor.some(([t])=>t==='I'||t==='M');
   openSheet(`<div class="sh-ph"><img alt="${g.stadium}" id="shImg" style="position:relative;opacity:0;transition:opacity .5s"><div class="grad"></div><div class="t"><h3>${g.club}</h3><p>${g.stadium}${g.nick?' ('+g.nick+')':''} · ${c.name}, ${c.uf}</p></div></div>
   <div class="sh-body">
-    <div class="facts"><div><small>Estrada</small><b>${kmTxt(c)}</b></div><div><small>Capacidade</small><b>${g.cap}</b></div><div><small>Inaugurado</small><b>${g.inaug||'—'}</b></div></div>
+    <div class="facts"><div><small>Rodada ${g.rod}</small><b style="font-size:15px">${dataTxt(g)}</b></div><div><small>Estrada</small><b>${kmTxt(c)}</b></div><div><small>Capacidade</small><b>${g.cap}</b></div><div><small>Inaugurado</small><b>${g.inaug||'—'}</b></div></div>
     <div class="blk"><h4>Torcidas da casa</h4><div class="torc">${g.tor.map(([t,n])=>`<div class="row">${pill(t)}<span>${n}</span></div>`).join('')}</div>
 </div>
     <div class="blk"><h4>Ingresso</h4><p class="note">${ingLinha(g.id)}</p></div>
     <div class="blk"><h4>Pontos de encontro</h4>${encBloco(g)}</div>
-    ${transportBlock(c)}
+    ${transportBlock(c,g)}
     <div class="blk" id="shAbout"><h4>Sobre o estádio</h4><p class="note">Carregando…</p></div>
   </div>
   <div class="sheet-cta"><button class="btn btn-red" data-id="${g.id}"></button><a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${encodeURIComponent(g.stadium+' '+c.name)}">Rota ↗</a><a class="btn btn-line" href="#ingressos" onclick="closeSheet()">🎟️ Ingresso</a></div>`);
@@ -856,13 +865,13 @@ function renderVer(){
 
 // ---------- PLANEJADOR ----------
 function renderPlan(){
-  const list=GAMES.filter(g=>picks.has(g.id)).sort((a,b)=>a.c.km-b.c.km);
-  $('#planList').innerHTML=list.length? list.map(g=>`<div class="plan-item"><div class="thumb" data-thumb="${g.id}"></div><div><b>${g.club}</b><small>${g.c.name} · ${kmTxt(g.c)} · ${TIERS[g.worst].name}</small></div><button class="rm" data-id="${g.id}" aria-label="Remover">×</button></div>`).join('')
+  const list=GAMES.filter(g=>picks.has(g.id)).sort((a,b)=>a.rod-b.rod);
+  $('#planList').innerHTML=list.length? list.map(g=>`<div class="plan-item"><div class="thumb" data-thumb="${g.id}"></div><div><b>${g.club}</b><small>Rodada ${g.rod} · ${dataTxt(g)} · ${g.c.name} · ${TIERS[g.worst].name}</small></div><button class="rm" data-id="${g.id}" aria-label="Remover">×</button></div>`).join('')
    : `<div class="plan-empty"><p style="font-size:40px">♥</p><p>Nenhum jogo ainda. Marque o coração nos cards dos jogos.</p><p style="margin-top:14px"><a class="btn btn-red" href="#jogos">Escolher jogos</a></p></div>`;
   list.forEach(g=>wikiInfo(g).then(i=>{const t=$(`[data-thumb="${g.id}"]`); if(t&&i&&i.thumb) t.style.backgroundImage=`url("${i.thumb}")`;}));
   $$('#planList .rm').forEach(b=>b.onclick=()=>toggle(b.dataset.id));
-  const km=list.reduce((s,g)=>s+2*g.c.km,0), cost=list.reduce((s,g)=>s+Math.min(2*g.c.bus.v,g.c.air.v),0);
-  const hours=list.reduce((s,g)=>s+(g.c.cheap==='bus'?2*(parseFloat(g.c.bus.t.match(/\d+/))||0):0),0);
+  const km=list.reduce((s,g)=>s+2*g.c.km,0), cost=list.reduce((s,g)=>s+Math.min(2*g.c.bus.v,g.air.v),0);
+  const hours=list.reduce((s,g)=>s+(g.cheap==='bus'?2*(parseFloat(g.c.bus.t.match(/\d+/))||0):0),0);
   const counts={}; list.forEach(g=>counts[g.worst]=(counts[g.worst]||0)+1);
   $('#planSum').innerHTML=`<div><small>Jogos escolhidos</small><div class="big">${list.length}<span style="font-size:18px;color:var(--mist)"> / 19</span></div></div>
    <div class="row"><div><small>Estrada (ida e volta)</small><b>${fmt(km)} km</b></div><div><small>Transporte estimado*</small><b>R$ ${fmt(cost)}</b></div></div>
@@ -944,11 +953,12 @@ const fdate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digi
 function ago(ts){ const h=(Date.now()-new Date(ts))/36e5; if(h<1) return 'há menos de 1 h'; if(h<24) return 'há '+Math.floor(h)+' h'; const d=Math.floor(h/24); return 'há '+d+(d>1?' dias':' dia'); }
 function liveTag(c){ const L=c.air.live; if(!L) return ''; const d=L.ant!=null?L.preco-L.ant:0;
   const arrow=!d?'<span class="lv eq">= estável</span>':d<0?`<span class="lv dn">▼ ${brl(-d)}</span>`:`<span class="lv up">▲ ${brl(d)}</span>`;
-  return `<span class="live">${arrow}<i>${L.est?'estimado':'ao vivo'} · ${ago(L.at)}</i></span>`; }
+  return `<span class="live">${arrow}<i>${L.est?'ref. do mês':'ao vivo'} · ${ago(L.at)}</i></span>`; }
+const TIPO_P={exato:'menor ida e volta nas datas da viagem',trechos:'soma dos menores trechos de ida e de volta nas datas da viagem',mes:'referência do mês: ainda não há oferta nas datas exatas, este é o menor ida e volta encontrado no mês'};
 function liveInfo(c){ const L=c.air.live;
-  return `${L.est?'estimativa de ida e volta (2× o menor só ida)':'menor ida e volta encontrado'} <b>${brl(L.preco)}</b>${L.ida?` (ida ${fdate(L.ida)}${L.volta?', volta '+fdate(L.volta):''})`:''}${L.cia?' · '+(AIRL[L.cia]||L.cia):''}${L.esc!=null?' · '+(L.esc?L.esc+' escala'+(L.esc>1?'s':''):'direto'):''}. Atualizado ${ago(L.at)}.${L.min30!=null&&L.amostras>1?` Últimos 30 dias: de ${brl(L.min30)} a ${brl(L.max30)}.`:''}`; }
-async function drawSpark(el){ const ia=el.dataset.iata, since=new Date(Date.now()-30*864e5).toISOString();
-  const rows=await sbGet(`precos_aviao?destino=eq.${ia}&coletado_em=gte.${since}&select=preco,coletado_em&order=coletado_em.asc`);
+  return `${L.jogo?'':'mais barato entre os jogos desta cidade: '}${TIPO_P[L.tipo]||'menor ida e volta encontrado'} <b>${brl(L.preco)}</b>${L.ida?` (chegada ${fdate(L.ida)}, volta ${fdate(L.volta)})`:''}${L.cia?' · '+L.cia.split('+').map(x=>AIRL[x]||x).join(' + '):''}${L.esc!=null?' · '+(L.esc?L.esc+' escala'+(L.esc>1?'s':''):'direto'):''}. Atualizado ${ago(L.at)}.${L.min30!=null&&L.amostras>1?` Últimos 30 dias: de ${brl(L.min30)} a ${brl(L.max30)}.`:''}`; }
+async function drawSpark(el){ const j=el.dataset.jogo, since=new Date(Date.now()-30*864e5).toISOString();
+  const rows=await sbGet(`precos_aviao?jogo=eq.${encodeURIComponent(j)}&coletado_em=gte.${since}&select=preco,coletado_em&order=coletado_em.asc`);
   const svg=el.querySelector('svg'), lbl=el.querySelector('.sp-lbl');
   if(rows.length<2){ svg.style.display='none'; lbl.textContent='O gráfico aparece a partir da 2ª atualização.'; return; }
   const v=rows.map(r=>+r.preco), mn=Math.min(...v), mx=Math.max(...v), rg=(mx-mn)||1;
@@ -958,13 +968,15 @@ async function drawSpark(el){ const ia=el.dataset.iata, since=new Date(Date.now(
 new MutationObserver(()=>$$('#sheet .spark:not([data-done])').forEach(el=>{el.dataset.done=1; drawSpark(el);})).observe(document.getElementById('sheet'),{childList:true});
 async function loadLive(){
   const rows=await sbGet('precos_atual?select=*'); if(!rows.length) return;
-  const by=Object.fromEntries(rows.map(r=>[r.destino,r])); let last=null;
-  Object.values(CITIES).forEach(c=>{ const r=by[IATA[c.id]]; if(!r||r.preco==null) return;
-    c.air.live={preco:+r.preco,ant:r.preco_anterior!=null?+r.preco_anterior:null,min30:r.min30!=null?+r.min30:null,max30:r.max30!=null?+r.max30:null,amostras:r.amostras,ida:r.ida,volta:r.volta,cia:r.companhia,esc:r.escalas,est:!!r.estimado,at:r.coletado_em};
-    c.air.v=+r.preco; c.air.p=brl(+r.preco); c.cheap=(2*c.bus.v<=c.air.v)?'bus':'air';
+  const by=Object.fromEntries(rows.filter(r=>r.jogo).map(r=>[r.jogo,r])); let last=null;
+  GAMES.forEach(g=>{ const r=by[g.id]; if(!r||r.preco==null) return;
+    g.air={...g.air, live:{jogo:g.id,preco:+r.preco,ant:r.preco_anterior!=null?+r.preco_anterior:null,min30:r.min30!=null?+r.min30:null,max30:r.max30!=null?+r.max30:null,amostras:r.amostras,ida:r.ida,volta:r.volta,cia:r.companhia,esc:r.escalas,est:!!r.estimado,tipo:r.tipo_preco,at:r.coletado_em}, v:+r.preco, p:brl(+r.preco)};
+    g.cheap=(2*g.c.bus.v<=g.air.v)?'bus':'air';
     if(!last||r.coletado_em>last) last=r.coletado_em; });
+  Object.values(CITIES).forEach(c=>{ const ls=c.games.filter(g=>g.air.live).sort((x,y)=>x.air.v-y.air.v); if(!ls.length) return;
+    const L={...ls[0].air.live}; delete L.jogo; c.air={...c.air, live:L, v:L.preco, p:brl(L.preco)}; c.cheap=(2*c.bus.v<=c.air.v)?'bus':'air'; });
   renderGrid(); renderVer(); renderPlan();
-  const n=$('.price-note'); if(n&&last) n.innerHTML=`✈️ Avião: preço monitorado, atualizado todo dia ao meio-dia e à meia-noite (última leitura ${ago(last)}). 🚌 Ônibus: médias de dez/2026. Confira antes de comprar.`;
+  const n=$('.price-note'); if(n&&last) n.innerHTML=`✈️ Avião: preço monitorado para cada jogo (chegada 1 dia antes, volta 1 dia depois), atualizado todo dia ao meio-dia e à meia-noite (última leitura ${ago(last)}). 🚌 Ônibus: médias de dez/2026. Confira antes de comprar.`;
 }
 
 // ---------- INGRESSOS ----------
@@ -972,12 +984,15 @@ const ING_ST={aguardando:'Venda ainda não aberta',em_breve:'Abre em breve',a_ve
 let ING={}, ING_H=[];
 const fdt=s=>new Date(s).toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).replace(',', ' ·');
 const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function ingLinha(id){ const r=ING[id]; if(!r||!r.data_jogo) return 'Aguardando a tabela de 2027 e a abertura das vendas.';
+function ingLinha(id){ const r=ING[id]; if(!r||!r.data_jogo) return 'Rodada '+(GAMES.find(x=>x.id===id)||{}).rod+': dia e horário exatos ainda a definir pela CBF. Venda ainda não aberta.';
   let s=fdt(r.data_jogo)+' · '+ING_ST[r.status]; if(r.preco_inteira!=null) s+=' · inteira '+brl(r.preco_inteira)+(r.preco_meia!=null?', meia '+brl(r.preco_meia):''); return escH(s); }
 function proximo(){ const agora=Date.now()-3*36e5; return Object.values(ING).filter(r=>r.data_jogo&&new Date(r.data_jogo)>=agora&&r.status!=='encerrado').sort((a,b)=>new Date(a.data_jogo)-new Date(b.data_jogo)); }
 function renderIng(){
   const box=$('#ingNext'); if(!box) return; const fila=proximo();
-  if(!fila.length){ box.innerHTML=`<div class="ing-empty"><b>A tabela de 2027 ainda não saiu</b><p>Assim que a CBF divulgar as datas, o próximo jogo do Vila fora de casa aparece aqui, com o status da venda e o preço do ingresso do setor visitante, atualizado conforme as vendas abrirem.</p></div>`; $('#ingList').innerHTML=''; return; }
+  if(!fila.length){ const hoje=new Date().toISOString().slice(0,10), prox=[...GAMES].filter(g=>g.d2>=hoje).sort((a,b)=>a.rod-b.rod);
+    const p=prox[0];
+    box.innerHTML=p?`<div class="ing-empty"><b>Próximo jogo fora: ${escH(p.club)} × Vila Nova</b><p>Rodada ${p.rod} · ${janela(p.d1,p.d2)} · ${escH(p.stadium)}, ${escH(p.c.name)}. O dia e o horário exatos saem na tabela detalhada da CBF. Quando a venda abrir, o preço do ingresso do setor visitante aparece aqui.</p></div>`:`<div class="ing-empty"><b>Temporada encerrada</b></div>`;
+    $('#ingList').innerHTML=prox.slice(1,6).map(g=>`<div class="ing-row"><span class="d">R${g.rod}</span><span>${escH(g.club)} × Vila · ${escH(g.c.name)}</span><span class="s">${janela(g.d1,g.d2)}</span></div>`).join(''); return; }
   const r=fila[0], g=GAMES.find(x=>x.id===r.jogo), c=g.c, hist=ING_H.filter(h=>h.jogo===r.jogo);
   box.innerHTML=`<div class="ing-card"><div class="ing-ph"><img id="ingImg" alt="${escH(g.stadium)}" style="opacity:0;transition:opacity .5s"><div class="grad"></div><div class="t"><small>${fdt(r.data_jogo)}</small><h3>${escH(g.club)} × Vila Nova</h3><div>${escH(g.stadium)} · ${escH(c.name)}, ${c.uf}</div></div></div>
    <div class="ing-body"><span class="ing-st ${r.status}">${r.status==='a_venda'?'<i></i>':''}${ING_ST[r.status]}</span>
@@ -990,7 +1005,7 @@ function renderIng(){
   wikiInfo(g).then(i=>{ const im=$('#ingImg'); if(im&&i&&i.thumb){ im.onload=()=>im.style.opacity=1; im.src=(i.big||i.thumb); } });
   $('#ingList').innerHTML=fila.slice(1,6).map(x=>{ const gg=GAMES.find(y=>y.id===x.jogo); return `<div class="ing-row"><span class="d">${new Date(x.data_jogo).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><span>${escH(gg.club)} × Vila · ${escH(gg.c.name)}</span><span class="s">${ING_ST[x.status]}${x.preco_inteira!=null?' · '+brl(x.preco_inteira):''}</span></div>`; }).join('');
 }
-async function loadIng(){ const [rows,h]=await Promise.all([sbGet('ingressos?select=*'),sbGet('ingressos_historico?select=*&order=registrado_em.asc')]); ING=Object.fromEntries(rows.map(r=>[r.jogo,r])); ING_H=h; renderIng(); }
+async function loadIng(){ const [rows,h]=await Promise.all([sbGet('ingressos?select=*'),sbGet('ingressos_historico?select=*&order=registrado_em.asc')]); ING=Object.fromEntries(rows.map(r=>[r.jogo,r])); ING_H=h; renderIng(); if(rows.length){ renderGrid(); renderPlan(); } }
 window.closeSheet=closeSheet;
 
 // ---------- PONTOS DE ENCONTRO ----------
